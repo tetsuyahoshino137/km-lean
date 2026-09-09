@@ -1,0 +1,20 @@
+import KM.HeatSmoothing
+#print axioms KM.Analysis.gaussianLaw_withDensity
+#print axioms KM.Analysis.gaussianLaw_integrable_iff_weighted
+#print axioms KM.Analysis.gaussianDensity_hasFDerivAt
+#print axioms KM.Analysis.gaussianDensityDerivative_norm
+#print axioms KM.Analysis.gaussianDensityDerivative_L1_le
+#print axioms KM.Analysis.heat_gaussianDensity_fderiv_L1_le
+#print axioms KM.Analysis.coordinateVolume_addHaar
+#print axioms KM.Analysis.coordinateVolume_negInvariant
+#print axioms KM.Analysis.probabilityConvolution_density
+#print axioms KM.Analysis.gaussianDensityDerivative_shift_bound
+#print axioms KM.Analysis.gaussianShiftEnvelope_integrable
+#print axioms KM.Analysis.densityConvolution_hasFDerivAt
+#print axioms KM.Analysis.probabilityConvolution_hasFDerivAt
+#print axioms KM.Analysis.smoothedDerivative_uniformContinuous
+#print axioms KM.Analysis.positiveTimeHeatC1
+#print axioms KM.Analysis.positiveTimeHeatC1_derivative_norm_le
+#print axioms KM.Analysis.positiveTimeHeatC1_norm_le
+#print axioms KM.Analysis.heatBCF_fderiv_norm_le
+#print axioms KM.Analysis.heatBCF_fderiv_uniformContinuous

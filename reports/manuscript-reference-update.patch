@@ -1,0 +1,11 @@
+--- paper/260908main5.tex
++++ paper/260908main5_current.tex
+@@ -136,7 +136,7 @@
+ 
+ \begin{proof}
+ Suppose that distinct pure profiles $a$ and $b$ are both robust. Set $\delta=1/4$ and let $\varepsilon=\min\{\bar{\varepsilon}_a(\delta),\bar{\varepsilon}_b(\delta)\}>0$. Apply Theorem~\ref{thm:outcome_determinacy} with this $\varepsilon$ and $\rho=1/2$. Robustness supplies BNE $\sigma,\sigma'$ of the resulting elaboration with $\mu_\sigma(a)\geq3/4$ and $\mu_{\sigma'}(b)\geq3/4$. Since $a\neq b$, we have $\mu_{\sigma'}(a)\leq1/4$, and consequently
+-$\|\mu_\sigma-\mu_{\sigma'}\|_{\TV} \ge \mu_\sigma(a)-\mu_{\sigma'}(a) \ge \frac12$, which contradicts Theorem~\ref{thm:main}.
++$\|\mu_\sigma-\mu_{\sigma'}\|_{\TV} \ge \mu_\sigma(a)-\mu_{\sigma'}(a) \ge \frac12$, which contradicts Theorem~\ref{thm:outcome_determinacy}.
+ \end{proof}
+ 
+ %The corollary concerns pure action profiles. Its proof uses robustness only against finite elaborations, which are included in Definition~\ref{def:elaboration}.

@@ -1,0 +1,12 @@
+Command: lake env lean scripts/finite_noise_audit.lean
+Started UTC: 2026-09-09T15:12:47.478403+00:00
+
+'KM.inverse_one_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.finite_gronwall_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.finite_gronwall_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.backward_factor_pow_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.accumulated_local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.backward_noise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.forward_noise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.forward_noise_bound_all_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.backward_noise_bound_zero_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+Command: lake env lean scripts/feedback_actuator_numerators_audit.lean
+Started UTC: 2026-09-09T15:12:11.728753+00:00
+
+'KM.FeedbackActuatorNumerators.payoffBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.basePayoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.scale_le_payoffBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.actual_good_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.blockPayoff_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.output_recipient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.baseNumerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.scaled_ideal_eq_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.selectedMass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.actual_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.actual_numerator_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.payoffBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.payoffTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.actualGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackActuatorNumerators.actualOriginalStrategy' depends on axioms: [propext, Classical.choice, Quot.sound]

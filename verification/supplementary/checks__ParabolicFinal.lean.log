@@ -1,0 +1,42 @@
+Command: lake env lean checks/ParabolicFinal.lean
+Started UTC: 2026-09-09T15:14:34.677880+00:00
+
+KM.Analysis.exists_global_classical_mildSolution : ∀ (d : Nat) (ν : NNReal),
+  LT.lt.{0} 0 ν →
+    ∀ (f : BoundedContinuousFunction.{0, 0} (KM.Analysis.Space d) (KM.Analysis.Space d)) {L : NNReal}
+      (hLip : LipschitzWith.{0, 0} L ⇑f) (u₀ : KM.Analysis.BoundedC1.{0} (KM.Analysis.Space d)),
+      ContDiff.{0, 0, 0} Real ↑Top.top.{0} ⇑(↑u₀).1 →
+        HasCompactSupport.{0, 0} ⇑(↑u₀).1 →
+          ∃ u,
+            And (KM.Analysis.IsMildSolution d ν f hLip ⋯ u₀ u)
+              (And (Eq.{1} (u (Subtype.mk.{1} 0 ⋯)) u₀)
+                (And (∀ (t : ↑(Set.Icc.{0} 0 1)), ContDiff.{0, 0, 0} Real 2 ⇑(↑(u t)).1)
+                  (And
+                    (∀ (t : ↑(Set.Icc.{0} 0 1)) (x : KM.Analysis.Space d),
+                      HasDerivWithinAt.{0, 0} (fun s => (↑(KM.Analysis.extendC1Path d ⋯ u s)).1 x)
+                        (KM.Analysis.parabolicTimeVector d ν f (u t) x) (Set.Icc.{0} 0 1) ↑t)
+                    (And
+                      (∀ (β : Real),
+                        LT.lt.{0} 0 β →
+                          LT.lt.{0} β 1 → ∃ C, And (LE.le.{0} 0 C) (KM.Analysis.GlobalParabolicBounds d ν f u β C))
+                      (∀ (w : KM.Analysis.C1Path.{0} 1), KM.Analysis.IsMildSolution d ν f hLip ⋯ u₀ w → Eq.{1} w u)))))
+'KM.Analysis.exists_global_classical_mildSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.mildSolution_actual_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.heat_generator_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KM.Analysis.GlobalParabolicBounds : (d : ℕ) →
+  NNReal →
+    BoundedContinuousFunction (KM.Analysis.Space d) (KM.Analysis.Space d) → KM.Analysis.C1Path 1 → ℝ → ℝ → Prop :=
+fun d ν f u β C =>
+  (∀ (t : ↑(Set.Icc 0 1)) (x : KM.Analysis.Space d),
+      ‖(↑(u t)).1 x‖ ≤ C ∧
+        ‖(↑(u t)).2 x‖ ≤ C ∧ ‖fderiv ℝ (⇑(↑(u t)).2) x‖ ≤ C ∧ ‖KM.Analysis.parabolicTimeVector d ν f (u t) x‖ ≤ C) ∧
+    (∀ (t : ↑(Set.Icc 0 1)) (x y : KM.Analysis.Space d),
+        ‖fderiv ℝ (⇑(↑(u t)).2) x - fderiv ℝ (⇑(↑(u t)).2) y‖ ≤ C * ‖x - y‖ ^ β ∧
+          ‖KM.Analysis.parabolicTimeVector d ν f (u t) x - KM.Analysis.parabolicTimeVector d ν f (u t) y‖ ≤
+            C * ‖x - y‖ ^ β) ∧
+      ∀ (s t : ↑(Set.Icc 0 1)) (x : KM.Analysis.Space d),
+        ‖fderiv ℝ (⇑(↑(u s)).2) x - fderiv ℝ (⇑(↑(u t)).2) x‖ ≤ C * |↑s - ↑t| ^ (β / 2) ∧
+          ‖KM.Analysis.parabolicTimeVector d ν f (u s) x - KM.Analysis.parabolicTimeVector d ν f (u t) x‖ ≤
+              C * |↑s - ↑t| ^ (β / 2) ∧
+            ‖(↑(u s)).2 x - (↑(u t)).2 x‖ ≤ C * |↑s - ↑t| ^ (β / 2) ∧
+              ‖(↑(u s)).1 x - (↑(u t)).1 x‖ ≤ C * |↑s - ↑t| ^ (β / 2)

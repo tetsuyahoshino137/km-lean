@@ -1,0 +1,13 @@
+import KM.FeedbackRealization
+set_option pp.proofs false
+set_option pp.all false
+#check @KM.FeedbackRealization.exists_actual_feedback_realization
+#check @KM.FeedbackRealization.exists_noise_feedback_realization
+#print axioms KM.FeedbackRealization.exists_actual_feedback_realization
+#print axioms KM.FeedbackRealization.exists_noise_feedback_realization
+#print axioms KM.FeedbackActuatorNumerators.actual_numerator_error
+#print axioms KM.FeedbackActuatorSequence.exists_actual_sequence
+#print axioms KM.FeedbackActuatorIdealOutput.rawIdealOutput_with_original_eq_idealScores
+#print axioms KM.FeedbackActuatorMergedInputs.exists_simultaneous_outputs
+#print axioms KM.FeedbackActuatorFamily.exists_component_family
+#print axioms KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores

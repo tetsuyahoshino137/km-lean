@@ -1,0 +1,101 @@
+Command: lake env lean checks/FeedbackIdealScores.lean
+Started UTC: 2026-09-09T15:14:12.639532+00:00
+
+def KM.FeedbackIdealScores.idealScores : {I : Type} →
+  [Fintype I] →
+    {A : I → Type} →
+      [inst : (i : I) → Fintype (A i)] →
+        {N : ℕ} →
+          0 < N →
+            BaseGame I A →
+              (TimeAgentFeedback.StateSpace I A → TimeAgentFeedback.StateSpace I A) →
+                ℝ →
+                  ℝ →
+                    Set (TimeAgentFeedback.Types I A N) →
+                      ℝ →
+                        ((c : TimeAgentFeedback.Agent I A N) →
+                            ↑(TimeAgentFeedback.Strategy I A N) → OpponentProfile A c.fst → ℝ) →
+                          ((i : I) → A i) →
+                            ↑(TimeAgentFeedback.Strategy I A N) → (c : TimeAgentFeedback.Agent I A N) → A c.fst → ℝ :=
+fun {I} [Fintype I] {A} [(i : I) → Fintype (A i)] {N} hN g V ν η S lam r a₀ x c a =>
+  typeMarginal I (TimeAgentFeedback.commonPrior N hN) c.fst c.snd *
+    if c.snd ∈ S then
+      GoodTypeCorrection.evaluateBelief g c.fst (TimeAgentPayoff.opponentBelief hN x c.fst c.snd) a +
+        lam * GoodTypeCorrection.evaluateBelief g c.fst (r c x) a
+    else TimeAgentFeedback.feedback V ν η x c a - TimeAgentFeedback.feedback V ν η x c (a₀ c.fst)
+@generic_fixed_extension_ideal_scores : ∀ {I : Type} [inst : Fintype I] {A : I → Type}
+  [inst_1 : (i : I) → Fintype (A i)] [∀ (i : I), Nonempty (A i)],
+  ∀ g ∉ exceptionalGames,
+    ∀ (a₀ : (i : I) → A i),
+      ∃ κ₀ C V L,
+        0 < κ₀ ∧
+          0 < C ∧
+            C * κ₀ ≤ 1 / 2 ∧
+              ContDiff ℝ (↑⊤) V ∧
+                HasCompactSupport V ∧
+                  0 < L ∧
+                    LipschitzWith L V ∧
+                      (∀ (z : Analysis.PayoffSpace I A),
+                          Analysis.BlockSimplexes z → V z = Analysis.payoffPolynomial g z) ∧
+                        ∀ (N : ℕ) (hN : 0 < N) (ν η s : ℝ),
+                          0 ≤ ν →
+                            0 ≤ η →
+                              0 < s →
+                                s + 2 * η < κ₀ →
+                                  have lam := 2 * C * (s + 2 * η);
+                                  have S := GoodTypes.goodSet (↑L) ν s;
+                                  0 < lam ∧
+                                    lam ≤ 1 ∧
+                                      ∃ r M q,
+                                        (∀ (c : TimeAgentFeedback.Agent I A N), Continuous (r c)) ∧
+                                          (∀ (c : TimeAgentFeedback.Agent I A N)
+                                              (x : ↑(TimeAgentFeedback.Strategy I A N)), IsProbability (r c x)) ∧
+                                            (∀ (c : TimeAgentFeedback.Agent I A N)
+                                                (x : ↑(TimeAgentFeedback.Strategy I A N)) (b : OpponentProfile A c.fst),
+                                                TimeAgentPayoff.opponentBelief hN x c.fst c.snd b = 0 → r c x b = 0) ∧
+                                              (∀ (c : TimeAgentFeedback.Agent I A N)
+                                                  (x : ↑(TimeAgentFeedback.Strategy I A N)),
+                                                  IsProbability
+                                                    (GoodTypeCorrection.beliefMixture
+                                                      (TimeAgentPayoff.opponentBelief hN x c.fst c.snd) (r c x) lam)) ∧
+                                                (∀ (c : TimeAgentFeedback.Agent I A N),
+                                                    c.snd ∈ S →
+                                                      ∀ (x : ↑(TimeAgentFeedback.Strategy I A N)),
+                                                        GoodTypeCorrection.bestReplies
+                                                            (GoodTypeCorrection.evaluateBelief g c.fst
+                                                              (GoodTypeCorrection.beliefMixture
+                                                                (TimeAgentPayoff.opponentBelief hN x c.fst c.snd)
+                                                                (r c x) lam)) =
+                                                          GoodTypeCorrection.bestReplies
+                                                            (TimeAgentFeedback.feedback V ν η x c)) ∧
+                                                  (∀ (c : TimeAgentFeedback.Agent I A N) (a : A c.fst),
+                                                      Continuous fun x => idealScores hN g V ν η S lam r a₀ x c a) ∧
+                                                    (∀ (x : ↑(TimeAgentFeedback.Strategy I A N))
+                                                        (c : TimeAgentFeedback.Agent I A N) (a : A c.fst),
+                                                        (∀ (b : A c.fst),
+                                                            idealScores hN g V ν η S lam r a₀ x c b ≤
+                                                              idealScores hN g V ν η S lam r a₀ x c a) ↔
+                                                          ∀ (b : A c.fst),
+                                                            TimeAgentFeedback.feedback V ν η x c b ≤
+                                                              TimeAgentFeedback.feedback V ν η x c a) ∧
+                                                      (∀ (c : TimeAgentFeedback.Agent I A N), 0 < M c) ∧
+                                                        (∀ (c : TimeAgentFeedback.Agent I A N)
+                                                            (x : ↑(TimeAgentFeedback.Strategy I A N)) (a : A c.fst),
+                                                            1 +
+                                                                |TimeAgentFeedback.feedback V ν η x c a -
+                                                                    TimeAgentFeedback.feedback V ν η x c (a₀ c.fst)| <
+                                                              M c) ∧
+                                                          (∀ (c : TimeAgentFeedback.Agent I A N) (a : A c.fst),
+                                                              Continuous fun x => q c x a) ∧
+                                                            (∀ (c : TimeAgentFeedback.Agent I A N)
+                                                                (x : ↑(TimeAgentFeedback.Strategy I A N)) (a : A c.fst),
+                                                                0 < q c x a ∧ q c x a < 1) ∧
+                                                              ∀ (c : TimeAgentFeedback.Agent I A N)
+                                                                (x : ↑(TimeAgentFeedback.Strategy I A N)) (a : A c.fst),
+                                                                2 * M c * (q c x a - 1 / 2) =
+                                                                  TimeAgentFeedback.feedback V ν η x c a -
+                                                                    TimeAgentFeedback.feedback V ν η x c (a₀ c.fst)
+'KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackIdealScores.idealScores_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackIdealScores.idealScores_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.FeedbackIdealScores.idealScores_bad_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]

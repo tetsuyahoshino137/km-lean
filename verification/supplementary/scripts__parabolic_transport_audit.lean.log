@@ -1,0 +1,53 @@
+Command: lake env lean scripts/parabolic_transport_audit.lean
+Started UTC: 2026-09-09T15:13:28.694627+00:00
+
+'KM.Analysis.ParabolicTransport.operatorPullback_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.pullback_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.fderiv_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.norm_fderiv_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.bilinearPullback_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.second_fderiv_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.norm_second_fderiv_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.norm_fderiv_pullback_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.norm_second_fderiv_pullback_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.laplacian_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.reverse_mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_gradient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_hessian_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_hasDerivWithinAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.reverse_time_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_timeDerivative_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_gradient_time_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_hessian_time_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.backward_pde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forward_payoff_feedback_asymptotics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.forward_payoff_exists_noise_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardValue_at_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardTime_at_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardValue_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardValue_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardValue_hasDerivWithinAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardTime_pde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.forwardValue_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.payoffCoordinateDrift_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Analysis.ParabolicTransport.payoffCoordinateDrift_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.Analysis.ParabolicTransport.smooth_payoff_feedback_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

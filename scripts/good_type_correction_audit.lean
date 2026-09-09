@@ -1,0 +1,7 @@
+import KM.GoodTypeCorrection
+#print axioms KM.GoodTypeCorrection.generic_uniform_constants
+#print axioms KM.GoodTypeCorrection.canonical_mass_bounds
+#print axioms KM.GoodTypeCorrection.beliefMixture_probability
+#print axioms KM.GoodTypeCorrection.actual_good_type_correction
+#print axioms KM.GoodTypeCorrection.generic_all_finite_good_type_corrections
+#print axioms KM.GoodTypeCorrection.generic_fixed_extension_good_type_corrections

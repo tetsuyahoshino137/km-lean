@@ -1,0 +1,23 @@
+Command: lake env lean scripts/good_types_audit.lean
+Started UTC: 2026-09-09T15:12:53.779248+00:00
+
+'KM.GoodTypes.expectation_sq_le_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.finite_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.finite_complement_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.finite_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.terminalWalk_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.noiseBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.noiseBound_expectation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.prefixConditionalMean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.prefixConditionalMean_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.fixed_date_bad_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.prior_coordinate_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.prior_coordinate_eventMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.player_bad_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.allGood_complement_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.allGood_mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.prefixConditionalMean_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.good_type_feedback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.good_type_simplex_feedback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.good_type_simplex_feedback_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypes.good_sets_probability_and_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]

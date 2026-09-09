@@ -1,0 +1,21 @@
+Command: lake env lean scripts/conditional_noise_expansion_audit.lean
+Started UTC: 2026-09-09T15:12:02.933574+00:00
+
+'KM.NoiseMoments.prefixLaw_mean_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.prefixLaw_freeze_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.noiseVector_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.noiseVector_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.noiseVector_one_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.noiseVector_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.euclidean_sum_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.bilinear_coordinate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.noiseVector_bilinear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_linear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_linear_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_bilinear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_bilinear_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.adapted_displacement_linear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.adapted_displacement_bilinear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_linear_mean_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.NoiseMoments.displacement_bilinear_mean_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

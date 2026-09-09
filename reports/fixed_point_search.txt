@@ -1,0 +1,59 @@
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:14:# Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:16:This file proves the local LYM and LYM inequalities as well as Sperner's theorem.
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:25:* `IsAntichain.sperner`: Sperner's theorem. The size of any antichain in `Finset α` is at most the
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:33:Provide equality cases. Local LYM gives that the equality case of LYM and Sperner is precisely when
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:45:shadow, lym, slice, sperner, antichain
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:227:/-! ### Sperner's theorem -/
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:229:/-- **Sperner's theorem**. The size of an antichain in `Finset α` is bounded by the size of the
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:230:maximal layer in `Finset α`. This precisely means that `Finset α` is a Sperner order. -/
+.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/LYM.lean:231:theorem _root_.IsAntichain.sperner (h𝒜 : IsAntichain (· ⊆ ·) 𝒜.toSet) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:7:import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:11:# Riesz–Markov–Kakutani representation theorem for real-linear functionals
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:13:The Riesz–Markov–Kakutani representation theorem relates linear functionals on spaces of continuous
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:23:* `RealRMK.integral_rieszMeasure`: the Riesz–Markov–Kakutani representation theorem for a real
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:31:The Riesz–Markov–Kakutani representation theorem is first proved for `Real`-linear `Λ` because
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:174:/-- The main estimate in the proof of the Riesz-Markov-Kakutani: `Λ f` is bounded above by the
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean:328:/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean:7:import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean:10:#  Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean:12:This file proves the Riesz-Markov-Kakutani representation theorem on a locally compact
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean:38:/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean:46:/-- The **Riesz-Markov-Kakutani representation theorem**: given a positive linear functional `Λ`,
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Basic.lean:11:#  Riesz–Markov–Kakutani representation theorem
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Basic.lean:13:This file prepares technical definitions and results for the Riesz-Markov-Kakutani representation
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Basic.lean:17:(`Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean`,
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Basic.lean:18:`Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/NNReal.lean`...)
+.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Convex.lean:17:* `convexOn_norm`, `convexOn_dist` : norm and distance to a fixed point is convex on any convex
+.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Convex.lean:19:* `convexOn_univ_norm`, `convexOn_univ_dist` : norm and distance to a fixed point is convex on
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:154:lemma sectionOfRetractionKerToTensorAux_prop (x y) (h : algebraMap P S x = algebraMap P S y) :
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:171:def sectionOfRetractionKerToTensorAux : S →ₐ[R] P where
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:173:  map_one' := by simp [sectionOfRetractionKerToTensorAux_prop l hl (σ 1) 1 (by simp [hσ])]
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:177:    simp only [sectionOfRetractionKerToTensorAux_prop l hl (σ (a * b)) (σ a * σ b) (by simp [hσ]),
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:182:    simp only [sectionOfRetractionKerToTensorAux_prop l hl (σ (a + b)) (σ a + σ b) (by simp [hσ]),
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:184:  map_zero' := by simp [sectionOfRetractionKerToTensorAux_prop l hl (σ 0) 0 (by simp [hσ])]
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:186:    simp [sectionOfRetractionKerToTensorAux_prop l hl
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:189:lemma sectionOfRetractionKerToTensorAux_algebraMap (x : P) :
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:190:    sectionOfRetractionKerToTensorAux l hl σ hσ hf' (algebraMap P S x) = x - l (1 ⊗ₜ .D _ _ x) :=
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:191:  sectionOfRetractionKerToTensorAux_prop l hl _ x (by simp [hσ])
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:196:lemma toAlgHom_comp_sectionOfRetractionKerToTensorAux :
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:198:      (sectionOfRetractionKerToTensorAux l hl σ hσ hf') = AlgHom.id _ _ := by
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:201:  simp [sectionOfRetractionKerToTensorAux_algebraMap, RingHom.mem_ker.mp]
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:209:noncomputable def sectionOfRetractionKerToTensor : S →ₐ[R] P :=
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:210:  sectionOfRetractionKerToTensorAux l hl _ (fun x ↦ (hf x).choose_spec) hf'
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:213:lemma sectionOfRetractionKerToTensor_algebraMap (x : P) :
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:214:    sectionOfRetractionKerToTensor l hl hf' hf (algebraMap P S x) = x - l (1 ⊗ₜ .D _ _ x) :=
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:215:  sectionOfRetractionKerToTensorAux_algebraMap l hl _ _ hf' x
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:218:lemma toAlgHom_comp_sectionOfRetractionKerToTensor :
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:220:      (sectionOfRetractionKerToTensor l hl hf' hf) = AlgHom.id _ _ :=
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:221:  toAlgHom_comp_sectionOfRetractionKerToTensorAux (hf := hf) ..
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:237:  toFun l := ⟨_, toAlgHom_comp_sectionOfRetractionKerToTensor _ l.2 hf' hf⟩
+.lake/packages/mathlib/Mathlib/RingTheory/Smooth/Kaehler.lean:247:      sectionOfRetractionKerToTensor_algebraMap, ← mul_sub, sub_sub_cancel]
+.lake/packages/mathlib/Mathlib/Order/Partition/Finpartition.lean:21:purely order theoretically in Sperner theory.
+.lake/packages/mathlib/Mathlib/CategoryTheory/EpiMono.lean:186:theorem IsIso.of_mono_retraction' {X Y : C} {f : X ⟶ Y} (hf : SplitMono f) [Mono <| hf.retraction] :
+.lake/packages/mathlib/Mathlib/CategoryTheory/EpiMono.lean:191:theorem IsIso.of_mono_retraction {X Y : C} (f : X ⟶ Y) [hf : IsSplitMono f]
+.lake/packages/mathlib/Mathlib/CategoryTheory/EpiMono.lean:193:  @IsIso.of_mono_retraction' _ _ _ _ _ hf.exists_splitMono.some hf'
+.lake/packages/mathlib/Mathlib/CategoryTheory/EpiMono.lean:213:  apply IsIso.of_mono_retraction
+.lake/packages/mathlib/Mathlib/Order/PrimeSeparator.lean:24:* [M. H. Stone, Topological representations of distributive lattices and Brouwerian logics
+.lake/packages/mathlib/Mathlib/Order/CompleteBooleanAlgebra.lean:82:/-- A coframe, aka complete Brouwer algebra or complete co-Heyting algebra, is a complete lattice
+.lake/packages/mathlib/Mathlib/Order/Heyting/Basic.lean:41:Heyting, Brouwer, algebra, implication, negation, intuitionistic
+.lake/packages/mathlib/Mathlib/Order/Grade.lean:53:* [Konrad Engel, *Sperner Theory*][engel1997]

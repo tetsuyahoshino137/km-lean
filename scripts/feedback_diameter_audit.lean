@@ -1,0 +1,17 @@
+import KM.FeedbackDiameter
+#print axioms KM.ConditionalComparison.actualBehavior_probability
+#print axioms KM.ConditionalComparison.canonicalBehavior_probability
+#print axioms KM.ConditionalComparison.canonicalLaw_probability
+#print axioms KM.ConditionalComparison.canonicalLaw_full_date_formula
+#print axioms KM.ConditionalComparison.outcomeLaw_eq_sharedPathDateLaw
+#print axioms KM.ConditionalComparison.sum_action_cards_mul
+#print axioms KM.ConditionalComparison.outcomeLaw_tv_le_of_control_bound
+#print axioms KM.ConditionalComparison.feedbackCandidates_nonempty
+#print axioms KM.ConditionalComparison.feedbackRadiusAt_bddAbove
+#print axioms KM.ConditionalComparison.outcomeLaw_le_feedbackRadiusAt
+#print axioms KM.ConditionalComparison.feedbackRadiusAt_nonneg
+#print axioms KM.ConditionalComparison.feedbackDiameterAt_nonneg
+#print axioms KM.ConditionalComparison.feedbackLaw_bounds_from_control
+#print axioms KM.ConditionalComparison.comparisonDiameterConstant_nonneg
+#print axioms KM.ConditionalComparison.terminalMap_continuous
+#print axioms KM.ConditionalComparison.actual_feedback_law_diameter_bound

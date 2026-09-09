@@ -1,0 +1,185 @@
+theorem KM.outcome_determinacy : ∀ {I : Type} [inst : Fintype I] {A : I → Type} [inst_1 : (i : I) → Fintype (A i)]
+  [Nontrivial I], KM.PaperActionHypothesis → ∀ g ∉ KM.exceptionalGames, KM.OutcomeDeterminacy g :=
+fun {I} [Fintype I] {A} [(i : I) → Fintype (A i)] [Nontrivial I] hA g hg =>
+  have hpairs := fun i =>
+    Fintype.one_lt_card_iff.mp
+      (lt_of_not_ge fun a =>
+        Mathlib.Tactic.Linarith.lt_irrefl
+          (Eq.mp
+            (congrArg (fun _a => _a < 0)
+              (Mathlib.Tactic.Ring.of_eq
+                (Mathlib.Tactic.Ring.add_congr
+                  (Mathlib.Tactic.Ring.add_congr
+                    (Mathlib.Tactic.Ring.neg_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 1)))
+                      (Mathlib.Tactic.Ring.neg_add
+                        (Mathlib.Tactic.Ring.neg_one_mul
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℤ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.neg_zero))
+                    (Mathlib.Tactic.Ring.sub_congr (Mathlib.Tactic.Ring.atom_pf ↑(Fintype.card (A i)))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 1)))
+                      (Mathlib.Tactic.Ring.sub_pf
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_one_mul
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1))
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℤ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.neg_zero)
+                        (Mathlib.Tactic.Ring.add_pf_add_gt (Int.negOfNat 1).rawCast
+                          (Mathlib.Tactic.Ring.add_pf_add_zero
+                            (↑(Fintype.card (A i)) ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.add_pf_add_overlap
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1)) (Eq.refl (Int.negOfNat 2))))
+                      (Mathlib.Tactic.Ring.add_pf_zero_add
+                        (↑(Fintype.card (A i)) ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                  (Mathlib.Tactic.Ring.sub_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 2)))
+                    (Mathlib.Tactic.Ring.atom_pf ↑(Fintype.card (A i)))
+                    (Mathlib.Tactic.Ring.sub_pf
+                      (Mathlib.Tactic.Ring.neg_add
+                        (Mathlib.Tactic.Ring.neg_mul (↑(Fintype.card (A i))) (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.neg_one_mul
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1))
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℤ 1))
+                                (Eq.refl (Int.negOfNat 1))))))
+                        Mathlib.Tactic.Ring.neg_zero)
+                      (Mathlib.Tactic.Ring.add_pf_add_lt (Nat.rawCast 2)
+                        (Mathlib.Tactic.Ring.add_pf_zero_add
+                          (↑(Fintype.card (A i)) ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 2))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℤ 2))
+                        (Eq.refl (Int.ofNat 0))))
+                    (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.add_overlap_pf_zero (↑(Fintype.card (A i))) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℤ 1))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℤ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.add_pf_zero_add 0))))
+                (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℤ (Eq.refl 0)))))
+            (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+              (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+                (Mathlib.Tactic.Linarith.sub_nonpos_of_le
+                  (id
+                    (Eq.mp
+                      (Eq.trans (Mathlib.Tactic.Zify.natCast_le._simp_1 (Fintype.card (A i)) 1)
+                        (congrArg (LE.le ↑(Fintype.card (A i))) Nat.cast_one))
+                      a))))
+              (Mathlib.Tactic.Linarith.sub_nonpos_of_le
+                (id (Eq.mp (Mathlib.Tactic.Zify.natCast_le._simp_1 2 (Fintype.card (A i))) (hA i)))))));
+  (fun high x =>
+      (fun low hhigh =>
+          Exists.casesOn (KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores g hg low) fun κ₀ h =>
+            Exists.casesOn h fun C h =>
+              Exists.casesOn h fun V h =>
+                Exists.casesOn h fun L h =>
+                  And.casesOn h fun hκ₀ right =>
+                    And.casesOn right fun hC right =>
+                      And.casesOn right fun hCκ right =>
+                        And.casesOn right fun hV right =>
+                          And.casesOn right fun hsupport right =>
+                            And.casesOn right fun hL right =>
+                              And.casesOn right fun hVL right => And.casesOn right fun hpoly hideal => ⋯)
+        (fun i => Classical.choose (x i)) fun i => Classical.choose_spec (x i))
+    (fun i => Classical.choose (hpairs i)) fun i => Classical.choose_spec (hpairs i)
+theorem KM.mainTheoremStatement_proved : ∀ {I : Type} [inst : Fintype I] {A : I → Type}
+  [inst_1 : (i : I) → Fintype (A i)], KM.MainTheoremStatement :=
+fun {I} [Fintype I] {A} [(i : I) → Fintype (A i)] hA g hg =>
+  Or.casesOn (subsingleton_or_nontrivial I) (fun hs => KM.SubsingletonPlayers.mainTheoremStatement_subsingleton hA g hg)
+    fun hn => KM.outcome_determinacy hA g hg
+theorem KM.corollaryStatement_proved : ∀ {I : Type} [inst : Fintype I] {A : I → Type}
+  [inst_1 : (i : I) → Fintype (A i)], KM.CorollaryStatement :=
+fun {I} [Fintype I] {A} [(i : I) → Fintype (A i)] =>
+  KM.corollaryStatement_of_mainTheoremStatement KM.mainTheoremStatement_proved
+theorem KM.exceptionalGames_null : ∀ {I : Type} {A : I → Type} [inst : Fintype I] [inst_1 : (i : I) → Fintype (A i)],
+  volume KM.exceptionalGames = 0 :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] =>
+  have heq :=
+    Set.ext fun g =>
+      of_eq_true
+        (Eq.trans
+          (congrArg
+            (Iff
+              ((∃ i,
+                  KM.gameMatrix g i ∈
+                    KM.Geometry.pureTieSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i))) ∨
+                ∃ i,
+                  KM.gameMatrix g i ∈
+                    KM.Geometry.exceptionalSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i))))
+            (Eq.trans
+              (Set.mem_union._simp_1 g
+                (⋃ i,
+                  {g |
+                    KM.gameMatrix g i ∈
+                      KM.Geometry.pureTieSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i))})
+                (⋃ i,
+                  {g |
+                    KM.gameMatrix g i ∈
+                      KM.Geometry.exceptionalSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i))}))
+              (congr (congrArg Or Set.mem_iUnion._simp_1) Set.mem_iUnion._simp_1)))
+          (iff_self
+            ((∃ i,
+                KM.gameMatrix g i ∈
+                  KM.Geometry.pureTieSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i))) ∨
+              ∃ i,
+                KM.gameMatrix g i ∈
+                  KM.Geometry.exceptionalSet (Fintype.card (A i)) (Fintype.card (KM.OpponentProfile A i)))));
+  Eq.mpr (id (congrArg (fun _a => volume _a = 0) heq))
+    (measure_union_null (measure_iUnion_null KM.pure_tie_cylinder_null)
+      (measure_iUnion_null KM.local_exceptional_cylinder_null))
+'KM.outcome_determinacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.mainTheoremStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.corollaryStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.exceptionalGames_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KM.MainTheoremStatement : {I : Type} → {A : I → Type} → [Fintype I] → [(i : I) → Fintype (A i)] → Prop :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] =>
+  KM.PaperActionHypothesis → ∀ g ∉ KM.exceptionalGames, KM.OutcomeDeterminacy g
+def KM.OutcomeDeterminacy : {I : Type} →
+  {A : I → Type} → [Fintype I] → [(i : I) → Fintype (A i)] → KM.BaseGame I A → Prop :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] g =>
+  ∀ (ε : ℝ),
+    0 < ε → ∀ (ρ : ℝ), 0 < ρ → ∃ E, E.IsFinite ∧ E.IsEpsilonElaboration g ε ∧ (∃ σ, E.IsBNE σ) ∧ E.outcomeDiameter < ρ
+def KM.CorollaryStatement : {I : Type} → {A : I → Type} → [Fintype I] → [(i : I) → Fintype (A i)] → Prop :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] =>
+  KM.PaperActionHypothesis → ∀ g ∉ KM.exceptionalGames, {a | KM.KMRobust g a}.Subsingleton
+def KM.KMRobust : {I : Type} →
+  {A : I → Type} → [Fintype I] → [(i : I) → Fintype (A i)] → KM.BaseGame I A → KM.ActionProfile I A → Prop :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] g a =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ εbar,
+        0 < εbar ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ε ≤ εbar →
+                ∀ (E : KM.Elaboration I A), E.IsEpsilonElaboration g ε → ∃ σ, E.IsBNE σ ∧ 1 - δ ≤ E.outcomeMass σ a
+def KM.Elaboration.IsNormal : {I : Type} →
+  {A : I → Type} → (E : KM.Elaboration I A) → KM.BaseGame I A → (i : I) → E.Types i → Prop :=
+fun {I} {A} E g i tᵢ =>
+  ∀ (t : E.State), t i = tᵢ → 0 < E.prior.mass t → ∀ (a : KM.ActionProfile I A), E.payoff i a t = g i a
+def KM.Elaboration.IsEpsilonElaboration : {I : Type} →
+  {A : I → Type} → KM.Elaboration I A → KM.BaseGame I A → ℝ → Prop :=
+fun {I} {A} E g ε => 0 ≤ ε ∧ 1 - ε ≤ E.prior.eventMass {t | ∀ (i : I), E.IsNormal g i (t i)}
+def KM.Elaboration.outcomeMass : {I : Type} →
+  {A : I → Type} → [Fintype I] → (E : KM.Elaboration I A) → E.Strategy → KM.ActionProfile I A → ℝ :=
+fun {I} {A} [Fintype I] E σ a => ∑' (t : E.State), E.prior.mass t * ∏ i, (σ i (t i)).mass (a i)
+def KM.Elaboration.outcomeDiameter : {I : Type} →
+  {A : I → Type} → [Fintype I] → [(i : I) → Fintype (A i)] → KM.Elaboration I A → ℝ :=
+fun {I} {A} [Fintype I] [(i : I) → Fintype (A i)] E => sSup E.outcomeDistances
+'KM.IndependentMainAudit.main_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.IndependentMainAudit.corollary_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.IndependentMainAudit.exact_exceptional_set_null' depends on axioms: [propext, Classical.choice, Quot.sound]

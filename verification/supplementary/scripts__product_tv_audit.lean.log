@@ -1,0 +1,14 @@
+Command: lake env lean scripts/product_tv_audit.lean
+Started UTC: 2026-09-09T15:13:32.818001+00:00
+
+'KM.tv_actionMeasure_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.tv_uniform_date_average_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.jointLaw_tv_eq_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.tv_jointLaw_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_eq_full_date_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_tv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_tv_le_of_coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_candidate_diameter_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_diameter_of_euclidean_control_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.sharedPathDateLaw_diameter_rate_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.independentAction_tv_le' depends on axioms: [propext, Classical.choice, Quot.sound]

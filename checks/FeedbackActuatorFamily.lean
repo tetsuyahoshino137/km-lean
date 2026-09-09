@@ -1,0 +1,15 @@
+import KM.FeedbackActuatorIdealOutput
+
+#print KM.FeedbackActuatorFamily.Parameters
+#check @KM.FeedbackActuatorFamily.exists_component_family
+#check @KM.FeedbackActuatorMergedInputs.exists_simultaneous_outputs
+#check @KM.FeedbackActuatorIdealOutput.rawIdealOutput_with_original_eq_idealScores
+#print axioms KM.ProbeStrategyCoordinates.strategyOfPoint_pointOfStrategy
+#print axioms KM.ProbeStrategyCoordinates.pointOfStrategy_strategyOfPoint
+#print axioms KM.FeedbackActuatorFamily.sum_physicalMass
+#print axioms KM.FeedbackActuatorMergedInputs.mergedNormalizer_eq
+#print axioms KM.FeedbackActuatorMergedInputs.merged_original_prior
+#print axioms KM.FeedbackActuatorMergedInputs.exists_simultaneous_outputs
+#print axioms KM.FeedbackActuatorIdealOutput.rawIdealOutput_with_original_eq_idealScores
+#print axioms KM.FeedbackActuatorIdealOutput.exists_original_payoff_bound
+#print axioms KM.FeedbackActuatorIdealOutput.selected_physicalMass_bad

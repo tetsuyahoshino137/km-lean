@@ -1,0 +1,33 @@
+Command: lake env lean scripts/direct_correction_audit.lean
+Started UTC: 2026-09-09T15:12:06.724720+00:00
+
+def KM.Geometry.DirectBeliefCorrectionAt : {m k : ℕ} → KM.Geometry.PayoffMatrix m k → Prop :=
+fun {m k} G =>
+  ∃ r C,
+    0 < r ∧
+      0 < C ∧
+        ∀ (κ : ℝ),
+          0 < κ →
+            κ < r →
+              C * κ ≤ 1 / 2 →
+                ∀ (lam : ℝ),
+                  2 * C * κ ≤ lam →
+                    ∃ R,
+                      Continuous R ∧
+                        (∀ (q : KM.Geometry.simplex k) (e : KM.Geometry.errorBall m κ),
+                            KM.Geometry.maximizers
+                                (KM.Geometry.interimPayoff G (KM.Geometry.mixture (↑q) (↑(R (q, e))) lam)) =
+                              KM.Geometry.maximizers fun a => KM.Geometry.interimPayoff G (↑q) a + ↑e a) ∧
+                          (∀ (q : KM.Geometry.simplex k) (e : KM.Geometry.errorBall m κ), ↑e = 0 → R (q, e) = q) ∧
+                            ∀ (q : KM.Geometry.simplex k) (e : KM.Geometry.errorBall m κ) (c : Fin k),
+                              ↑q c = 0 → ↑(R (q, e)) c = 0
+def KM.Geometry.DirectBeliefCorrectionStatement : Prop :=
+∀ (m k : ℕ), 0 < m → 0 < k → ∀ G ∉ KM.Geometry.exceptionalSet m k, KM.Geometry.DirectBeliefCorrectionAt G
+'KM.Geometry.directBeliefCorrectionAt_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.directBeliefCorrectionStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.exceptionalSet_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.generic_geometry_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.gramCoordinates_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.face_chain_interpolation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.finite_closed_pasting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.Geometry.interpolated_correction_sign_support' depends on axioms: [propext, Classical.choice, Quot.sound]

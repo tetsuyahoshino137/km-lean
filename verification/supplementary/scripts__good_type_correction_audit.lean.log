@@ -1,0 +1,13 @@
+Command: lake env lean scripts/good_type_correction_audit.lean
+Started UTC: 2026-09-09T15:12:53.621972+00:00
+
+'KM.GoodTypeCorrection.generic_uniform_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypeCorrection.canonical_mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypeCorrection.beliefMixture_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypeCorrection.actual_good_type_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.GoodTypeCorrection.generic_all_finite_good_type_corrections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.GoodTypeCorrection.generic_fixed_extension_good_type_corrections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

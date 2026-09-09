@@ -1,0 +1,22 @@
+Command: lake env lean scripts/finite_expectation_audit.lean
+Started UTC: 2026-09-09T15:12:46.231332+00:00
+
+'KM.DiscreteProb.mean_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_smul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_clm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.norm_mean_le_mean_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.norm_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.norm_mean_le_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.mean_congr_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.condition_mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.condition_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.condition_mean_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.DiscreteProb.condition_mean_congr' depends on axioms: [propext, Classical.choice, Quot.sound]

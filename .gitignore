@@ -1,0 +1,11 @@
+.lake/
+.tools/
+.cache/
+logs/
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc

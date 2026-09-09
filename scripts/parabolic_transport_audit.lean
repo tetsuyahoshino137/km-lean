@@ -1,0 +1,36 @@
+import KM.ParabolicActualFeedback
+
+#print axioms KM.Analysis.ParabolicTransport.operatorPullback_apply
+#print axioms KM.Analysis.ParabolicTransport.pullback_contDiff
+#print axioms KM.Analysis.ParabolicTransport.fderiv_pullback
+#print axioms KM.Analysis.ParabolicTransport.norm_fderiv_pullback
+#print axioms KM.Analysis.ParabolicTransport.bilinearPullback_apply
+#print axioms KM.Analysis.ParabolicTransport.second_fderiv_pullback
+#print axioms KM.Analysis.ParabolicTransport.norm_second_fderiv_pullback
+#print axioms KM.Analysis.ParabolicTransport.norm_fderiv_pullback_sub
+#print axioms KM.Analysis.ParabolicTransport.norm_second_fderiv_pullback_sub
+#print axioms KM.Analysis.ParabolicTransport.laplacian_pullback
+#print axioms KM.Analysis.ParabolicTransport.reverse_mem_unit
+#print axioms KM.Analysis.ParabolicTransport.backward_terminal
+#print axioms KM.Analysis.ParabolicTransport.backward_contDiff
+#print axioms KM.Analysis.ParabolicTransport.backward_gradient_bound
+#print axioms KM.Analysis.ParabolicTransport.backward_hessian_bound
+#print axioms KM.Analysis.ParabolicTransport.backward_hessian_holder
+#print axioms KM.Analysis.ParabolicTransport.backward_hasDerivWithinAt
+#print axioms KM.Analysis.ParabolicTransport.reverse_time_distance
+#print axioms KM.Analysis.ParabolicTransport.backward_timeDerivative_holder
+#print axioms KM.Analysis.ParabolicTransport.backward_gradient_time_holder
+#print axioms KM.Analysis.ParabolicTransport.backward_hessian_time_holder
+#print axioms KM.Analysis.ParabolicTransport.backward_pde
+#print axioms KM.Analysis.ParabolicTransport.forward_payoff_feedback_asymptotics
+#print axioms KM.Analysis.ParabolicTransport.forward_payoff_exists_noise_size
+#print axioms KM.Analysis.ParabolicTransport.forwardValue_at_mem
+#print axioms KM.Analysis.ParabolicTransport.forwardTime_at_mem
+#print axioms KM.Analysis.ParabolicTransport.forwardValue_initial
+#print axioms KM.Analysis.ParabolicTransport.forwardValue_contDiff
+#print axioms KM.Analysis.ParabolicTransport.forwardValue_hasDerivWithinAt
+#print axioms KM.Analysis.ParabolicTransport.forwardTime_pde
+#print axioms KM.Analysis.ParabolicTransport.forwardValue_bounds
+#print axioms KM.Analysis.ParabolicTransport.payoffCoordinateDrift_coe
+#print axioms KM.Analysis.ParabolicTransport.payoffCoordinateDrift_lipschitz
+#print axioms KM.Analysis.ParabolicTransport.smooth_payoff_feedback_concentration

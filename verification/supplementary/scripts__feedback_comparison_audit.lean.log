@@ -1,0 +1,22 @@
+Command: lake env lean scripts/feedback_comparison_audit.lean
+Started UTC: 2026-09-09T15:12:21.843963+00:00
+
+'KM.ConditionalComparison.consistencyBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.grid_time_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.grid_next_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.uniform_one_step_on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.canonicalForward_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.canonicalForward_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.forwardSequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.backwardSequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.comparisonSequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.actual_feedback_backward_from_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.ConditionalComparison.actual_feedback_backward_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.ConditionalComparison.actual_feedback_forward_from_backward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KM.ConditionalComparison.actual_feedback_full_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

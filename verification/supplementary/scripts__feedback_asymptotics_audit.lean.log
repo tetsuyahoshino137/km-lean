@@ -1,0 +1,13 @@
+Command: lake env lean scripts/feedback_asymptotics_audit.lean
+Started UTC: 2026-09-09T15:12:13.845778+00:00
+
+'KM.ConditionalComparison.inverse_nat_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.inverse_nat_power_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.eventually_positive_small_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.feedbackRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.feedbackDiameter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.feedbackRadius_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.feedbackDiameter_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.feedback_laws_tendsto_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.actual_feedback_law_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.ConditionalComparison.exists_noise_size_for_completion' depends on axioms: [propext, Classical.choice, Quot.sound]

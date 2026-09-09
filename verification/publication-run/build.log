@@ -1,0 +1,2467 @@
+✔ [7351/7612] Built FixedPointTheorems.cubical_sperner_prep (12s)
+✔ [7352/7612] Built FixedPointTheorems.convex_homeos (12s)
+ℹ [7353/7612] Built KM.MovingIntegral (14s)
+info: KM/MovingIntegral.lean:49:0: 'KM.Analysis.movingIntegral_hasDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7354/7612] Built KM.RightDerivativeRegularity (15s)
+info: KM/RightDerivativeRegularity.lean:39:0: 'KM.Analysis.hasDerivAt_of_continuous_rightDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/RightDerivativeRegularity.lean:40:0: 'KM.Analysis.hasDerivWithinAt_of_continuous_rightDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7355/7612] Built KM.FiniteIndicatorSums (73s)
+ℹ [7356/7612] Built KM.FiniteConditionalNumerator (73s)
+info: KM/FiniteConditionalNumerator.lean:28:0: 'KM.finite_conditional_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7357/7612] Built KM.QuantileActuatorMassAlgebra (74s)
+info: KM/QuantileActuatorMassAlgebra.lean:95:0: 'KM.QuantileActuatorMass.normalizers_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorMassAlgebra.lean:96:0: 'KM.QuantileActuatorMass.output_mass_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorMassAlgebra.lean:97:0: 'KM.QuantileActuatorMass.exists_internal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7358/7612] Built KM.Parameters (61s)
+warning: KM/Parameters.lean:26:5: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/Parameters.lean:32:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/Parameters.lean:52:0: 'KM.exists_regularization_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/Parameters.lean:53:0: 'KM.exists_noise_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7359/7612] Built KM.Gate (60s)
+info: KM/Gate.lean:50:0: 'KM.gate_output_eq_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/Gate.lean:51:0: 'KM.probability_scaling_preserves_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7360/7612] Built KM.FiniteNoiseBounds (63s)
+⚠ [7361/7612] Built KM.SmoothCutoff (77s)
+warning: KM/SmoothCutoff.lean:12:0: automatically included section variable(s) unused in theorem `KM.Analysis.compact_support_global_bound`:
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/SmoothCutoff.lean:54:0: 'KM.Analysis.exists_smooth_cutoff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/SmoothCutoff.lean:75:0: 'KM.Analysis.exists_smooth_cutoff_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7362/7612] Built KM.BoundedC1 (78s)
+warning: KM/BoundedC1.lean:48:0: automatically included section variable(s) unused in theorem `KM.Analysis.boundedC1Subspace_closed`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BoundedC1.lean:69:0: automatically included section variable(s) unused in theorem `KM.Analysis.norm_le_c1Norm`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BoundedC1.lean:75:0: automatically included section variable(s) unused in theorem `KM.Analysis.c1Norm_le_two_norm`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/BoundedC1.lean:79:0: 'KM.Analysis.boundedC1Subspace_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/BoundedC1.lean:80:0: 'KM.Analysis.boundedC1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7363/7612] Built KM.HeatKernel (67s)
+info: KM/HeatKernel.lean:72:0: 'KM.Analysis.heat_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatKernel.lean:73:0: 'KM.Analysis.heat_uniform_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatKernel.lean:74:0: 'KM.Analysis.heat_preserves_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7364/7612] Built KM.TaylorHolder (79s)
+warning: KM/TaylorHolder.lean:35:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/TaylorHolder.lean:35:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/TaylorHolder.lean:57:52: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵a̵d̵d̵_̵z̵e̵r̵o̵,̵m̵a̵p̵_̵z̵e̵r̵o̵,̵s̵m̵u̵l̵_̵z̵e̵r̵o̵,̵s̵u̵b̵_̵s̵e̵l̵f̵,̵s̵u̵b̵_̵z̵e̵r̵o̵,̵n̵o̵r̵m̵_̵z̵e̵r̵o̵]̵[̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲m̲a̲p̲_̲z̲e̲r̲o̲,̲ ̲s̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲s̲u̲b̲_̲s̲e̲l̲f̲,̲ ̲n̲o̲r̲m̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/TaylorHolder.lean:107:43: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵a̵d̵d̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵s̵m̵u̵l̵,̵s̵u̵b̵_̵s̵e̵l̵f̵,̵s̵u̵b̵_̵z̵e̵r̵o̵,̵n̵o̵r̵m̵_̵z̵e̵r̵o̵]̵[̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲s̲m̲u̲l̲,̲ ̲s̲u̲b̲_̲s̲e̲l̲f̲,̲ ̲n̲o̲r̲m̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/TaylorHolder.lean:150:0: automatically included section variable(s) unused in theorem `KM.Analysis.parabolic_remainder_scale`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/TaylorHolder.lean:181:0: 'KM.Analysis.second_remainder_unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TaylorHolder.lean:182:0: 'KM.Analysis.spatial_taylor_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TaylorHolder.lean:183:0: 'KM.Analysis.temporal_taylor_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TaylorHolder.lean:184:0: 'KM.Analysis.parabolic_remainder_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TaylorHolder.lean:185:0: 'KM.Analysis.spatial_noise_taylor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7365/7612] Built FixedPointTheorems.cubical_sperner (10s)
+⚠ [7366/7612] Built KM.Model (53s)
+warning: KM/Model.lean:126:0: automatically included section variable(s) unused in theorem `KM.internal_payoff_bound_iff`:
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/Model.lean:161:23: unused variable `E`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7367/7612] Built KM.TotalVariation (53s)
+✔ [7368/7612] Built KM.PolynomialNull (54s)
+⚠ [7369/7612] Built KM.Regularization (56s)
+warning: KM/Regularization.lean:19:25: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/Regularization.lean:158:0: 'KM.Regularization.feedback_support_iff_regularized_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/Regularization.lean:159:0: 'KM.Regularization.regularized_max_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7370/7612] Built KM.CircuitApproximation (53s)
+warning: KM/CircuitApproximation.lean:67:0: automatically included section variable(s) unused in theorem `KM.Circuit.realizable_const`:
+  [Fintype P]
+  [CompactSpace ↑S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] [CompactSpace ↑S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/CircuitApproximation.lean:70:0: automatically included section variable(s) unused in theorem `KM.Circuit.realizable_neg`:
+  [Fintype P]
+  [CompactSpace ↑S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] [CompactSpace ↑S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/CircuitApproximation.lean:74:0: automatically included section variable(s) unused in theorem `KM.Circuit.realizable_sup`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/CircuitApproximation.lean:141:0: 'KM.Circuit.exists_expression_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CircuitApproximation.lean:212:0: 'KM.Circuit.exists_robust_expression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CircuitApproximation.lean:213:0: 'KM.Circuit.every_gate_evaluation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7371/7612] Built KM.Probe (52s)
+info: KM/Probe.lean:96:0: 'KM.probe_average_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7372/7612] Built KM.LaplacianTrace (51s)
+warning: KM/LaplacianTrace.lean:43:45: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [traceBilinear, ̲iteratedFDeriv_two_apply, ̲EuclideanSpace.basisFun_apply,
+      Matrix.cons_val_zero, ̲Matrix.cons_val_one,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/LaplacianTrace.lean:45:0: 'KM.Analysis.traceBilinear_fderiv_eq_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/LaplacianTrace.lean:46:0: 'KM.Analysis.traceBilinear_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7373/7612] Built KM.ParabolicNonlinearity (52s)
+warning: KM/ParabolicNonlinearity.lean:10:0: automatically included section variable(s) unused in theorem `KM.Analysis.operator_difference_bound`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicNonlinearity.lean:27:0: automatically included section variable(s) unused in theorem `KM.Analysis.nonlinearMap_bound`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ParabolicNonlinearity.lean:114:0: 'KM.Analysis.nonlinearMap_spatial_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicNonlinearity.lean:115:0: 'KM.Analysis.nonlinearMap_uniformContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicNonlinearity.lean:117:0: 'KM.Analysis.nonlinearMap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicNonlinearity.lean:118:0: 'KM.Analysis.nonlinearMap_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7374/7612] Built KM.SingularKernel (57s)
+info: KM/SingularKernel.lean:53:0: 'KM.Analysis.singular_sqrt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/SingularKernel.lean:54:0: 'KM.Analysis.heat_hessian_holder_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7375/7612] Built FixedPointTheorems.apply_cubical_sperner (10s)
+⚠ [7376/7612] Built KM.HeatC1 (60s)
+warning: KM/HeatC1.lean:18:0: automatically included section variable(s) unused in theorem `KM.Analysis.convolution_integrable`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/HeatC1.lean:24:0: automatically included section variable(s) unused in theorem `KM.Analysis.convolution_norm_le`:
+  [NormedSpace ℝ E]
+  [BorelSpace E]
+  [SecondCountableTopology E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/HeatC1.lean:95:0: 'KM.Analysis.convolution_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatC1.lean:96:0: 'KM.Analysis.convolutionC1_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatC1.lean:97:0: 'KM.Analysis.heatC1_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7377/7612] Built KM.FiniteDates (33s)
+warning: KM/FiniteDates.lean:52:0: automatically included section variable(s) unused in theorem `KM.FiniteDates.uniform_date_average`:
+  [Fintype I]
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FiniteDates.lean:58:0: 'KM.FiniteDates.shared_path_date_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FiniteDates.lean:59:0: 'KM.FiniteDates.conditional_shared_path_date_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7378/7612] Built KM.FiniteBlockMass (32s)
+info: KM/FiniteBlockMass.lean:40:0: 'KM.residual_mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7379/7612] Built KM.PayoffApproximation (32s)
+warning: KM/PayoffApproximation.lean:10:5: unused variable `hM`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/PayoffApproximation.lean:35:0: 'KM.weighted_payoff_difference_le_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7380/7612] Built KM.Corollary (33s)
+info: KM/Corollary.lean:90:0: 'KM.atMostOneRobust_of_outcomeDeterminacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7381/7612] Built KM.FiniteExpectation (36s)
+⚠ [7382/7612] Built KM.OutputLabels (31s)
+warning: KM/OutputLabels.lean:29:17: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  simp only [N̵a̵t̵.̵s̵u̵c̵c̵_̵e̵q̵_̵a̵d̵d̵_̵o̵n̵e̵,̵ ̵hz, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/OutputLabels.lean:127:11: unused variable `l`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/OutputLabels.lean:131:46: unused variable `l`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/OutputLabels.lean:180:0: 'KM.OutputLabels.clean_label_joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OutputLabels.lean:181:0: 'KM.OutputLabels.label_mixture_tv_le_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7383/7612] Built KM.HelperIncentives (35s)
+warning: KM/HelperIncentives.lean:58:0: automatically included section variable(s) unused in theorem `KM.Elaboration.low_probability_eq_one_sub_high`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/HelperIncentives.lean:145:0: 'KM.Elaboration.bne_binary_best_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HelperIncentives.lean:146:0: 'KM.Elaboration.bne_binary_best_response_of_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HelperIncentives.lean:147:0: 'KM.Elaboration.bne_gate_output_eq_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7384/7612] Built KM.TaylorSecondUniform (41s)
+info: KM/TaylorSecondUniform.lean:75:0: 'KM.Analysis.spatial_taylor_uniform_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TaylorSecondUniform.lean:76:0: 'KM.Analysis.spatial_taylor_global_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7385/7612] Built KM.Compactness (34s)
+⚠ [7386/7612] Built KM.ProductTV (43s)
+warning: KM/ProductTV.lean:206:0: automatically included section variable(s) unused in theorem `KM.sharedPathDateLaw_eq_full_date_sampling`:
+  [(i : I) → Fintype (B i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (B i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7387/7612] Built FixedPointTheorems.brouwer (13s)
+ℹ [7388/7612] Built KM.BestResponseLimit (32s)
+info: KM/BestResponseLimit.lean:29:0: 'KM.support_max_preserved_in_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7389/7612] Built KM.CircuitLinearization (32s)
+warning: KM/CircuitLinearization.lean:27:8: automatically included section variable(s) unused in theorem `KM.Circuit.Expr.mem_subterms`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/CircuitLinearization.lean:30:0: automatically included section variable(s) unused in theorem `KM.Circuit.Expr.subterms_trans`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/CircuitLinearization.lean:79:0: automatically included section variable(s) unused in theorem `KM.Circuit.Expr.nodeCoefficient_depth`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/CircuitLinearization.lean:122:0: 'KM.Circuit.Expr.affine_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7390/7612] Built KM.NashMap (33s)
+warning: KM/NashMap.lean:17:25: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/NashMap.lean:90:0: 'KM.NashMap.fixed_improve_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7391/7612] Built KM.ExceptionalSet (33s)
+⚠ [7392/7612] Built KM.RegularizedResponse (33s)
+warning: KM/RegularizedResponse.lean:46:0: automatically included section variable(s) unused in theorem `KM.Regularization.completing_square`:
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/RegularizedResponse.lean:54:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/RegularizedResponse.lean:109:13: `mul_le_mul_left` has been deprecated: Use `mul_le_mul_iff_right₀` instead
+info: KM/RegularizedResponse.lean:122:0: 'KM.Regularization.support_iff_eq_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/RegularizedResponse.lean:123:0: 'KM.Regularization.response_euclidean_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7393/7612] Built KM.IndexedLaplacian (34s)
+warning: KM/IndexedLaplacian.lean:44:45: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [traceBilinearOn, ̲iteratedFDeriv_two_apply, ̲EuclideanSpace.basisFun_apply,
+      Matrix.cons_val_zero, ̲Matrix.cons_val_one,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/IndexedLaplacian.lean:46:0: 'KM.Analysis.traceBilinearOn_fderiv_eq_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/IndexedLaplacian.lean:47:0: 'KM.Analysis.traceBilinearOn_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7394/7612] Built KM.Volterra (31s)
+warning: KM/Volterra.lean:66:43: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/Volterra.lean:120:0: 'KM.Analysis.singular_sqrt_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/Volterra.lean:121:0: 'KM.Analysis.integral_gronwall' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7395/7612] Built KM.ConsistencyAlgebra (38s)
+warning: KM/ConsistencyAlgebra.lean:26:33: unused variable `hCm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/ConsistencyAlgebra.lean:76:0: 'KM.Analysis.coefficient_change_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7396/7612] Built KM.GaussianMoments (39s)
+info: KM/GaussianMoments.lean:53:0: 'KM.Analysis.gaussianLaw_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7397/7612] Built KM.BeliefCorrection (54s)
+ℹ [7398/7612] Built KM.Targets (55s)
+info: KM/Targets.lean:59:0: 'KM.corollaryStatement_of_mainTheoremStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7399/7612] Built KM.NoisePrior (58s)
+warning: KM/NoisePrior.lean:140:19: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  simp [NoisePath, F̵i̵n̵t̵y̵p̵e̵.̵c̵a̵r̵d̵_̵f̵u̵n̵,̵ ̵← one_div_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/NoisePrior.lean:140:37: This simp argument is unused:
+  ← one_div_pow
+
+Hint: Omit it from the simp argument list.
+  simp [NoisePath, Fintype.card_fun,̵ ̵←̵ ̵o̵n̵e̵_̵d̵i̵v̵_̵p̵o̵w̵]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/NoisePrior.lean:378:26: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos hω,̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [7400/7612] Built KM.BadTypeTargets (61s)
+info: KM/BadTypeTargets.lean:52:0: 'KM.exists_bad_type_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7401/7612] Built KM.Completion (59s)
+✔ [7402/7612] Built KM.VolterraIteration (53s)
+⚠ [7403/7612] Built KM.LabelCounting (59s)
+warning: KM/LabelCounting.lean:34:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/LabelCounting.lean:34:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/LabelCounting.lean:94:0: 'KM.OutputLabels.nearMidpoints_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/LabelCounting.lean:95:0: 'KM.OutputLabels.unclean_fraction_paper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7404/7612] Built KM.ReadStates (60s)
+info: KM/ReadStates.lean:180:0: 'KM.Elaboration.payoffAtState_affine_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ReadStates.lean:181:0: 'KM.Elaboration.expectedPayoffNumerator_affine_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ReadStates.lean:182:0: 'KM.Elaboration.expectedPayoffNumerator_scaled_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ReadStates.lean:183:0: 'KM.Elaboration.expectedPayoffNumerator_active_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ReadStates.lean:184:0: 'KM.Elaboration.expectedPayoffNumerator_scaled_read_of_unnormalized_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [7405/7612] Built KM.FeedbackExistence (59s)
+warning: KM/FeedbackExistence.lean:17:0: automatically included section variable(s) unused in theorem `KM.FeedbackExistence.strategySet_compact`:
+  [Fintype C]
+  [∀ (c : C), Nonempty (A c)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [∀ (c : C), Nonempty (A c)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackExistence.lean:20:0: automatically included section variable(s) unused in theorem `KM.FeedbackExistence.strategySet_convex`:
+  [Fintype C]
+  [∀ (c : C), Nonempty (A c)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [∀ (c : C), Nonempty (A c)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackExistence.lean:24:0: automatically included section variable(s) unused in theorem `KM.FeedbackExistence.strategySet_nonempty`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FeedbackExistence.lean:50:0: 'KM.FeedbackExistence.continuous_evaluation_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackExistence.lean:51:0: 'brouwer_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7406/7612] Built KM.IndexedConsistency (59s)
+warning: KM/IndexedConsistency.lean:15:33: unused variable `hCm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/IndexedConsistency.lean:66:0: 'KM.Analysis.coefficient_change_remainder_bound_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7407/7612] Built KM.AffineCandidates (53s)
+⚠ [7408/7612] Built KM.BadTypeBlocks (53s)
+warning: KM/BadTypeBlocks.lean:40:0: automatically included section variable(s) unused in theorem `KM.BadTypeBlocks.binaryTarget_coordinate_continuous`:
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/BadTypeBlocks.lean:66:0: 'KM.BadTypeBlocks.binaryTarget_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/BadTypeBlocks.lean:67:0: 'KM.BadTypeBlocks.sum_nonreference_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7409/7612] Built KM.NoiseMoments (54s)
+warning: KM/NoiseMoments.lean:49:0: automatically included section variable(s) unused in theorem `KM.NoiseMoments.observe_flip_next`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/NoiseMoments.lean:276:0: automatically included section variable(s) unused in theorem `KM.NoiseMoments.conditional_tower`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/NoiseMoments.lean:297:0: automatically included section variable(s) unused in theorem `KM.NoiseMoments.conditional_contraction`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7410/7612] Built KM.OnePlayer (55s)
+warning: KM/OnePlayer.lean:45:0: automatically included section variable(s) unused in theorem `KM.OnePlayer.oneType_finite`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OnePlayer.lean:48:0: automatically included section variable(s) unused in theorem `KM.OnePlayer.oneType_normal`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OnePlayer.lean:70:8: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/OnePlayer.lean:72:0: automatically included section variable(s) unused in theorem `KM.OnePlayer.oneType_interim`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OnePlayer.lean:82:0: automatically included section variable(s) unused in theorem `KM.OnePlayer.oneType_outcome`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OnePlayer.lean:96:4: Try `simp at hc` instead of `simpa using hc`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: KM/OnePlayer.lean:160:0: automatically included section variable(s) unused in theorem `KM.OnePlayer.generic_payoff_injective`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/OnePlayer.lean:208:0: 'KM.OnePlayer.outcomeDeterminacy_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OnePlayer.lean:209:0: 'KM.OnePlayer.atMostOneRobust_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OnePlayer.lean:210:0: 'KM.OnePlayer.mainTheoremStatement_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OnePlayer.lean:211:0: 'KM.OnePlayer.corollaryStatement_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7411/7612] Built KM.FiniteConstruction (54s)
+warning: KM/FiniteConstruction.lean:31:0: automatically included section variable(s) unused in theorem `KM.Elaboration.outcomeMass_decomposition_of_state_partition`:
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7412/7612] Built KM.Genericity (57s)
+info: KM/Genericity.lean:132:0: 'KM.exceptionalGames_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7413/7612] Built KM.PayoffExtension (58s)
+warning: KM/PayoffExtension.lean:38:0: automatically included section variable(s) unused in theorem `KM.Analysis.blockSimplexes_mem_cube`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/PayoffExtension.lean:72:0: 'KM.Analysis.payoffPolynomial_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/PayoffExtension.lean:73:0: 'KM.Analysis.exists_payoff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7414/7612] Built KM.GaussianDerivative (63s)
+warning: KM/GaussianDerivative.lean:32:32: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [id_eq, sub_zero, p̵o̵w̵_̵o̵n̵e̵,̵ ̵Nat.cast_ofNat, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GaussianDerivative.lean:34:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/GaussianDerivative.lean:131:0: 'KM.Analysis.gaussianPDFReal_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDerivative.lean:132:0: 'KM.Analysis.gaussianReal_abs_first_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDerivative.lean:133:0: 'KM.Analysis.deriv_gaussianPDFReal_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDerivative.lean:134:0: 'KM.Analysis.deriv_gaussianPDFReal_L1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDerivative.lean:135:0: 'KM.Analysis.heat_gaussian_derivative_L1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7415/7612] Built KM.HeatContinuity (64s)
+info: KM/HeatContinuity.lean:137:0: 'KM.Analysis.heatBCF_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatContinuity.lean:138:0: 'KM.Analysis.heatBCF_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatContinuity.lean:139:0: 'KM.Analysis.heatC1_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatContinuity.lean:140:0: 'KM.Analysis.heatC1_c1Norm_sub_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7416/7612] Built KM.QuantileLabels (58s)
+info: KM/QuantileLabels.lean:313:0: 'KM.OutputLabels.quantileLaw_tv_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileLabels.lean:314:0: 'KM.OutputLabels.output_label_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileLabels.lean:315:0: 'KM.OutputLabels.clean_flags_are_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7417/7612] Built KM.GeometryStability (50s)
+✔ [7418/7612] Built KM.GoodTypes (50s)
+⚠ [7419/7612] Built KM.FeedbackImplementationLimit (53s)
+warning: KM/FeedbackImplementationLimit.lean:25:0: automatically included section variable(s) unused in theorem `KM.FeedbackImplementation.original_coordinate_continuous`:
+  [Fintype I]
+  [(i : I) → Fintype (T i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (T i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackImplementationLimit.lean:29:0: automatically included section variable(s) unused in theorem `KM.FeedbackImplementation.bne_scaled_numerator_support`:
+  [(i : I) → Fintype (T i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (T i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackImplementationLimit.lean:41:0: automatically included section variable(s) unused in theorem `KM.FeedbackImplementation.numerator_limit_of_uniform_approximation`:
+  [(i : I) → Fintype (T i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (T i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FeedbackImplementationLimit.lean:95:0: 'KM.FeedbackImplementation.numerator_limit_of_uniform_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/FeedbackImplementationLimit.lean:96:0: 'KM.FeedbackImplementation.every_bne_subsequence_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7420/7612] Built KM.FiniteBNE (53s)
+info: KM/FiniteBNE.lean:106:0: 'KM.Elaboration.bne_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FiniteBNE.lean:107:0: 'KM.Elaboration.bne_exists_of_paper_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7421/7612] Built KM.FeedbackDrift (50s)
+warning: KM/FeedbackDrift.lean:16:0: automatically included section variable(s) unused in theorem `KM.Analysis.feedbackDrift_simplexes`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackDrift.lean:84:23: `mul_le_mul_right` has been deprecated: Use `mul_le_mul_iff_left₀` instead
+info: KM/FeedbackDrift.lean:94:0: 'KM.Analysis.feedbackDrift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackDrift.lean:95:0: 'KM.Analysis.feedbackDrift_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7422/7612] Built KM.ConditionalNoiseExpansion (53s)
+warning: KM/ConditionalNoiseExpansion.lean:49:0: automatically included section variable(s) unused in theorem `KM.NoiseMoments.noiseVector_one_eq`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ConditionalNoiseExpansion.lean:217:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7423/7612] Built KM.GaussianHolder (48s)
+warning: KM/GaussianHolder.lean:94:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/GaussianHolder.lean:96:0: 'KM.Analysis.gaussianLaw_fractional_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianHolder.lean:97:0: 'KM.Analysis.heat_holder_increment_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7424/7612] Built KM.HeatSemigroup (48s)
+info: KM/HeatSemigroup.lean:70:0: 'KM.Analysis.gaussianLaw_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSemigroup.lean:71:0: 'KM.Analysis.heatC1_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7425/7612] Built KM.GaussianDensity (57s)
+warning: KM/GaussianDensity.lean:72:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/GaussianDensity.lean:253:0: 'KM.Analysis.gaussianDensity_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDensity.lean:254:0: 'KM.Analysis.gaussianLaw_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDensity.lean:255:0: 'KM.Analysis.fderiv_gaussianDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDensity.lean:256:0: 'KM.Analysis.fderiv_gaussianDensity_L1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianDensity.lean:257:0: 'KM.Analysis.heat_gaussianDensity_fderiv_L1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7426/7612] Built KM.FiniteLabelScores (39s)
+info: KM/FiniteLabelScores.lean:67:0: 'KM.OutputLabels.clean_finite_joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7427/7612] Built KM.TimeAgentFeedback (35s)
+warning: KM/TimeAgentFeedback.lean:45:51: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/TimeAgentFeedback.lean:65:0: automatically included section variable(s) unused in theorem `KM.TimeAgentFeedback.dateBlock_simplex`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TimeAgentFeedback.lean:86:0: automatically included section variable(s) unused in theorem `KM.TimeAgentFeedback.strategy_coordinate_continuous`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7428/7612] Built KM.FiniteConstructionWithBNE (35s)
+info: KM/FiniteConstructionWithBNE.lean:48:0: 'KM.finite_construction_with_bne' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7429/7612] Built KM.FiniteStateBuilder (34s)
+warning: KM/FiniteStateBuilder.lean:21:0: automatically included section variable(s) unused in theorem `KM.FiniteStateBuilder.atomPayoff_at_atom`:
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (T i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] [(i : I) → Fintype (T i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteStateBuilder.lean:29:0: automatically included section variable(s) unused in theorem `KM.FiniteStateBuilder.atomPayoff_bounded`:
+  [(i : I) → Fintype (T i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (T i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FiniteStateBuilder.lean:166:0: 'KM.FiniteStateBuilder.build_interimNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FiniteStateBuilder.lean:168:0: 'KM.FiniteStateBuilder.build_normal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FiniteStateBuilder.lean:169:0: 'KM.FiniteStateBuilder.build_bne_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FiniteStateBuilder.lean:170:0: 'KM.FiniteStateBuilder.build_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7430/7612] Built KM.RealizationMassAccounting (37s)
+warning: KM/RealizationMassAccounting.lean:98:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/RealizationMassAccounting.lean:98:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/RealizationMassAccounting.lean:127:0: 'KM.RealizationMassAccounting.actual_noise_outputMass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/RealizationMassAccounting.lean:128:0: 'KM.RealizationMassAccounting.normal_mass_KD' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7431/7612] Built KM.CandidatePersistence (38s)
+info: KM/CandidatePersistence.lean:139:0: 'KM.Geometry.all_candidate_supports_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CandidatePersistence.lean:210:0: 'KM.Geometry.all_candidate_coincidences_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CandidatePersistence.lean:211:0: 'KM.Geometry.all_candidate_feasibility_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7432/7612] Built KM.SubsingletonPlayers (35s)
+warning: KM/SubsingletonPlayers.lean:49:8: automatically included section variable(s) unused in theorem `KM.SubsingletonPlayers.actionAt_self`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/SubsingletonPlayers.lean:97:0: automatically included section variable(s) unused in theorem `KM.SubsingletonPlayers.completeInformation_outcome`:
+  [Subsingleton I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/SubsingletonPlayers.lean:170:0: 'KM.SubsingletonPlayers.mainTheoremStatement_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/SubsingletonPlayers.lean:171:0: 'KM.SubsingletonPlayers.corollaryStatement_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7433/7612] Built KM.HeatTime (34s)
+info: KM/HeatTime.lean:70:0: 'KM.Analysis.heatC1_uniformContinuous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7434/7612] Built KM.OneStepConsistency (37s)
+info: KM/OneStepConsistency.lean:36:0: 'KM.Analysis.mean_spatial_noise_taylor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: KM/OneStepConsistency.lean:77:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/OneStepConsistency.lean:77:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/OneStepConsistency.lean:132:0: 'KM.Analysis.conditional_spatial_taylor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OneStepConsistency.lean:133:0: 'KM.Analysis.conditional_one_step_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7435/7612] Built KM.GaussianCovariance (53s)
+warning: KM/GaussianCovariance.lean:70:49: This simp argument is unused:
+  NNReal.coe_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵p̵o̵w̵,̵R̵e̵a̵l̵.̵s̵q̵_̵s̵q̵r̵t̵ ̵t̵.̵c̵o̵e̵_̵n̵o̵n̵n̵e̵g̵,̵N̵N̵R̵e̵a̵l̵.̵c̵o̵e̵_̵m̵u̵l̵,̵N̵N̵R̵e̵a̵l̵.̵c̵o̵e̵_̵p̵o̵w̵]̵[̲m̲u̲l̲_̲p̲o̲w̲,̲ ̲R̲e̲a̲l̲.̲s̲q̲_̲s̲q̲r̲t̲ ̲t̲.̲c̲o̲e̲_̲n̲o̲n̲n̲e̲g̲,̲ ̲N̲N̲R̲e̲a̲l̲.̲c̲o̲e̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GaussianCovariance.lean:70:64: This simp argument is unused:
+  NNReal.coe_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵p̵o̵w̵,̵R̵e̵a̵l̵.̵s̵q̵_̵s̵q̵r̵t̵ ̵t̵.̵c̵o̵e̵_̵n̵o̵n̵n̵e̵g̵,̵N̵N̵R̵e̵a̵l̵.̵c̵o̵e̵_̵m̵u̵l̵,̵N̵N̵R̵e̵a̵l̵.̵c̵o̵e̵_̵p̵o̵w̵]̵[̲m̲u̲l̲_̲p̲o̲w̲,̲ ̲R̲e̲a̲l̲.̲s̲q̲_̲s̲q̲r̲t̲ ̲t̲.̲c̲o̲e̲_̲n̲o̲n̲n̲e̲g̲,̲ ̲N̲N̲R̲e̲a̲l̲.̲c̲o̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GaussianCovariance.lean:96:0: automatically included section variable(s) unused in theorem `KM.Analysis.gaussianLaw_integrable_bilinear`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GaussianCovariance.lean:110:0: automatically included section variable(s) unused in theorem `KM.Analysis.gaussianLaw_integrable_linear`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GaussianCovariance.lean:164:0: automatically included section variable(s) unused in theorem `KM.Analysis.gaussianLaw_integral_standard_scaling`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/GaussianCovariance.lean:171:0: 'KM.Analysis.gaussianLaw_integral_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianCovariance.lean:172:0: 'KM.Analysis.gaussianLaw_integral_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianCovariance.lean:173:0: 'KM.Analysis.gaussianLaw_integral_coordinate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GaussianCovariance.lean:174:0: 'KM.Analysis.gaussianLaw_standard_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7436/7612] Built KM.HeatSmoothing (60s)
+warning: KM/HeatSmoothing.lean:114:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: KM/HeatSmoothing.lean:90:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/HeatSmoothing.lean:114:10: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: KM/HeatSmoothing.lean:344:0: 'KM.Analysis.coordinateVolume_addHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:345:0: 'KM.Analysis.probabilityConvolution_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:346:0: 'KM.Analysis.gaussianDensityDerivative_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:347:0: 'KM.Analysis.gaussianShiftEnvelope_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:348:0: 'KM.Analysis.probabilityConvolution_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:349:0: 'KM.Analysis.smoothedDerivative_uniformContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:350:0: 'KM.Analysis.positiveTimeHeatC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:351:0: 'KM.Analysis.positiveTimeHeatC1_derivative_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:352:0: 'KM.Analysis.positiveTimeHeatC1_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:353:0: 'KM.Analysis.heatBCF_fderiv_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothing.lean:354:0: 'KM.Analysis.heatBCF_fderiv_uniformContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7437/7612] Built KM.TrimmedFiniteStateBuilder (49s)
+warning: KM/TrimmedFiniteStateBuilder.lean:18:0: automatically included section variable(s) unused in theorem `KM.TrimmedFiniteStateBuilder.observation_injective`:
+  [Fintype I]
+  [(i : I) → Fintype (T i)]
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (T i)] [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TrimmedFiniteStateBuilder.lean:30:0: automatically included section variable(s) unused in theorem `KM.TrimmedFiniteStateBuilder.reachable`:
+  [Fintype I]
+  [(i : I) → Fintype (T i)]
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (T i)] [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7438/7612] Built KM.ActualImplementationLimit (54s)
+info: KM/ActualImplementationLimit.lean:34:0: 'KM.actual_time_agent_limits_of_uniform_numerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7439/7612] Built KM.TimeAgentPayoff (55s)
+warning: KM/TimeAgentPayoff.lean:108:13: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [̵e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵i̵t̵e̵_̵t̵r̵u̵e̵,̵[̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [7440/7612] Built KM.ActualCompletion (55s)
+info: KM/ActualCompletion.lean:59:0: 'KM.actual_time_agent_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7441/7612] Built KM.JointQuantileTV (59s)
+info: KM/JointQuantileTV.lean:104:0: 'KM.OutputLabels.joint_quantile_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/JointQuantileTV.lean:105:0: 'KM.OutputLabels.exists_joint_quantile_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/JointQuantileTV.lean:106:0: 'KM.OutputLabels.exists_joint_quantile_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7442/7612] Built KM.TimeAgentDynamics (59s)
+warning: KM/TimeAgentDynamics.lean:56:0: automatically included section variable(s) unused in theorem `KM.TimeAgentDynamics.control_prefix_invariant`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TimeAgentDynamics.lean:113:0: automatically included section variable(s) unused in theorem `KM.TimeAgentDynamics.noise_step_eq_scaledIncrement`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/TimeAgentDynamics.lean:278:0: 'KM.TimeAgentDynamics.forwardState_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TimeAgentDynamics.lean:279:0: 'KM.TimeAgentDynamics.backwardState_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TimeAgentDynamics.lean:280:0: 'KM.TimeAgentDynamics.feedback_equilibrium_iff_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TimeAgentDynamics.lean:281:0: 'KM.TimeAgentDynamics.equilibrium_forward_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/TimeAgentDynamics.lean:282:0: 'KM.TimeAgentDynamics.feedback_equilibrium_discrete_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7443/7612] Built KM.GateExtension (56s)
+warning: KM/GateExtension.lean:196:26: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [atomPayoff, Elaboration.insertAction, helperPayoff, ↓reduceDIte, Bool.true_eq_false,
+  ̲  ̲ ̲ ̲ ̲ ̲B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateExtension.lean:206:8: This simp argument is unused:
+  Bool.true_eq_false
+
+Hint: Omit it from the simp argument list.
+  simp only [atomPayoff, Elaboration.insertAction, helperPayoff, hh, hl, ↓reduceDIte,
+         ̵ ̵Bool.t̵r̵u̵e̵_̵e̵q̵_̵false,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_eq_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateExtension.lean:206:28: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [atomPayoff, Elaboration.insertAction, helperPayoff, hh, hl, ↓reduceDIte,
+         ̵ ̵Bool.true_eq_false, B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵,̵ ̵↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateExtension.lean:281:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/GateExtension.lean:303:37: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Fintype.sum_sum_type, sum_extra, observe, Sum.inl_ne_inr, ↓reduceIte,
+      Finset.sum_const_zero, zero_add,̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateExtension.lean:378:0: automatically included section variable(s) unused in theorem `KM.GateExtension.positive_row_iff`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GateExtension.lean:383:0: automatically included section variable(s) unused in theorem `KM.GateExtension.positive_column_iff`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/GateExtension.lean:422:0: 'KM.GateExtension.exists_small_coordinate_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:424:0: 'KM.GateExtension.every_bne_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:425:0: 'KM.GateExtension.game_bne_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:427:0: 'KM.GateExtension.controller_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:428:0: 'KM.GateExtension.output_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:430:0: 'KM.GateExtension.original_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateExtension.lean:431:0: 'KM.GateExtension.expectation_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7444/7612] Built KM.OriginalStateDecomposition (61s)
+warning: KM/OriginalStateDecomposition.lean:53:13: unused variable `hΛ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/OriginalStateDecomposition.lean:83:0: automatically included section variable(s) unused in theorem `KM.OriginalStateDecomposition.originalState_injective`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (O i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OriginalStateDecomposition.lean:92:0: automatically included section variable(s) unused in theorem `KM.OriginalStateDecomposition.originalLaw_probability`:
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/OriginalStateDecomposition.lean:106:0: automatically included section variable(s) unused in theorem `KM.OriginalStateDecomposition.residualWeight_nonneg`:
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/OriginalStateDecomposition.lean:178:0: 'KM.OriginalStateDecomposition.full_outcome_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OriginalStateDecomposition.lean:179:0: 'KM.OriginalStateDecomposition.full_outcome_tv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/OriginalStateDecomposition.lean:180:0: 'KM.OriginalStateDecomposition.normality_mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7445/7612] Built KM.SignCells (48s)
+info: KM/SignCells.lean:161:0: 'KM.Geometry.feasible_candidate_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7446/7612] Built KM.BeliefCoordinates (39s)
+warning: KM/BeliefCoordinates.lean:26:8: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.reindex_apply`:
+  [Fintype B]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BeliefCoordinates.lean:29:8: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.reindex_symm`:
+  [Fintype B]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BeliefCoordinates.lean:46:0: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.reindex_continuous`:
+  [Fintype B]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BeliefCoordinates.lean:49:0: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.reindex_support`:
+  [Fintype B]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BeliefCoordinates.lean:54:0: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.reindex_positive_iff`:
+  [Fintype B]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/BeliefCoordinates.lean:140:0: automatically included section variable(s) unused in theorem `KM.BeliefCoordinates.actionVector_maximizers`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7447/7612] Built KM.GateNetwork (36s)
+warning: KM/GateNetwork.lean:50:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: KM/GateNetwork.lean:50:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: KM/GateNetwork.lean:50:26: 'subst_vars' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: KM/GateNetwork.lean:50:41: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: KM/GateNetwork.lean:64:8: automatically included section variable(s) unused in theorem `KM.GateNetwork.wire_self`:
+  [Fintype T]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7448/7612] Built KM.ConditionalComparison (39s)
+warning: KM/ConditionalComparison.lean:24:48: unused variable `hLf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/ConditionalComparison.lean:61:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.error_le_errorSup`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ConditionalComparison.lean:145:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.control_difference_bound`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ConditionalComparison.lean:146:21: unused variable `hLv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7449/7612] Built KM.ActualStateDecomposition (39s)
+warning: KM/ActualStateDecomposition.lean:15:0: automatically included section variable(s) unused in theorem `KM.actual_originalLaw_eq`:
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ActualStateDecomposition.lean:55:0: 'KM.actual_full_outcome_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ActualStateDecomposition.lean:56:0: 'KM.actual_normality_mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7450/7612] Built KM.ParabolicData (65s)
+warning: KM/ParabolicData.lean:41:8: automatically included section variable(s) unused in theorem `KM.Analysis.smoothCompactC1_value`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicData.lean:44:8: automatically included section variable(s) unused in theorem `KM.Analysis.smoothCompactC1_derivative`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicData.lean:53:0: automatically included section variable(s) unused in theorem `KM.Analysis.conjugateMap_lipschitz`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicData.lean:59:0: automatically included section variable(s) unused in theorem `KM.Analysis.conjugateMap_norm`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicData.lean:62:0: automatically included section variable(s) unused in theorem `KM.Analysis.conjugateMap_smooth`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicData.lean:66:0: automatically included section variable(s) unused in theorem `KM.Analysis.conjugateMap_compactSupport`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ParabolicData.lean:100:0: 'KM.Analysis.smoothCompactC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicData.lean:101:0: 'KM.Analysis.exists_payoff_c1_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7451/7612] Built KM.HeatBCFTime (52s)
+info: KM/HeatBCFTime.lean:51:0: 'KM.Analysis.heatBCF_uniformContinuous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatBCFTime.lean:52:0: 'KM.Analysis.heatBCF_continuous_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7452/7612] Built KM.IndexedOneStep (52s)
+warning: KM/IndexedOneStep.lean:50:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: KM/IndexedOneStep.lean:50:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/IndexedOneStep.lean:141:0: 'KM.Analysis.adapted_one_step_consistency_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/IndexedOneStep.lean:142:0: 'KM.Analysis.conditional_spatial_taylor_bound_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/IndexedOneStep.lean:143:0: 'KM.Analysis.conditional_one_step_consistency_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7453/7612] Built KM.GenericHeatSmoothing (51s)
+warning: KM/GenericHeatSmoothing.lean:16:0: automatically included section variable(s) unused in theorem `KM.Analysis.GenericSmoothing.probabilityConvolution_density`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GenericHeatSmoothing.lean:26:0: automatically included section variable(s) unused in theorem `KM.Analysis.GenericSmoothing.densityConvolution_integrable`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GenericHeatSmoothing.lean:43:0: automatically included section variable(s) unused in theorem `KM.Analysis.GenericSmoothing.derivativeIntegrand_continuous`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GenericHeatSmoothing.lean:62:0: automatically included section variable(s) unused in theorem `KM.Analysis.GenericSmoothing.smoothedDerivative_shift`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/GenericHeatSmoothing.lean:118:0: automatically included section variable(s) unused in theorem `KM.Analysis.GenericSmoothing.smoothedDerivative_norm_le`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/GenericHeatSmoothing.lean:185:0: 'KM.Analysis.GenericSmoothing.probabilityConvolution_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/GenericHeatSmoothing.lean:186:0: 'KM.Analysis.GenericSmoothing.smoothedDerivative_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7454/7612] Built KM.HeatGenerator (53s)
+warning: KM/HeatGenerator.lean:22:0: automatically included section variable(s) unused in theorem `KM.Analysis.scale_quadratic_bound`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/HeatGenerator.lean:63:0: automatically included section variable(s) unused in theorem `KM.Analysis.scaledTaylorRemainder_continuous`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/HeatGenerator.lean:122:13: This simp argument is unused:
+  neg_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵e̵g̵_̵s̵m̵u̵l̵]̵ ̵at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/HeatGenerator.lean:171:0: 'KM.Analysis.integral_scaledTaylorRemainder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatGenerator.lean:172:0: 'KM.Analysis.heat_generator_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatGenerator.lean:173:0: 'KM.Analysis.heat_generator_hasDerivWithinAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7455/7612] Built KM.ActiveConstraints (44s)
+info: KM/ActiveConstraints.lean:87:0: 'KM.Geometry.extreme_active_direction_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7456/7612] Built KM.GateNetworkEvaluation (41s)
+info: KM/GateNetworkEvaluation.lean:51:0: 'KM.GateNetwork.Specification.eq_eval_of_gate_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7457/7612] Built KM.ActualNumeratorCompletion (40s)
+info: KM/ActualNumeratorCompletion.lean:76:0: 'KM.actual_time_agent_completion_from_uniform_numerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7458/7612] Built KM.GateNetworkIncentives (45s)
+warning: KM/GateNetworkIncentives.lean:50:29: This simp argument is unused:
+  Bool.true_eq_false
+
+Hint: Omit it from the simp argument list.
+  simp only [readAtom, atomPayoff, Elaboration.insertAction, GateExtension.helperPayoff, hh,
+  ̲  ̲ ̲ ̲ ̲ ̲hl, ↓reduceDIte, B̵o̵o̵l̵.̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateNetworkIncentives.lean:84:29: This simp argument is unused:
+  Bool.true_eq_false
+
+Hint: Omit it from the simp argument list.
+  simp only [pairAtom, atomPayoff, Elaboration.insertAction, GateExtension.helperPayoff, hh,
+  ̲  ̲ ̲ ̲ ̲ ̲hl, ↓reduceDIte, B̵o̵o̵l̵.̵t̵r̵u̵e̵_̵e̵q̵_̵f̵a̵l̵s̵e̵,̵ ̵↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7459/7612] Built KM.FeedbackComparison (39s)
+warning: KM/FeedbackComparison.lean:197:15: This simp argument is unused:
+  comparisonSequence_eq v ν x k.isLt
+
+Hint: Omit it from the simp argument list.
+  simp only [comparisonSequence_eq v ν x k̵.̵i̵s̵L̵t̵,̵c̵o̵m̵p̵a̵r̵i̵s̵o̵n̵S̵e̵q̵u̵e̵n̵c̵e̵_̵e̵q̵ ̵v̵ ̵ν̵ ̵x̵ ̵k.isLt.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7460/7612] Built KM.ParabolicTransport (45s)
+warning: KM/ParabolicTransport.lean:104:79: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [iteratedFDeriv_two_apply, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+      second_fderiv_pullback, ̲bilinearPullback_apply, ̲OrthonormalBasis.map_apply, ̲map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [7461/7612] Built KM.HeatGeneratorUniform (39s)
+info: KM/HeatGeneratorUniform.lean:99:0: 'KM.Analysis.heat_generator_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7462/7612] Built KM.HeatSecondDerivative (45s)
+info: KM/HeatSecondDerivative.lean:80:0: 'KM.Analysis.GenericSmoothing.convolution_hasFDerivAt_of_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/HeatSecondDerivative.lean:81:0: 'KM.Analysis.GenericSmoothing.heat_second_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSecondDerivative.lean:82:0: 'KM.Analysis.GenericSmoothing.heat_second_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7463/7612] Built KM.C1Evolution (55s)
+warning: KM/C1Evolution.lean:22:8: automatically included section variable(s) unused in theorem `KM.Analysis.boundedC1_norm`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/C1Evolution.lean:28:8: automatically included section variable(s) unused in theorem `KM.Analysis.boundedC1_dist`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/C1Evolution.lean:102:0: 'KM.Analysis.nonlinearMap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/C1Evolution.lean:103:0: 'KM.Analysis.c1Path_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7464/7612] Built KM.GateNetworkEquilibrium (16s)
+warning: KM/GateNetworkEquilibrium.lean:72:39: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateNetworkEquilibrium.lean:72:49: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, mul_zero, F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵c̵o̵n̵s̵t̵_̵z̵e̵r̵o̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/GateNetworkEquilibrium.lean:72:72: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, mul_zero, Finset.sum_const_zero,̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/GateNetworkEquilibrium.lean:110:0: 'KM.GateNetwork.every_bne_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7465/7612] Built KM.CircuitCompiler (20s)
+warning: KM/CircuitCompiler.lean:49:0: automatically included section variable(s) unused in theorem `KM.Circuit.Expr.sum_nodeEnumeration`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/CircuitCompiler.lean:86:0: 'KM.Circuit.exists_compiled_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CircuitCompiler.lean:87:0: 'KM.Circuit.Expr.compile_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7466/7612] Built KM.FeedbackDiameter (14s)
+warning: KM/FeedbackDiameter.lean:36:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.actualBehavior_probability`:
+  [Fintype I]
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackDiameter.lean:60:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.outcomeLaw_eq_sharedPathDateLaw`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackDiameter.lean:66:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.sum_action_cards_mul`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackDiameter.lean:176:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.terminalMap_continuous`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackDiameter.lean:186:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.actual_feedback_law_diameter_bound`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7467/7612] Built KM.RowBasis (40s)
+info: KM/RowBasis.lean:102:0: 'KM.Geometry.normalized_row_basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7468/7612] Built KM.ParabolicTimeReversal (19s)
+warning: KM/ParabolicTimeReversal.lean:24:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_terminal`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:28:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_contDiff`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:33:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_gradient_bound`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:40:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_hessian_bound`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:47:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_hessian_holder`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:56:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_hasDerivWithinAt`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:72:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_timeDerivative_holder`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:85:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_gradient_time_holder`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ParabolicTimeReversal.lean:94:0: automatically included section variable(s) unused in theorem `KM.Analysis.ParabolicTransport.backward_hessian_time_holder`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7469/7612] Built KM.CircuitForest (14s)
+info: KM/CircuitForest.lean:33:0: 'KM.Circuit.packed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7470/7612] Built KM.HolderInterpolation (16s)
+warning: KM/HolderInterpolation.lean:27:0: automatically included section variable(s) unused in theorem `KM.Analysis.bounded_lipschitz_holder`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/HolderInterpolation.lean:38:0: automatically included section variable(s) unused in theorem `KM.Analysis.boundedC1_value_lipschitz`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/HolderInterpolation.lean:56:60: unused variable `hH`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/HolderInterpolation.lean:69:0: 'KM.Analysis.boundedC1_value_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HolderInterpolation.lean:70:0: 'KM.Analysis.nonlinearMap_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7471/7612] Built KM.GateNetworkRealization (17s)
+info: KM/GateNetworkRealization.lean:116:0: 'KM.GateNetwork.exists_small_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateNetworkRealization.lean:117:0: 'KM.GateNetwork.every_bne_evaluates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GateNetworkRealization.lean:118:0: 'KM.GateNetwork.every_bne_output_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7472/7612] Built KM.HeatHolderSmoothing (27s)
+info: KM/HeatHolderSmoothing.lean:102:0: 'KM.Analysis.GenericSmoothing.smoothedDerivative_compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatHolderSmoothing.lean:103:0: 'KM.Analysis.GenericSmoothing.smoothedDerivative_holder_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [7473/7612] Built KM.HeatSmoothingEvolution (22s)
+info: KM/HeatSmoothingEvolution.lean:122:0: 'KM.Analysis.positiveTimeHeatC1_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatSmoothingEvolution.lean:123:0: 'KM.Analysis.positiveTimeHeatC1_jointly_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7474/7612] Built KM.ManyGateLayout (10s)
+warning: KM/ManyGateLayout.lean:29:9: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/ManyGateLayout.lean:43:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.read_at_controller`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:48:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.read_at_source`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:53:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.pair_at_controller`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:58:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.pair_at_output`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:63:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.output_at_controller`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:68:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.output_at_output`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:84:60: This simp argument is unused:
+  true_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [read_at_source, Sum.inl.injEq, exists_eq',̵ ̵t̵r̵u̵e̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ManyGateLayout.lean:87:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.pair_not_original`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateLayout.lean:94:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.filler_tag_unique`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7475/7612] Built KM.CircuitForestApproximation (13s)
+info: KM/CircuitForestApproximation.lean:33:0: 'KM.Circuit.exists_robust_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7476/7612] Built KM.CellVertices (27s)
+info: KM/CellVertices.lean:50:0: 'KM.Geometry.extreme_eq_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CellVertices.lean:51:0: 'KM.Geometry.weakSignCell_convexHull_extremePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7477/7612] Built KM.FeedbackAsymptotics (28s)
+warning: KM/FeedbackAsymptotics.lean:50:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.feedbackDiameter_eq`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackAsymptotics.lean:96:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.actual_feedback_law_asymptotics`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackAsymptotics.lean:134:0: automatically included section variable(s) unused in theorem `KM.ConditionalComparison.exists_noise_size_for_completion`:
+  [∀ (i : I), Nonempty (Act i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nonempty (Act i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7478/7612] Built KM.QuantileTargetCircuits (7.4s)
+warning: KM/QuantileTargetCircuits.lean:23:0: automatically included section variable(s) unused in theorem `KM.OutputLabels.cumulativeTarget_bounds`:
+  [Fintype P]
+  [CompactSpace ↑S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] [CompactSpace ↑S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/QuantileTargetCircuits.lean:34:0: 'KM.OutputLabels.exists_cumulative_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7479/7612] Built KM.ManyGateConstruction (8.1s)
+warning: KM/ManyGateConstruction.lean:21:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.wire_self`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7480/7612] Built KM.CellStability (14s)
+info: KM/CellStability.lean:95:0: 'KM.Geometry.all_cell_vertex_sets_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CellStability.lean:96:0: 'KM.Geometry.all_weak_cell_nonemptiness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7481/7612] Built KM.ParabolicFeedback (15s)
+ℹ [7482/7612] Built KM.HeatThirdDerivative (27s)
+info: KM/HeatThirdDerivative.lean:72:0: 'KM.Analysis.GenericSmoothing.heat_third_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatThirdDerivative.lean:73:0: 'KM.Analysis.GenericSmoothing.heat_second_holder_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatThirdDerivative.lean:74:0: 'KM.Analysis.GenericSmoothing.heat_third_holder_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7483/7612] Built KM.ManyGateEvaluation (15s)
+info: KM/ManyGateEvaluation.lean:53:0: 'KM.ManyGateNetwork.Specification.eq_eval_of_gate_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7484/7612] Built KM.CellFaces (9.3s)
+info: KM/CellFaces.lean:88:0: 'KM.Geometry.weakSignCell_inter_isExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CellFaces.lean:89:0: 'KM.Geometry.all_weak_cell_inclusions_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7485/7612] Built KM.ManyGateExpectations (18s)
+⚠ [7486/7612] Built KM.MildOperator (40s)
+warning: KM/MildOperator.lean:263:51: This simp argument is unused:
+  ContinuousLinearMap.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵u̵h̵a̵m̵e̵l̵K̵e̵r̵n̵e̵l̵,̵d̵i̵f̵_̵p̵o̵s̵ ̵h̵r̵.̵1̵,̵c̵1̵V̵a̵l̵u̵e̵C̵L̵M̵,̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵
+  ̵ ̵ ̵ ̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵A̵d̵d̵H̵o̵m̵.̵c̵o̵e̵_̵m̵k̵]̵[̲d̲u̲h̲a̲m̲e̲l̲K̲e̲r̲n̲e̲l̲,̲ ̲d̲i̲f̲_̲p̲o̲s̲ ̲h̲r̲.̲1̲,̲ ̲c̲1̲V̲a̲l̲u̲e̲C̲L̲M̲,̲ ̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲e̲_̲m̲k̲,̲ ̲A̲d̲d̲H̲o̲m̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/MildOperator.lean:264:4: This simp argument is unused:
+  LinearMap.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵u̵h̵a̵m̵e̵l̵K̵e̵r̵n̵e̵l̵,̵d̵i̵f̵_̵p̵o̵s̵ ̵h̵r̵.̵1̵,̵c̵1̵V̵a̵l̵u̵e̵C̵L̵M̵,̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵
+  ̵ ̵ ̵ ̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵A̵d̵d̵H̵o̵m̵.̵c̵o̵e̵_̵m̵k̵]̵[̲d̲u̲h̲a̲m̲e̲l̲K̲e̲r̲n̲e̲l̲,̲ ̲d̲i̲f̲_̲p̲o̲s̲ ̲h̲r̲.̲1̲,̲ ̲c̲1̲V̲a̲l̲u̲e̲C̲L̲M̲,̲ ̲C̲o̲n̲t̲i̲n̲u̲o̲u̲s̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲e̲_̲m̲k̲,̲ ̲A̲d̲d̲H̲o̲m̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/MildOperator.lean:264:21: This simp argument is unused:
+  AddHom.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵u̵h̵a̵m̵e̵l̵K̵e̵r̵n̵e̵l̵,̵d̵i̵f̵_̵p̵o̵s̵ ̵h̵r̵.̵1̵,̵c̵1̵V̵a̵l̵u̵e̵C̵L̵M̵,̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵
+  ̵ ̵ ̵ ̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵m̵k̵,̵A̵d̵d̵H̵o̵m̵.̵c̵o̵e̵_̵m̵k̵]̵[̲d̲u̲h̲a̲m̲e̲l̲K̲e̲r̲n̲e̲l̲,̲ ̲d̲i̲f̲_̲p̲o̲s̲ ̲h̲r̲.̲1̲,̲ ̲c̲1̲V̲a̲l̲u̲e̲C̲L̲M̲,̲ ̲C̲o̲n̲t̲i̲n̲u̲o̲u̲s̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲e̲_̲m̲k̲,̲ ̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/MildOperator.lean:361:0: 'KM.Analysis.duhamel_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:362:0: 'KM.Analysis.duhamel_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:363:0: 'KM.Analysis.duhamel_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:364:0: 'KM.Analysis.nonlinearDuhamelPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:365:0: 'KM.Analysis.nonlinearDuhamel_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:366:0: 'KM.Analysis.duhamel_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:367:0: 'KM.Analysis.nonlinearDuhamel_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildOperator.lean:368:0: 'KM.Analysis.nonlinearDuhamel_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7487/7612] Built KM.CircuitManyInputs (14s)
+info: KM/CircuitManyInputs.lean:57:0: 'KM.Circuit.compile_many_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7488/7612] Built KM.HeatScaling (18s)
+warning: KM/HeatScaling.lean:24:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/HeatScaling.lean:58:0: 'KM.Analysis.GenericSmoothing.holder_second_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatScaling.lean:59:0: 'KM.Analysis.GenericSmoothing.holder_third_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7489/7612] Built KM.StrictCells (14s)
+info: KM/StrictCells.lean:130:0: 'KM.Geometry.strictSignCell_nonempty_iff_vertex_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/StrictCells.lean:131:0: 'KM.Geometry.all_strict_cell_nonemptiness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7490/7612] Built KM.ManyGateNumerators (14s)
+warning: KM/ManyGateNumerators.lean:53:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.read_ne_output_node`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7491/7612] Built KM.ManyGateFillers (9.4s)
+info: KM/ManyGateFillers.lean:85:0: 'KM.ManyGateNetwork.every_bne_filler_committed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7492/7612] Built KM.ManyGateEquilibrium (9.7s)
+warning: KM/ManyGateEquilibrium.lean:74:39: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ManyGateEquilibrium.lean:74:49: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, mul_zero, F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵c̵o̵n̵s̵t̵_̵z̵e̵r̵o̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ManyGateEquilibrium.lean:74:72: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, mul_zero, Finset.sum_const_zero,̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/ManyGateEquilibrium.lean:112:0: 'KM.ManyGateNetwork.every_bne_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7493/7612] Built KM.CandidateBounds (10s)
+info: KM/CandidateBounds.lean:119:0: 'KM.Geometry.affineCandidate_relative_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7494/7612] Built KM.DuhamelTime (20s)
+info: KM/DuhamelTime.lean:36:0: 'KM.Analysis.valueDuhamel_hasDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/DuhamelTime.lean:37:0: 'KM.Analysis.duhamel_value_hasDerivWithinAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7495/7612] Built KM.HeatVarianceEstimates (19s)
+info: KM/HeatVarianceEstimates.lean:57:0: 'KM.Analysis.GenericSmoothing.heat_first_holder_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatVarianceEstimates.lean:58:0: 'KM.Analysis.GenericSmoothing.heat_second_holder_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatVarianceEstimates.lean:59:0: 'KM.Analysis.GenericSmoothing.heat_third_holder_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7496/7612] Built KM.DerivativeHolder (6.1s)
+info: KM/DerivativeHolder.lean:58:0: 'KM.Analysis.function_holder_of_scaled_derivative_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7497/7612] Built KM.ManyGateRealization (15s)
+info: KM/ManyGateRealization.lean:125:0: 'KM.ManyGateNetwork.exists_small_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ManyGateRealization.lean:126:0: 'KM.ManyGateNetwork.every_bne_evaluates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ManyGateRealization.lean:127:0: 'KM.ManyGateNetwork.every_bne_output_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7498/7612] Built KM.CellBarycenters (15s)
+info: KM/CellBarycenters.lean:223:0: 'KM.Geometry.all_cell_vertex_positions_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CellBarycenters.lean:224:0: 'KM.Geometry.cellBarycenter_correction_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/CellBarycenters.lean:225:0: 'KM.Geometry.all_cell_barycenters_strict_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7499/7612] Built KM.MildFixedPoint (34s)
+warning: KM/MildFixedPoint.lean:37:54: unused variable `t`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/MildFixedPoint.lean:139:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/MildFixedPoint.lean:304:0: 'KM.Analysis.isMildSolution_iff_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildFixedPoint.lean:305:0: 'KM.Analysis.exists_local_mildSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildFixedPoint.lean:306:0: 'KM.Analysis.localExistenceTime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildFixedPoint.lean:307:0: 'KM.Analysis.exists_local_mild_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildFixedPoint.lean:308:0: 'KM.Analysis.nonlinearDuhamelPath_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildFixedPoint.lean:309:0: 'KM.Analysis.mildMap_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7500/7612] Built KM.ManyGateInterfaces (5.9s)
+warning: KM/ManyGateInterfaces.lean:12:8: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.observation_original`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateInterfaces.lean:17:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.read_fills_unused`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateInterfaces.lean:22:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.pair_fills_unused`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ManyGateInterfaces.lean:27:0: automatically included section variable(s) unused in theorem `KM.ManyGateNetwork.output_fills_unused`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ManyGateInterfaces.lean:83:0: 'KM.ManyGateNetwork.every_bne_every_filler_committed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ManyGateInterfaces.lean:84:0: 'KM.ManyGateNetwork.exists_small_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7501/7612] Built KM.ChainIndependence (6.2s)
+info: KM/ChainIndependence.lean:118:0: 'KM.Geometry.strict_chain_points_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ChainIndependence.lean:119:0: 'KM.Geometry.all_barycentric_chains_independent_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7502/7612] Built KM.PayoffReplacement (8.7s)
+⚠ [7503/7612] Built KM.FiniteExtension (9.6s)
+warning: KM/FiniteExtension.lean:43:8: automatically included section variable(s) unused in theorem `KM.FiniteExtension.atomPrior_mass`:
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteExtension.lean:46:0: automatically included section variable(s) unused in theorem `KM.FiniteExtension.observe_injective`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (H i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (H i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteExtension.lean:70:0: automatically included section variable(s) unused in theorem `KM.FiniteExtension.reachable`:
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (H i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] [(i : I) → Fintype (H i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FiniteExtension.lean:108:0: 'KM.FiniteExtension.game_bne_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7504/7612] Built KM.HeatHolderEstimates (17s)
+info: KM/HeatHolderEstimates.lean:130:0: 'KM.Analysis.GenericSmoothing.heat_gradient_holder_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatHolderEstimates.lean:131:0: 'KM.Analysis.GenericSmoothing.heat_hessian_holder_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7505/7612] Built KM.HeatLinear (17s)
+info: KM/HeatLinear.lean:46:0: 'KM.Analysis.heatC1CLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatLinear.lean:47:0: 'KM.Analysis.heatC1_intervalIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7506/7612] Built KM.ChainCoordinates (19s)
+info: KM/ChainCoordinates.lean:84:0: 'KM.Geometry.all_chainCoordinates_continuous_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ChainCoordinates.lean:110:0: 'KM.Geometry.all_chain_coordinate_regions_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7507/7612] Built KM.MildGradientBounds (25s)
+info: KM/MildGradientBounds.lean:227:0: 'KM.Analysis.mildSolution_gradient_volterra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildGradientBounds.lean:228:0: 'KM.Analysis.mildSolution_c1Norm_lt_dataRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildGradientBounds.lean:229:0: 'KM.Analysis.duhamel_derivative_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildGradientBounds.lean:230:0: 'KM.Analysis.duhamel_value_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7508/7612] Built KM.FiniteStatePayoffReplacement (48s)
+⚠ [7509/7612] Built KM.TrimFreshTypes (48s)
+warning: KM/TrimFreshTypes.lean:21:0: automatically included section variable(s) unused in theorem `KM.TrimFreshTypes.forget_observe`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (T i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (T i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TrimFreshTypes.lean:26:0: automatically included section variable(s) unused in theorem `KM.TrimFreshTypes.observe_old`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (T i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (T i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TrimFreshTypes.lean:31:0: automatically included section variable(s) unused in theorem `KM.TrimFreshTypes.observe_new`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (T i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (T i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/TrimFreshTypes.lean:34:22: This simp argument is unused:
+  Subtype.ext_iff
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵S̵u̵b̵t̵y̵p̵e̵.̵e̵x̵t̵_̵i̵f̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/TrimFreshTypes.lean:54:0: 'KM.TrimFreshTypes.observe_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7510/7612] Built KM.WeightedSigns (38s)
+info: KM/WeightedSigns.lean:87:0: 'KM.Geometry.weightedBelief_row_sign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/WeightedSigns.lean:88:0: 'KM.Geometry.weighted_correction_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7511/7612] Built KM.ManyGatePayoffReplacement (49s)
+info: KM/ManyGatePayoffReplacement.lean:85:0: 'KM.ManyGateNetwork.replacement_every_bne_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7512/7612] Built KM.FiniteExtensionTransfer (49s)
+info: KM/FiniteExtensionTransfer.lean:119:0: 'KM.FiniteExtension.restrict_bne' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7513/7612] Built KM.ProbeSeed (51s)
+warning: KM/ProbeSeed.lean:24:8: automatically included section variable(s) unused in theorem `KM.ProbeSeed.raw_probe_owner`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ProbeSeed.lean:27:8: automatically included section variable(s) unused in theorem `KM.ProbeSeed.raw_probe_aux`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ProbeSeed.lean:30:0: automatically included section variable(s) unused in theorem `KM.ProbeSeed.rawObserve_injective`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ProbeSeed.lean:58:8: automatically included section variable(s) unused in theorem `KM.ProbeSeed.observation_original`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ProbeSeed.lean:72:0: automatically included section variable(s) unused in theorem `KM.ProbeSeed.normalizer_pos`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7514/7612] Built KM.HeatRestart (45s)
+info: KM/HeatRestart.lean:94:0: 'KM.Analysis.duhamel_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7515/7612] Built KM.HeatTimePowers (54s)
+info: KM/HeatTimePowers.lean:73:0: 'KM.Analysis.GenericSmoothing.heat_gradient_holder_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatTimePowers.lean:74:0: 'KM.Analysis.GenericSmoothing.heat_hessian_holder_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/HeatTimePowers.lean:75:0: 'KM.Analysis.GenericSmoothing.positiveTimeHeatC1_derivative_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [7516/7612] Built KM.MildSpatialTools (42s)
+info: KM/MildSpatialTools.lean:81:0: 'KM.Analysis.c1Integral_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildSpatialTools.lean:82:0: 'KM.Analysis.heatC1_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7517/7612] Built KM.ProbeNetworkConstruction (21s)
+⚠ [7518/7612] Built KM.QuantileExtensionLayout (23s)
+warning: KM/QuantileExtensionLayout.lean:41:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.flag_R`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:45:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.flag_C`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:49:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.score_R`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:53:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.score_owner`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:57:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.constant_R`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:61:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.constant_owner`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:65:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.output_R`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:69:8: automatically included section variable(s) unused in theorem `KM.QuantileExtension.output_opponent`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:81:0: automatically included section variable(s) unused in theorem `KM.QuantileExtension.filler_unique`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionLayout.lean:85:82: This simp argument is unused:
+  outputState
+
+Hint: Omit it from the simp argument list.
+  simp_all [flagTag, finalTag, fillerTag, flagState, scoreState, constantState,̵ ̵o̵u̵t̵p̵u̵t̵S̵t̵a̵t̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/QuantileExtensionLayout.lean:105:32: This simp argument is unused:
+  flagTag
+
+Hint: Omit it from the simp argument list.
+  simp_all [fl̵a̵g̵T̵a̵g̵,̵ ̵f̵inalTag, fillerTag]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/QuantileExtensionLayout.lean:105:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/QuantileExtensionLayout.lean:139:0: 'KM.QuantileExtension.rawObserve_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7519/7612] Built KM.FiniteComponentMerge (23s)
+warning: KM/FiniteComponentMerge.lean:31:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.embedType_original`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype K] [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteComponentMerge.lean:38:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.embedType_helper`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype K] [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteComponentMerge.lean:42:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.embedType_injective`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype K] [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteComponentMerge.lean:58:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.embedType_helper_tag`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype K] [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteComponentMerge.lean:83:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.prior_expectation`:
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FiniteComponentMerge.lean:120:0: automatically included section variable(s) unused in theorem `KM.FiniteComponentMerge.component_reachable`:
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7520/7612] Built KM.NormalFiniteExtension (23s)
+warning: KM/NormalFiniteExtension.lean:20:0: automatically included section variable(s) unused in theorem `KM.FiniteExtension.normalPayoff_old`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (H i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (H i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/NormalFiniteExtension.lean:25:0: automatically included section variable(s) unused in theorem `KM.FiniteExtension.normalPayoff_passive`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (E.Types i)]
+  [(i : I) → Fintype (H i)]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [(i : I) → Fintype (A i)] [(i : I) → Fintype (E.Types i)] [(i : I) → Fintype (H i)] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/NormalFiniteExtension.lean:55:0: 'KM.FiniteExtension.normal_game_restrict_bne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/NormalFiniteExtension.lean:56:0: 'KM.FiniteExtension.normal_game_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7521/7612] Built KM.ChainCorrection (28s)
+info: KM/ChainCorrection.lean:174:0: 'KM.Geometry.chainCorrection_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ChainCorrection.lean:175:0: 'KM.Geometry.chainCorrection_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ChainCorrection.lean:176:0: 'KM.Geometry.maximizers_eq_of_row_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ChainCorrection.lean:177:0: 'KM.Geometry.all_chain_corrections_sign_support_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7522/7612] Built KM.MildHessianKernel (24s)
+⚠ [7523/7612] Built KM.MildTimeHolder (33s)
+warning: KM/MildTimeHolder.lean:21:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/MildTimeHolder.lean:110:0: 'KM.Analysis.duhamel_derivative_constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimeHolder.lean:111:0: 'KM.Analysis.c1_restart_derivative_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7524/7612] Built KM.MildGluing (38s)
+info: KM/MildGluing.lean:215:0: 'KM.Analysis.glueC1Path_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildGluing.lean:216:0: 'KM.Analysis.restrictC1Path_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildGluing.lean:217:0: 'KM.Analysis.glueC1Path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7525/7612] Built KM.C1HessianHeat (34s)
+info: KM/C1HessianHeat.lean:63:0: 'KM.Analysis.heatC1_gradient_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/C1HessianHeat.lean:64:0: 'KM.Analysis.heatC1_hessian_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7526/7612] Built KM.FiniteComponentMergeEquilibrium (33s)
+warning: KM/FiniteComponentMergeEquilibrium.lean:88:11: `mul_le_mul_left` has been deprecated: Use `mul_le_mul_iff_right₀` instead
+⚠ [7527/7612] Built KM.NormalExtensionNumerators (34s)
+warning: KM/NormalExtensionNumerators.lean:33:15: This simp argument is unused:
+  if_pos hx
+
+Hint: Omit it from the simp argument list.
+  simp only [i̵f̵_̵p̵o̵s̵ ̵h̵x̵,̵ ̵normalPayoff, hx, atomPrior_mass, rawWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/NormalExtensionNumerators.lean:38:0: 'KM.FiniteExtension.fresh_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7528/7612] Built KM.ProbeNetworkGates (35s)
+info: KM/ProbeNetworkGates.lean:45:0: 'KM.ProbeNetwork.every_bne_evaluates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7529/7612] Built KM.CellClosurePattern (29s)
+info: KM/CellClosurePattern.lean:106:0: 'KM.Geometry.nonempty_weak_cell_inter_is_strict_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7530/7612] Built KM.QuantileExtensionConstruction (34s)
+warning: KM/QuantileExtensionConstruction.lean:60:0: automatically included section variable(s) unused in theorem `KM.QuantileExtension.weight_pos`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/QuantileExtensionConstruction.lean:73:12: unused variable `l`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/QuantileExtensionConstruction.lean:77:16: unused variable `m`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/QuantileExtensionConstruction.lean:82:22: unused variable `m`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/QuantileExtensionConstruction.lean:122:0: 'KM.QuantileExtension.restriction_bne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileExtensionConstruction.lean:123:0: 'KM.QuantileExtension.original_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7531/7612] Built KM.MildHessian (31s)
+ℹ [7532/7612] Built KM.GlobalMild (36s)
+info: KM/GlobalMild.lean:110:0: 'KM.Analysis.extend_mild_by_restartTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/GlobalMild.lean:111:0: 'KM.Analysis.exists_global_mildSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7533/7612] Built KM.QuantileTypeOccurrences (22s)
+info: KM/QuantileTypeOccurrences.lean:65:0: 'KM.QuantileExtension.final_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7534/7612] Built KM.FiniteComponentMergeLaws (23s)
+ℹ [7535/7612] Built KM.MildSpatialHolder (39s)
+info: KM/MildSpatialHolder.lean:107:0: 'KM.Analysis.mildSolution_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildSpatialHolder.lean:108:0: 'KM.Analysis.duhamel_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildSpatialHolder.lean:109:0: 'KM.Analysis.duhamel_derivative_holder_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7536/7612] Built KM.MildTimeDerivative (40s)
+info: KM/MildTimeDerivative.lean:98:0: 'KM.Analysis.mildSolution_restart_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimeDerivative.lean:99:0: 'KM.Analysis.mildSolution_hasDerivWithinAt_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7537/7612] Built KM.RayBoundary (23s)
+info: KM/RayBoundary.lean:84:0: 'KM.Geometry.weak_cell_ray_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7538/7612] Built KM.ProbeNetworkStates (24s)
+warning: KM/ProbeNetworkStates.lean:115:8: This simp argument is unused:
+  seedState
+
+Hint: Omit it from the simp argument list.
+  simp [s̵e̵e̵d̵S̵t̵a̵t̵e̵,̵ ̵baseState, ManyGateNetwork.observation, TrimmedFiniteStateBuilder.observation,
+      ManyGateNetwork.rawObserve, ProbeSeed.observation, ProbeSeed.rawObserve,
+  ̵  ̵ ̵ ̵probeType,
+  ̲  ̲ ̲ ̲ManyGateNetwork.originalType, ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkStates.lean:115:19: This simp argument is unused:
+  baseState
+
+Hint: Omit it from the simp argument list.
+  simp [seedState, b̵a̵s̵e̵S̵t̵a̵t̵e̵,̵ ̵ManyGateNetwork.observation, TrimmedFiniteStateBuilder.observation,
+      ManyGateNetwork.rawObserve, ProbeSeed.observation, ProbeSeed.rawObserve,
+  ̵  ̵ ̵ ̵probeType,
+  ̲  ̲ ̲ ̲ManyGateNetwork.originalType, ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkStates.lean:115:30: This simp argument is unused:
+  ManyGateNetwork.observation
+
+Hint: Omit it from the simp argument list.
+  simp [seedState, baseState, M̵a̵n̵y̵G̵a̵t̵e̵N̵e̵t̵w̵o̵r̵k̵.̵o̵b̵s̵e̵r̵v̵a̵t̵i̵o̵n̵,̵ ̵TrimmedFiniteStateBuilder.observation, ManyGateNetwork.rawObserve,
+  ̲  ̲ ̲ ̲ProbeSeed.observation, ProbeSeed.rawObserve, probeType, ManyGateNetwork.originalType,
+  ̲  ̲ ̲ ̲ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkStates.lean:116:4: This simp argument is unused:
+  ManyGateNetwork.rawObserve
+
+Hint: Omit it from the simp argument list.
+  simp [seedState, baseState, ManyGateNetwork.observation, TrimmedFiniteStateBuilder.observation,
+      M̵a̵n̵y̵G̵a̵t̵e̵N̵e̵t̵w̵o̵r̵k̵.̵r̵a̵w̵O̵b̵s̵e̵r̵v̵e̵,̵ ̵ProbeSeed.observation, ProbeSeed.rawObserve, probeType, ManyGateNetwork.originalType,
+  ̲  ̲ ̲ ̲ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkStates.lean:117:4: This simp argument is unused:
+  probeType
+
+Hint: Omit it from the simp argument list.
+  simp [seedState, baseState, ManyGateNetwork.observation, TrimmedFiniteStateBuilder.observation,
+      ManyGateNetwork.rawObserve, ProbeSeed.observation, ProbeSeed.rawObserve,
+      p̵r̵o̵b̵e̵T̵y̵p̵e̵,̵ ̵ManyGateNetwork.originalType, ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkStates.lean:117:15: This simp argument is unused:
+  ManyGateNetwork.originalType
+
+Hint: Omit it from the simp argument list.
+  simp [seedState, baseState, ManyGateNetwork.observation, TrimmedFiniteStateBuilder.observation,
+      ManyGateNetwork.rawObserve, ProbeSeed.observation, ProbeSeed.rawObserve,
+  ̵  ̵ ̵ ̵probeType,
+  ̲ M̵a̵n̵y̵G̵a̵t̵e̵N̵e̵t̵w̵o̵r̵k̵.̵o̵r̵i̵g̵i̵n̵a̵l̵T̵y̵p̵e̵,̵  ̲ ̲ProbeSeed.auxiliaryType] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7539/7612] Built KM.MildHessianRegularity (33s)
+ℹ [7540/7612] Built KM.HessianTimeIncrement (40s)
+info: KM/HessianTimeIncrement.lean:57:0: 'KM.Analysis.c1_restart_hessian_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7541/7612] Built KM.FiniteComponentMergeNormalization (31s)
+warning: KM/FiniteComponentMergeNormalization.lean:38:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: KM/FiniteComponentMergeNormalization.lean:38:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: KM/FiniteComponentMergeNormalization.lean:47:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: KM/FiniteComponentMergeNormalization.lean:47:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [7542/7612] Built KM.BoundaryFaces (31s)
+info: KM/BoundaryFaces.lean:66:0: 'KM.Geometry.proper_weak_cell_fewer_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7543/7612] Built KM.ProbeNetworkProbeExpectations (31s)
+ℹ [7544/7612] Built KM.QuantileExtensionExpectations (34s)
+info: KM/QuantileExtensionExpectations.lean:103:0: 'KM.QuantileExtension.expectation_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileExtensionExpectations.lean:104:0: 'KM.QuantileExtension.expectation_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7545/7612] Built KM.MildForcingHolder (41s)
+info: KM/MildForcingHolder.lean:83:0: 'KM.Analysis.initial_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildForcingHolder.lean:84:0: 'KM.Analysis.extendedForcing_holder_of_derivative_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildForcingHolder.lean:85:0: 'KM.Analysis.mildSolution_exists_spatial_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7546/7612] Built KM.MildClassical (41s)
+info: KM/MildClassical.lean:77:0: 'KM.Analysis.mildSolution_classical_within_of_spatial_regularity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/MildClassical.lean:78:0: 'KM.Analysis.mildSolution_classical_at_of_spatial_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7547/7612] Built KM.MildUniqueness (47s)
+info: KM/MildUniqueness.lean:151:0: 'KM.Analysis.mildSolution_unique_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildUniqueness.lean:152:0: 'KM.Analysis.exists_unique_global_mildSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildUniqueness.lean:153:0: 'KM.Analysis.duhamel_norm_le_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7548/7612] Built KM.ProbeNetworkPriorExpectation (23s)
+⚠ [7549/7612] Built KM.FeedbackOutputLaw (24s)
+warning: KM/FeedbackOutputLaw.lean:33:0: automatically included section variable(s) unused in theorem `KM.FeedbackOutputLaw.unnormalized_nonneg`:
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackOutputLaw.lean:83:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7550/7612] Built KM.FeedbackMergedOutputStates (24s)
+warning: KM/FeedbackMergedOutputStates.lean:27:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.outputState_injective`:
+  [(k : K) → Fintype (B k)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(k : K) → Fintype (B k)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedOutputStates.lean:38:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.output_ne_original`:
+  [(k : K) → Fintype (B k)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(k : K) → Fintype (B k)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedOutputStates.lean:49:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.originalState_injective`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (O i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  K] [(i : I) → Fintype (A i)] [(i : I) → Fintype (O i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedOutputStates.lean:80:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.output_prior`:
+  [(k : K) → Fintype (B k)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(k : K) → Fintype (B k)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedOutputStates.lean:95:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.output_original_type_iff`:
+  [(k : K) → Fintype (B k)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(k : K) → Fintype (B k)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7551/7612] Built KM.QuantileExtensionNumerators (23s)
+info: KM/QuantileExtensionNumerators.lean:106:0: 'KM.QuantileExtension.flag_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileExtensionNumerators.lean:107:0: 'KM.QuantileExtension.final_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7552/7612] Built KM.FaceChainCoverage (26s)
+info: KM/FaceChainCoverage.lean:144:0: 'KM.Geometry.weak_cell_covered_by_face_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FaceChainCoverage.lean:145:0: 'KM.Geometry.all_face_chains_cover_simplex_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7553/7612] Built KM.ParabolicTimeVector (22s)
+info: KM/ParabolicTimeVector.lean:83:0: 'KM.Analysis.parabolicTimeVector_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicTimeVector.lean:84:0: 'KM.Analysis.parabolicTimeVector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicTimeVector.lean:85:0: 'KM.Analysis.parabolicTimeVector_spatial_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicTimeVector.lean:86:0: 'KM.Analysis.parabolicTimeVector_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7554/7612] Built KM.InitialHessian (23s)
+info: KM/InitialHessian.lean:42:0: 'KM.Analysis.initial_hessian_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7555/7612] Built KM.MildSolutionTimeHolder (29s)
+info: KM/MildSolutionTimeHolder.lean:90:0: 'KM.Analysis.mildSolution_time_holder_of_spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildSolutionTimeHolder.lean:91:0: 'KM.Analysis.mildSolution_exists_time_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7556/7612] Built KM.ChainWeights (19s)
+warning: KM/ChainWeights.lean:117:13: `mul_le_mul_right` has been deprecated: Use `mul_le_mul_iff_left₀` instead
+info: KM/ChainWeights.lean:131:0: 'KM.Geometry.chain_last_weight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7557/7612] Built KM.QuantileExtensionEquilibrium (20s)
+warning: KM/QuantileExtensionEquilibrium.lean:36:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/QuantileExtensionEquilibrium.lean:53:0: 'KM.QuantileExtension.flag_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileExtensionEquilibrium.lean:54:0: 'KM.QuantileExtension.final_best_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7558/7612] Built KM.FeedbackMergedPayoff (22s)
+warning: KM/FeedbackMergedPayoff.lean:28:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.originalPayoff_good`:
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedPayoff.lean:33:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.originalPayoff_bad_off_output`:
+  [(i : I) → Fintype (A i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : I) → Fintype (A i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedPayoff.lean:94:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.badBlockPayoff_other_action`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedPayoff.lean:99:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.badBlockPayoff_other_player`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedPayoff.lean:104:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.badBlockPayoff_target_action`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedPayoff.lean:110:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.badBlockPayoff_abs_le`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7559/7612] Built KM.QuantileExtensionMass (21s)
+warning: KM/QuantileExtensionMass.lean:24:35: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  simp only [Fintype.sum_sum_type, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵p̵r̵o̵d̵_̵t̵y̵p̵e̵,̵ ̵weight, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+  ̲  ̲ ̲ ̲Fintype.card_fin, nsmul_eq_mul, auxiliaryCount, Nat.cast_add, Nat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: KM/QuantileExtensionMass.lean:78:0: 'KM.QuantileExtension.physical_output_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileExtensionMass.lean:79:0: 'KM.QuantileExtension.output_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7560/7612] Built KM.ProbeNetworkReading (23s)
+warning: KM/ProbeNetworkReading.lean:45:39: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [if_neg hh, if_pos hl, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KM/ProbeNetworkReading.lean:69:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/ProbeNetworkReading.lean:83:0: 'KM.ProbeNetwork.every_bne_probe_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ProbeNetworkReading.lean:84:0: 'KM.ProbeNetwork.every_bne_probe_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7561/7612] Built KM.RectangularCoordinates (23s)
+warning: KM/RectangularCoordinates.lean:51:34: unused variable `G`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/RectangularCoordinates.lean:64:0: 'KM.Geometry.gram_det_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/RectangularCoordinates.lean:65:0: 'KM.Geometry.gramCoordinates_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7562/7612] Built KM.MildSolutionHessian (22s)
+info: KM/MildSolutionHessian.lean:76:0: 'KM.Analysis.mildSolution_spatial_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7563/7612] Built KM.ProbeNetworkMass (10s)
+✔ [7564/7612] Built KM.FeedbackMergedNumerators (11s)
+ℹ [7565/7612] Built KM.ChainOverlap (7.4s)
+info: KM/ChainOverlap.lean:108:0: 'KM.Geometry.face_chain_interpolation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7566/7612] Built KM.FinitePasting (5.6s)
+info: KM/FinitePasting.lean:30:0: 'KM.Geometry.finite_closed_pasting' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7567/7612] Built KM.FeedbackMergedOriginalNumerator (5.7s)
+⚠ [7568/7612] Built KM.FeedbackMergedOutputError (6.0s)
+warning: KM/FeedbackMergedOutputError.lean:95:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [7569/7612] Built KM.ProbeNetworkRealization (7.0s)
+info: KM/ProbeNetworkRealization.lean:57:0: 'KM.ProbeNetwork.exists_small_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7570/7612] Built KM.MildHessianTime (11s)
+info: KM/MildHessianTime.lean:59:0: 'KM.Analysis.mildSolution_hessian_time_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7571/7612] Built KM.FeedbackMergedResidualMass (5.0s)
+warning: KM/FeedbackMergedResidualMass.lean:27:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.componentOriginalState_injective`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (O i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  K] [(i : I) → Fintype (A i)] [(i : I) → Fintype (O i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackMergedResidualMass.lean:34:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.component_output_ne_original`:
+  [Fintype I]
+  [Fintype K]
+  [(i : I) → Fintype (A i)]
+  [(i : I) → Fintype (O i)]
+  [(k : K) → (i : I) → Fintype ((E k).Types i)]
+  [(k : K) → Fintype (B k)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  K] [(i : I) →
+  Fintype
+    (A
+      i)] [(i : I) →
+  Fintype (O i)] [(k : K) → (i : I) → Fintype ((E k).Types i)] [(k : K) → Fintype (B k)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7572/7612] Built KM.FiniteChainCorrection (5.6s)
+info: KM/FiniteChainCorrection.lean:96:0: 'KM.Geometry.generic_geometry_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7573/7612] Built KM.ProbeNetworkInterfaces (5.6s)
+info: KM/ProbeNetworkInterfaces.lean:44:0: 'KM.ProbeNetwork.observation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ProbeNetworkInterfaces.lean:45:0: 'KM.ProbeNetwork.exists_small_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7574/7612] Built KM.FeedbackMergedUniformError (5.4s)
+warning: KM/FeedbackMergedUniformError.lean:44:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [7575/7612] Built KM.InterpolatedCorrection (5.3s)
+info: KM/InterpolatedCorrection.lean:47:0: 'KM.Geometry.interpolated_correction_sign_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7576/7612] Built KM.MildHessianContinuity (9.1s)
+info: KM/MildHessianContinuity.lean:52:0: 'KM.Analysis.continuous_of_ordered_time_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildHessianContinuity.lean:53:0: 'KM.Analysis.mildSolution_hessian_time_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7577/7612] Built KM.FeedbackMergedRawScores (5.4s)
+warning: KM/FeedbackMergedRawScores.lean:21:0: automatically included section variable(s) unused in theorem `KM.FeedbackMergedPayoff.scaled_output_mass`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7578/7612] Built KM.ProbeInputWeights (10s)
+info: KM/ProbeInputWeights.lean:78:0: 'KM.ProbeNetwork.inputTransform_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7579/7612] Built KM.DirectBeliefCorrectionProof (7.6s)
+info: KM/DirectBeliefCorrectionProof.lean:152:0: 'KM.Geometry.directBeliefCorrectionAt_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/DirectBeliefCorrectionProof.lean:153:0: 'KM.Geometry.directBeliefCorrectionStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7580/7612] Built KM.ProbeReadVector (5.7s)
+info: KM/ProbeReadVector.lean:56:0: 'KM.ProbeNetwork.every_bne_read_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7581/7612] Built KM.GoodTypeCorrection (5.8s)
+ℹ [7582/7612] Built KM.MildTimePairs (12s)
+info: KM/MildTimePairs.lean:73:0: 'KM.Analysis.mildSolution_hessian_time_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimePairs.lean:74:0: 'KM.Analysis.mildSolution_value_gradient_forcing_time_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7583/7612] Built KM.ProbeCompiledNetwork (5.6s)
+info: KM/ProbeCompiledNetwork.lean:49:0: 'KM.ProbeNetwork.every_bne_compiled_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ProbeCompiledNetwork.lean:50:0: 'KM.ProbeNetwork.every_bne_compiled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7584/7612] Built KM.MildTimeVectorRegularity (17s)
+info: KM/MildTimeVectorRegularity.lean:93:0: 'KM.Analysis.mildSolution_actual_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimeVectorRegularity.lean:94:0: 'KM.Analysis.mildSolution_timeVector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimeVectorRegularity.lean:95:0: 'KM.Analysis.mildSolution_timeVector_spatial_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MildTimeVectorRegularity.lean:96:0: 'KM.Analysis.mildSolution_timeVector_time_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7585/7612] Built KM.FeedbackIdealScores (8.6s)
+info: KM/FeedbackIdealScores.lean:239:0: 'KM.FeedbackIdealScores.idealScores_good_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackIdealScores.lean:240:0: 'KM.FeedbackIdealScores.idealScores_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackIdealScores.lean:241:0: 'KM.FeedbackIdealScores.actual_bad_type_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackIdealScores.lean:242:0: 'KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7586/7612] Built KM.ProbeStrategyDomain (5.4s)
+warning: KM/ProbeStrategyDomain.lean:19:0: automatically included section variable(s) unused in theorem `KM.ProbeNetwork.strategyDomain_compact`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ProbeStrategyDomain.lean:58:0: 'KM.ProbeNetwork.strategyDomain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ProbeStrategyDomain.lean:59:0: 'KM.ProbeNetwork.originalVector_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7587/7612] Built KM.ActualOriginalNumerator (9.1s)
+warning: KM/ActualOriginalNumerator.lean:46:0: automatically included section variable(s) unused in theorem `KM.TimeAgentPayoff.insertAction_eq_combineAction`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ActualOriginalNumerator.lean:69:0: 'KM.TimeAgentPayoff.rawOriginalNumerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ActualOriginalNumerator.lean:70:0: 'KM.TimeAgentPayoff.rawOriginalNumerator_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7588/7612] Built KM.ProbeStrategyCoordinates (5.4s)
+warning: KM/ProbeStrategyCoordinates.lean:18:8: automatically included section variable(s) unused in theorem `KM.ProbeStrategyCoordinates.coordinate_own`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/ProbeStrategyCoordinates.lean:21:8: automatically included section variable(s) unused in theorem `KM.ProbeStrategyCoordinates.coordinate_other`:
+  [Fintype I]
+  [(i : I) → Fintype (O i)]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (O i)] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/ProbeStrategyCoordinates.lean:104:0: 'KM.ProbeStrategyCoordinates.strategyOfPoint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ProbeStrategyCoordinates.lean:105:0: 'KM.ProbeStrategyCoordinates.strategyOfPoint_originalRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [7589/7612] Built KM.ProbeScalarRealization (5.0s)
+warning: KM/ProbeScalarRealization.lean:23:53: unused variable `hQ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/ProbeScalarRealization.lean:60:0: 'KM.ProbeNetwork.exists_uniform_scalar_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7590/7612] Built KM.ActualBaseNumerator (6.3s)
+info: KM/ActualBaseNumerator.lean:27:0: 'KM.FeedbackMergedPayoff.baseNumerator_actual_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7591/7612] Built KM.ParabolicClassicalExistence (12s)
+info: KM/ParabolicClassicalExistence.lean:112:0: 'KM.Analysis.mildSolution_global_parabolic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/ParabolicClassicalExistence.lean:113:0: 'KM.Analysis.exists_global_classical_mildSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7592/7612] Built KM.ProbeForestRealization (3.7s)
+info: KM/ProbeForestRealization.lean:29:0: 'KM.ProbeNetwork.every_bne_packed_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7593/7612] Built KM.QuantileActuatorConstruction (4.2s)
+info: KM/QuantileActuatorConstruction.lean:72:0: 'KM.QuantileActuator.restriction_bne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorConstruction.lean:73:0: 'KM.QuantileActuator.original_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7594/7612] Built KM.ParabolicActualData (5.6s)
+ℹ [7595/7612] Built KM.QuantileActuatorEvaluation (4.9s)
+info: KM/QuantileActuatorEvaluation.lean:75:0: 'KM.QuantileActuator.every_bne_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorEvaluation.lean:76:0: 'KM.QuantileActuator.every_bne_joint_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7596/7612] Built KM.QuantileActuatorMass (5.2s)
+info: KM/QuantileActuatorMass.lean:113:0: 'KM.QuantileActuator.original_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorMass.lean:114:0: 'KM.QuantileActuator.output_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorMass.lean:115:0: 'KM.QuantileActuator.physical_output_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorMass.lean:116:0: 'KM.QuantileActuator.fullWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7597/7612] Built KM.ParabolicActualFeedback (5.4s)
+ℹ [7598/7612] Built KM.QuantileActuatorOutputLaw (5.2s)
+info: KM/QuantileActuatorOutputLaw.lean:49:0: 'KM.QuantileActuator.actual_output_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorOutputLaw.lean:50:0: 'KM.QuantileActuator.actual_output_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7599/7612] Built KM.QuantileActuatorInterfaces (5.5s)
+info: KM/QuantileActuatorInterfaces.lean:46:0: 'KM.QuantileActuator.originalPoint_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorInterfaces.lean:47:0: 'KM.QuantileActuator.outputState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorInterfaces.lean:48:0: 'KM.QuantileActuator.output_ne_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7600/7612] Built KM.QuantileActuatorRealization (5.6s)
+warning: KM/QuantileActuatorRealization.lean:28:15: unused variable `hγ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: KM/QuantileActuatorRealization.lean:30:15: unused variable `hQ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: KM/QuantileActuatorRealization.lean:58:0: 'KM.QuantileActuator.exists_uniform_actuator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7601/7612] Built KM.MainParameterSelection (6.5s)
+info: KM/MainParameterSelection.lean:57:0: 'KM.choose_main_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7602/7612] Built KM.QuantileActuatorBlocks (4.5s)
+info: KM/QuantileActuatorBlocks.lean:90:0: 'KM.QuantileActuator.residualMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorBlocks.lean:91:0: 'KM.QuantileActuator.residual_rawMass_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/QuantileActuatorBlocks.lean:92:0: 'KM.QuantileActuator.output_payoff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7603/7612] Built KM.FeedbackActuatorFamily (5.9s)
+warning: KM/FeedbackActuatorFamily.lean:31:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorFamily.block_nonempty`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorFamily.lean:113:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorFamily.otherPlayer_ne`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorFamily.lean:247:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorFamily.normalizer_eq`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: KM/FeedbackActuatorFamily.lean:379:0: 'KM.FeedbackActuatorFamily.block_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:380:0: 'KM.FeedbackActuatorFamily.target_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:381:0: 'KM.FeedbackActuatorFamily.target_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:382:0: 'KM.FeedbackActuatorFamily.exists_component_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:383:0: 'KM.FeedbackActuatorFamily.circuitPoint_is_originalStrategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:384:0: 'KM.FeedbackActuatorFamily.weighted_auxMass_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorFamily.lean:385:0: 'KM.FeedbackActuatorFamily.sum_physicalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7604/7612] Built KM.FeedbackActuatorMergedInputs (5.0s)
+info: KM/FeedbackActuatorMergedInputs.lean:234:0: 'KM.FeedbackActuatorMergedInputs.outputs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:235:0: 'KM.FeedbackActuatorMergedInputs.output_original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:236:0: 'KM.FeedbackActuatorMergedInputs.mergedGame_bne_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:237:0: 'KM.FeedbackActuatorMergedInputs.merged_original_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:238:0: 'KM.FeedbackActuatorMergedInputs.originalStrategy_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:239:0: 'KM.FeedbackActuatorMergedInputs.every_bne_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorMergedInputs.lean:240:0: 'KM.FeedbackActuatorMergedInputs.exists_simultaneous_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7605/7612] Built KM.FeedbackActuatorSequence (4.7s)
+info: KM/FeedbackActuatorSequence.lean:109:0: 'KM.FeedbackActuatorSequence.fixed_error_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorSequence.lean:110:0: 'KM.FeedbackActuatorSequence.exists_actual_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7606/7612] Built KM.FeedbackActuatorBlockMass (4.7s)
+info: KM/FeedbackActuatorBlockMass.lean:76:0: 'KM.FeedbackActuatorBlockMass.family_output_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorBlockMass.lean:77:0: 'KM.FeedbackActuatorBlockMass.family_output_mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorBlockMass.lean:78:0: 'KM.FeedbackActuatorBlockMass.family_residual_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorBlockMass.lean:79:0: 'KM.FeedbackActuatorBlockMass.family_actual_law_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7607/7612] Built KM.FeedbackActuatorIdealOutput (6.5s)
+warning: KM/FeedbackActuatorIdealOutput.lean:22:8: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.mem_ownBlocks`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:26:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.sum_good_blocks`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:42:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.sum_bad_blocks`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:106:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.binary_target_payoff`:
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:138:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.targetAtPlayer_recipient`:
+  [Fintype I]
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:145:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorIdealOutput.blockPayoff_bound`:
+  [Fintype I]
+  [(i : I) → Fintype (A i)]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [(i : I) → Fintype (A i)] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorIdealOutput.lean:155:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: KM/FeedbackActuatorIdealOutput.lean:218:0: 'KM.FeedbackActuatorIdealOutput.rawIdealOutput_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorIdealOutput.lean:219:0: 'KM.FeedbackActuatorIdealOutput.rawIdealOutput_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackActuatorIdealOutput.lean:220:0: 'KM.FeedbackActuatorIdealOutput.rawIdealOutput_with_original_eq_idealScores' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: KM/FeedbackActuatorIdealOutput.lean:221:0: 'KM.FeedbackActuatorIdealOutput.exists_original_payoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7608/7612] Built KM.FeedbackActuatorNumerators (9.2s)
+warning: KM/FeedbackActuatorNumerators.lean:22:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorNumerators.payoffBound_nonneg`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorNumerators.lean:28:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorNumerators.basePayoff_le`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: KM/FeedbackActuatorNumerators.lean:36:0: automatically included section variable(s) unused in theorem `KM.FeedbackActuatorNumerators.scale_le_payoffBound`:
+  [Nontrivial I]
+  [∀ (i : I), Nontrivial (A i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial I] [∀ (i : I), Nontrivial (A i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [7609/7612] Built KM.FeedbackRealization (4.9s)
+info: KM/FeedbackRealization.lean:146:0: 'KM.FeedbackRealization.exists_actual_feedback_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/FeedbackRealization.lean:147:0: 'KM.FeedbackRealization.exists_noise_feedback_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7610/7612] Built KM.MainProof (7.0s)
+info: KM/MainProof.lean:64:0: 'KM.outcome_determinacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MainProof.lean:65:0: 'KM.mainTheoremStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KM/MainProof.lean:66:0: 'KM.corollaryStatement_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7611/7612] Built KM (2.9s)
+Build completed successfully (7612 jobs).
