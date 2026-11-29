@@ -1,5 +1,0 @@
-Command: lake env lean checks/FeedbackRealizationProfile.lean
-Started UTC: 2026-09-09T15:14:26.416860+00:00
-
-'KM.FeedbackRealization.exists_actual_feedback_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KM.FeedbackRealization.exists_noise_feedback_realization' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,115 +1,80 @@
 import KM
-import Lean.Util.CollectAxioms
+import Lean
 
-/-! Audit both axes: recursive axiom dependencies AND declared assumptions.
-No `sorryAx` or project-specific axiom is allowed. The theorem types printed
-here must still be read to identify unproved mathematical premises. -/
 open Lean Elab Command
 
-elab "#audit_km" : command => do
+namespace KM.V3.Audit
+
+/-- Share the iterative DFS across all theorem roots. -/
+def proofClosure (env : Environment) (roots : List Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut stack := roots.toArray
+  while true do
+    let some n := stack.back? | break
+    stack := stack.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if let some ci := env.find? n then
+      for dep in ci.getUsedConstantsAsSet.toList do
+        unless seen.contains dep do stack := stack.push dep
+  return seen
+
+private def owner (env : Environment) (n : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? n
+  env.header.moduleNames[idx.toNat]?
+
+private def permittedReusedModules : List String :=
+  ["KM.Model", "KM.TotalVariation", "KM.Corollary", "KM.FiniteBNE", "KM.FeedbackExistence",
+   "KM.NashMap", "KM.Regularization", "KM.ProductTV", "FixedPointTheorems.brouwer",
+   "FixedPointTheorems.convex_homeos", "FixedPointTheorems.apply_cubical_sperner",
+   "FixedPointTheorems.cubical_sperner", "FixedPointTheorems.cubical_sperner_prep"]
+
+elab "#audit_v3" : command => do
   let env ← getEnv
-  let decls := env.constants.toList.filter fun (name, info) =>
-    name.toString.startsWith "KM." && info.isTheorem
-  let decls := decls.mergeSort fun a b => Name.lt a.1 b.1
-  let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  for (name, info) in decls do
-    let axioms ← collectAxioms name
-    for ax in axioms do
-      unless allowed.contains ax do
-        throwError "Disallowed transitive axiom {ax} in {name}"
-    logInfo m!"THEOREM {name}\nTYPE {info.type}\nAXIOMS {axioms.toList}\n"
-  logInfo m!"AUDIT PASSED: {decls.length} theorem declarations; all transitive axioms are standard foundations. This does not discharge hypotheses shown in TYPE."
+  let roots := env.constants.toList.filterMap fun (n,ci) => do
+    guard ci.isTheorem
+    let mod ← owner env n
+    guard (mod.toString.startsWith "KM.V3.")
+    return n
+  let everything := proofClosure env roots
+  let mut axs : NameSet := {}
+  for n in everything.toList do
+    if let some (.axiomInfo _) := env.find? n then
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains n do throwError "Unexpected axiom {n}"
+      axs := axs.insert n
+  logInfo m!"AXIOM AUDIT PASSED. {roots.length} public/private V3 theorems; {everything.size} constants; axioms {axs.toList}"
+  for n in roots.mergeSort Name.lt do
+    if n.toString.endsWith "Statement_proved" then
+      if let some c := env.find? n then logInfo m!"PROVED {n}\n{c.type}"
+  let main := proofClosure env [``KM.V3.mainTheoremStatement_proved]
+  let needed := [``KM.V3.Comparison.comparisonStatement_proved,
+    ``KM.V3.Comparison.averagingStatement_proved, ``KM.V3.Comparison.conditionalControlStatement_proved,
+    ``KM.V3.Comparison.sameHistoryStatement_proved, ``KM.V3.Geometry.responseStatement_proved,
+    ``KM.V3.Geometry.thresholdStatement_proved, ``KM.V3.Geometry.smallNoiseStatement_proved,
+    ``KM.V3.Prior.Data.mixtureStatement_proved, ``KM.V3.Prior.Data.addedTypesStatement_proved,
+    ``KM.V3.Prior.Data.originalPayoffsStatement_proved, ``KM.V3.Prior.Data.bneResponseStatement_proved,
+    ``KM.V3.Prior.Data.normalStatement_proved, ``KM.V3.Prior.Data.zCloseStatement_proved,
+    ``KM.V3.Prior.Data.outcomeSplitStatement_proved, ``KM.V3.Prior.Data.diameterOneStatement_proved,
+    ``KM.V3.Prior.Data.diameterTwoStatement_proved, ``KM.V3.Prior.Data.smallContributionStatement_proved,
+    ``KM.V3.Prior.Data.largeContributionStatement_proved, ``KM.V3.Prior.Data.largeErrorStatement_proved,
+    ``KM.V3.Prior.Data.combinedContributionStatement_proved, ``KM.V3.Prior.Data.comparisonContributionStatement_proved,
+    ``KM.V3.Prior.Data.signalContributionStatement_proved, ``KM.V3.Prior.Data.constructionStatement_proved,
+    ``KM.V3.Geometry.fixedBeliefStatement_proved, ``KM.Elaboration.bne_exists_of_paper_actions]
+  for n in needed do
+    unless main.contains n do throwError "Missing theorem in main proof closure {n}"
+    logInfo m!"ROUTE {n}"
+  let mut reused : NameSet := {}
+  for n in main.toList do
+    if let some m := owner env n then
+      let s := m.toString
+      if (s.startsWith "KM." && !s.startsWith "KM.V3.") || s.startsWith "FixedPointTheorems." then
+        unless permittedReusedModules.contains s do throwError "Unexpected reused module {m} ({n})"
+        reused := reused.insert m
+  logInfo m!"REUSED MODULES {reused.toList}"
+  logInfo m!"ROUTE AUDIT PASSED. {needed.length} required declarations; {main.size} constants."
 
-#audit_km
+#audit_v3
+#print axioms KM.V3.mainTheoremStatement_proved
+#print axioms KM.V3.nullStatement_proved
 
--- Inspect the statements and mathematical structures as well as their axioms.
-#print KM.Elaboration
-#print KM.Elaboration.IsNormal
-#print KM.Elaboration.IsBNE
-#print KM.Elaboration.outcomeMass
-#print KM.Elaboration.outcomeDiameter
-#print KM.KMRobust
-#print KM.OutcomeDeterminacy
-#print KM.PaperActionHypothesis
-#print KM.gameMatrix
-#print KM.Geometry.RowLabel
-#print KM.Geometry.exceptionalSet
-#print KM.exceptionalGames
-#print KM.MainTheoremStatement
-#print KM.CorollaryStatement
-#print KM.SelectionLimitProperty
-#print brouwer_fixed_point
-#print axioms brouwer_fixed_point
-#print KM.FeedbackExistence.continuous_evaluation_equilibrium
-#check KM.Elaboration.bne_exists_of_paper_actions
-#check KM.finite_construction_with_bne
-#print KM.Geometry.DirectBeliefCorrectionAt
-#print KM.Geometry.DirectBeliefCorrectionStatement
-#print KM.Circuit.GateEvaluation
-#check KM.Circuit.exists_robust_expression
-#print KM.actual_time_agent_completion
-#print KM.TimeAgentFeedback.IsFeedbackEquilibrium
-#print KM.TimeAgentFeedback.feedback
-#print KM.TimeAgentPayoff.opponentBelief
-#check KM.TimeAgentPayoff.exists_fixed_extension_all_finite_problems
-#print KM.Analysis.feedbackDrift
-#check KM.Analysis.feedbackDrift_lipschitz
-#check KM.Analysis.heatC1_c1Norm_sub_tendsto_zero
-#check KM.Geometry.directBeliefCorrectionStatement_proved
-#print axioms KM.Geometry.directBeliefCorrectionStatement_proved
-#check KM.Analysis.heatC1_uniformContinuous_time
-#check KM.TimeAgentDynamics.feedback_equilibrium_discrete_system
-#check KM.GoodTypeCorrection.generic_fixed_extension_good_type_corrections
-#check KM.GateNetwork.exists_small_network
-#check KM.Analysis.heatBCF_fderiv_norm_le
-#check KM.Analysis.singular_volterra_bound
-#check KM.Analysis.singular_volterra_bound_on
-#check KM.Analysis.value_gradient_lt_fixed_radius_on
-#check KM.ManyGateNetwork.exists_small_network
-#check KM.Analysis.spatial_noise_taylor_bound
-#check KM.Analysis.mean_spatial_noise_taylor_bound
-
-#check KM.Analysis.IsMildSolution
-#check KM.Analysis.exists_local_mildSolution
-#check KM.Analysis.conditional_one_step_consistency_on
-#check KM.Analysis.adapted_one_step_consistency_on
-
-#check KM.ProbeNetwork.exists_small_network
-#check KM.ConditionalComparison.actual_feedback_full_comparison
-#check KM.Analysis.exists_unique_global_mildSolution
-#check KM.Analysis.GenericSmoothing.heat_third_holder_variance
-
-#print KM.Analysis.GlobalParabolicBounds
-#check KM.Analysis.exists_global_classical_mildSolution
-#print axioms KM.Analysis.exists_global_classical_mildSolution
-#check KM.ProbeNetwork.exists_uniform_scalar_network
-#print KM.actual_time_agent_limits_of_uniform_numerators
-
-#print KM.Analysis.ParabolicTransport.smooth_payoff_feedback_concentration
-#print axioms KM.Analysis.ParabolicTransport.smooth_payoff_feedback_concentration
-#print KM.QuantileActuator.exists_uniform_actuator
-#print axioms KM.QuantileActuator.exists_uniform_actuator
-#print KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores
-#print axioms KM.FeedbackIdealScores.generic_fixed_extension_ideal_scores
-#check KM.SubsingletonPlayers.mainTheoremStatement_subsingleton
-#print axioms KM.SubsingletonPlayers.mainTheoremStatement_subsingleton
-#check KM.RealizationMassAccounting.actual_noise_outputMass_bound
-
-#print KM.actual_time_agent_completion_from_uniform_numerators
-#print axioms KM.actual_time_agent_completion_from_uniform_numerators
-#print KM.choose_main_parameters
-#print axioms KM.choose_main_parameters
-#check KM.OriginalStateDecomposition.full_outcome_decomposition
-#print axioms KM.OriginalStateDecomposition.full_outcome_decomposition
-
--- Final instantiated construction and final exact manuscript targets.
-#print KM.FeedbackRealization.exists_noise_feedback_realization
-#print axioms KM.FeedbackRealization.exists_noise_feedback_realization
-#print KM.outcome_determinacy
-#print axioms KM.outcome_determinacy
-#print KM.mainTheoremStatement_proved
-#print axioms KM.mainTheoremStatement_proved
-#print KM.corollaryStatement_proved
-#print axioms KM.corollaryStatement_proved
-#check KM.exceptionalGames_null
-#print axioms KM.exceptionalGames_null
+end KM.V3.Audit
