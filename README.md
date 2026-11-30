@@ -21,7 +21,7 @@ Fix a finite player set $I$, finite action sets $A_i$, the action profiles $A=\p
   \|\mu_\sigma-\mu_{\tilde\sigma}\|_{\mathrm{TV}}<\rho.
 ```
 
-**Lemma 1.** In the finite-dimensional payoff space, $\mathrm{vol}_{\mathcal G}(\mathcal Z)=0$, where $\mathrm{vol}_{\mathcal G}$ is Lebesgue measure. The Lean lemma holds for any finite $I$ and any family of nonempty finite $A_i$.
+**Lemma 1.** In the finite-dimensional payoff space, $\mathrm{vol}_ {\mathcal G}(\mathcal Z)=0$, where $\mathrm{vol}_ {\mathcal G}$ is Lebesgue measure. The Lean lemma holds for any finite $I$ and any family of nonempty finite $A_i$.
 
 **Robustness.** For a fixed $g$, an action distribution $\mu\in\Delta(A)$ is *Kajii–Morris robust* if for every $\delta>0$ one can choose $\bar\varepsilon>0$ such that, for every $0<\varepsilon\le\bar\varepsilon$ and every $\varepsilon$-elaboration $E$ of $g$,
 
