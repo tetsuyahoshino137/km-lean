@@ -12,3 +12,10 @@ name = "KM"
 
 [[lean_lib]]
 name = "FixedPointTheorems"
+roots = [
+  "FixedPointTheorems.apply_cubical_sperner",
+  "FixedPointTheorems.brouwer",
+  "FixedPointTheorems.convex_homeos",
+  "FixedPointTheorems.cubical_sperner",
+  "FixedPointTheorems.cubical_sperner_prep",
+]
