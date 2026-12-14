@@ -96,9 +96,12 @@ Lean checks the formal propositions and their proofs. Judging how the argument c
 
 The full unpublished TeX source containing §2 is identified by SHA-256 `2feb0580137023ac50e721dc748c1b2a259a017dc00af2d660149e9215b58c5b`. Verification requires only the repository and its pinned dependencies.
 
-- Tag `v1-260909` contains the September 2026 proof with a larger exceptional set and a pure-action corollary. Comments in the inherited model still mention `260908main5.tex` and `KM.KMRobust`. The distributional definition used here is `KM.V3.RobustDistribution`.
-- Tag `v2-261129`, commit `e540f2989df543cd439a11d51cb2e15632558438`, corresponds to Tetsuya Hoshino’s *Generic Finite Games Have Nearby Incomplete-Information Games with Nearly Unique Equilibrium Outcomes*, version `261127main_c` of 2026-11-27, SHA-256 `50470c1cf3b31f09426e8a154203283658bc9067e8bbab280e8e756c3fc0aa0e`.
-- The 17 unchanged Lean files shared with that tag and the intervening KM5 development include the model, theorem statements, Lemma 1, finite BNE existence, product bounds and marginalization. [KM/Nested](KM/Nested) supplies the new construction and proof. The corollary file updates the KM5 import, namespace and reference to Theorem 1. The [proof map](docs/proof-map.md#source-notes) describes adaptations of general finite-sum and grid arguments.
+The main branch contains only the current release, `v3-261214`. Earlier releases remain available under their tags.
+
+- Tag [`v1-260909`](https://github.com/tetsuyahoshino137/km-lean/tree/v1-260909) contains the September 2026 proof with a larger exceptional set and a pure-action corollary. Comments in the inherited model still mention `260908main5.tex` and `KM.KMRobust`. The distributional definition used here is `KM.V3.RobustDistribution`.
+- Tag [`v2-261129`](https://github.com/tetsuyahoshino137/km-lean/tree/v2-261129), commit `e540f2989df543cd439a11d51cb2e15632558438`, corresponds to Tetsuya Hoshino’s *Generic Finite Games Have Nearby Incomplete-Information Games with Nearly Unique Equilibrium Outcomes*, version `261127main_c` of 2026-11-27, SHA-256 `50470c1cf3b31f09426e8a154203283658bc9067e8bbab280e8e756c3fc0aa0e`.
+- The 17 Lean files carried over unchanged from that tag include the model, theorem statements, Lemma 1, finite BNE existence, product bounds and marginalization. Four of them lie in [KM/V3](KM/V3). That name is the namespace used in release `v2-261129` and does not refer to the present release. [KM/Nested](KM/Nested) supplies the new construction and proof.
+- An unpublished intermediate formalization of December 2026 also used these files. The corollary file is taken from it, with the import, namespace and reference to Theorem 1 updated. The [proof map](docs/proof-map.md#source-notes) describes adaptations of general finite-sum and grid arguments.
 
 AI models assisted with writing and checking the Lean code.
 

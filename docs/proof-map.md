@@ -165,11 +165,11 @@ D(\mu_\sigma,\mu_\tau)\le B=\frac{n2^{N-1}e_N+R}{1+R}<\rho.
 
 ## Source notes
 
-The [reuse manifest](../checks/reused.sha256) identifies the files shared by the earlier release and KM5. The new modules use the original model and the original [theorem predicate](../KM/V3/MainTargets.lean). No earlier comparison, game construction, induction or proof of Theorem 1 is imported.
+The [reuse manifest](../checks/reused.sha256) identifies the files carried over unchanged from release `v2-261129`. An unpublished intermediate formalization of December 2026, called the intermediate version below, also used them. The new modules use the original model and the original [theorem predicate](../KM/V3/MainTargets.lean). No earlier comparison, game construction, induction or proof of Theorem 1 is imported.
 
-- [GridMatch.lean](../KM/Nested/GridMatch.lean) adapts the cyclic grid shift from KM5’s `Overlap.lean`, with the exact signed displacement and strict residual needed in D.
-- [NearTies.lean](../KM/Nested/NearTies.lean) adapts the extreme-index and unordered-pair arguments of KM5’s `AverageResponse.lean`. Each pair now selects a maximal payoff-row coordinate.
-- [Commitments.lean](../KM/Nested/Commitments.lean) rederives the constant interim payoff and support argument of KM5’s `ExperimentPayoffs.lean` for the restricted label space. Off-support extensions leave the prior and every conditional calculation unchanged.
+- [GridMatch.lean](../KM/Nested/GridMatch.lean) adapts the cyclic grid shift from the intermediate version’s `Overlap.lean`, with the exact signed displacement and strict residual needed in D.
+- [NearTies.lean](../KM/Nested/NearTies.lean) adapts the extreme-index and unordered-pair arguments of the intermediate version’s `AverageResponse.lean`. Each pair now selects a maximal payoff-row coordinate.
+- [Commitments.lean](../KM/Nested/Commitments.lean) rederives the constant interim payoff and support argument of the intermediate version’s `ExperimentPayoffs.lean` for the restricted label space. Off-support extensions leave the prior and every conditional calculation unchanged.
 - The [finite-sum identities](../KM/Nested/Averages.lean) and [moment proof](../KM/Nested/Moment.lean) use independent coordinate resampling. The [corollary](../KM/Nested/Corollary.lean) preserves the earlier argument and applies the nested-groups theorem. [Lemma 1](../KM/V3/Null.lean) remains independent.
 
 Return to the [verification commands and scope](../README.md#reproduce-the-verification).
