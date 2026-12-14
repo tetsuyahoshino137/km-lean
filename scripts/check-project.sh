@@ -63,24 +63,5 @@ done
 run_logged logs/axiom-route-audit.log lake env lean Audit.lean
 grep -E 'AUDIT PASSED|depends on axioms' logs/axiom-route-audit.log
 
-python3 - <<'PY'
-from pathlib import Path
-import re
-
-report = Path("logs/axiom-route-audit.log").read_text()
-expected = {"propext", "Classical.choice", "Quot.sound"}
-roots = [
-    "mainTheoremStatement_proved",
-    "nullStatement_proved",
-    "finiteRobustDistributionUniqueStatement_proved",
-    "robustDistributionUniqueStatement_proved",
-    "robustMixedProfileUniqueStatement_proved",
-]
-for root in roots:
-    pattern = rf"'KM\.V3\.{root}' depends on axioms:\s*\[([^\]]*)\]"
-    found = re.search(pattern, report)
-    if not found or {name.strip() for name in found.group(1).split(",")} != expected:
-        raise SystemExit(f"Unexpected or missing axiom list for KM.V3.{root}")
-print("FINAL AXIOMS PASSED for the five final declarations.")
-PY
+python3 scripts/check_axioms.py logs/axiom-route-audit.log
 echo "ALL CHECKS PASSED"

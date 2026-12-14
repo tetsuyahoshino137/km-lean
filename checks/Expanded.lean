@@ -15,7 +15,7 @@ theorem main_expanded (hI : 2 ≤ Fintype.card I) (hA : ∀ i, 2 ≤ Fintype.car
       (0 ≤ ε ∧ 1 - ε ≤ E.prior.eventMass {t | ∀ i, E.IsNormal g i (t i)}) ∧
       (∃ σ : E.Strategy, E.IsBNE σ) ∧ sSup {r : ℝ | ∃ σ σ' : E.Strategy,
         E.IsBNE σ ∧ E.IsBNE σ' ∧ r = tv (E.outcomeMass σ) (E.outcomeMass σ')} < ρ :=
-  mainTheoremStatement_proved hI hA g hg ε hε ρ hρ
+  KM.Nested.mainTheoremStatement_proved hI hA g hg ε hε ρ hρ
 
 theorem null_expanded [∀ i, Nonempty (A i)] :
     volume {g : BaseGame I A | ∃ i, ∃ a a' : A i, a ≠ a' ∧ ∀ p : ActionProfile I A,

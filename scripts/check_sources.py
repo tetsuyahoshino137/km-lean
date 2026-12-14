@@ -1,5 +1,6 @@
 """Verify the release source inventory, frozen statements, and Lean source policy."""
 import argparse
+import json
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -11,15 +12,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = "checks/sources.sha256"
 MANUSCRIPT = "checks/manuscript.sha256"
 MANIFEST_DIGESTS = {
-    "KM/V3/TARGETS.sha256": "b2b96d2d4388a89cc68b670d09a2fd722a3f043548b5097d4451b2d81acb6c92",
-    "KM/V3/COROLLARY_TARGETS.sha256": "baddc8ed3d2be5f2aaa9372c2886d7f604d28518a6eb1ea745b95e746f496821",
-    "checks/reused.sha256": "edf27e5de43d05f7efae8a5f352a4ecdf8d99990a31966b35734b92d945e41ef",
-    SOURCES: "a23845692fd6f9ca5d489caea77c140e3a55ecffd6f73ca95fa89a805ddafcb3",
-    MANUSCRIPT: "76a33b310a41d219de917517b49b9c2fdf582d5e43fd0f5154262648525cbd2d",
+    "KM/Nested/TARGETS.sha256": "3138a55d7a4812db6b2e24b1c641450dbd1f7ba4bef900a9c7d27fb9f4424b11",
+    "checks/reused.sha256": "9393464d375a53b7ce2cc76d7fea08c80c874e8d961957ea2edd570678879b51",
+    SOURCES: "ffc3f016d3f2e12f2abd103da70e4b8813a9eb4a8be94a80d351520bd929ce7e",
+    MANUSCRIPT: "7b7355e745aa2c53b7757c78589fca1088e043e3b2797097be1d31b298e2da10",
 }
 GENERATED_DIRS = {".git", ".lake", ".tools", ".cache"}
-TOKEN = re.compile(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|implemented_by|extern|opaque|set_option)\b")
-LOCAL_RESOURCE_OPTION = ("KM/V3/PayoffContributions.lean", 179, "set_option maxHeartbeats 600000 in")
+TOKEN = re.compile(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|partial|implemented_by|extern|opaque|set_option|set_heartbeat|allowUnsafeReducibility)\b")
 
 
 def contents(rel):
@@ -152,25 +151,55 @@ def verify_code():
     libraries = {p.as_posix() for p in sources if p.parts[0] in {"KM", "FixedPointTheorems"}} | {"KM.lean"}
     if modules != libraries:
         raise SystemExit(f"Library modules outside the expected import closure: {sorted(modules ^ libraries)}")
-    found_option = False
+    main = subprocess.check_output([sys.executable, str(ROOT / "scripts/build_order.py"),
+                                    "KM.Nested.Main"], text=True).splitlines()
+    if not main or main[-1] != "KM.Nested.Main" or set(main).intersection({
+            "KM.V3.CorollaryTargets", "KM.V3.Null", "KM.Nested.Corollary"}):
+        raise SystemExit("Invalid standalone Theorem 1 closure")
+    print(f"STANDALONE MAIN: {len(main)} library modules")
+    allowed = {"KM.V3.MainTargets", "KM.V3.Null", "KM.V3.CorollaryTargets", "KM.V3.ProductMarginal"}
     errors = []
     for path in sources:
         code = lean_code(contents(path).decode())
-        lines = code.splitlines()
+        for line in code.splitlines():
+            if re.match(r"^\s*import\b", line):
+                m = re.fullmatch(r"import ([\w.]+)", line.rstrip())
+                if not m:
+                    errors.append(f"{path}: unsupported import: {line}")
+                    continue
+                mod = m[1]
+                if mod.startswith("KM.V4") or (mod.startswith("KM.V3") and mod not in allowed):
+                    errors.append(f"{path}: disallowed import {mod}")
         for match in TOKEN.finditer(code):
             line = 1 + code.count("\n", 0, match.start())
-            if match.group() == "set_option" and (
-                path.as_posix(), line, lines[line - 1].strip()
-            ) == LOCAL_RESOURCE_OPTION:
-                print(f"RESOURCE OPTION {path}:{line}: {lines[line - 1].strip()}")
-                found_option = True
-                continue
             errors.append(f"{path}:{line}: {match.group()}")
     if errors:
         raise SystemExit("Forbidden Lean tokens:\n" + "\n".join(errors))
-    if not found_option:
-        raise SystemExit("Expected resource option is missing")
     print(f"SOURCE AUDIT PASSED: {len(modules)} library modules, {len(sources)} Lean files")
+
+
+def verify_references():
+    for rel, expected, copies in [
+        ("KM/Nested/Corollary.lean", "162a01d954b1e3a9590f1d8e35f682a0e40f5f0c6b504a0fbf29ac4e03bda4ea", 4),
+        ("checks/Expanded.lean", "c06f03b13184cfb488bc3e15ec91cdbd376cfae7e60675233776af425bc4ffce", 1),
+        ("checks/CorollaryExpanded.lean", "a6ae303dbce7c8ac2a4e37097831a791196601640ee087100222a7ba4fb8eab8", 3),
+    ]:
+        data = contents(rel)
+        if data.count(b"KM.Nested") != copies or sha256(data.replace(b"KM.Nested", b"KM.V4")).hexdigest() != expected:
+            raise SystemExit(f"Unexpected change beyond the reference substitutions: {rel}")
+        print(f"REFERENCE CHECK PASSED {rel}")
+
+
+def verify_packages():
+    if sha256(contents("lakefile.toml")).hexdigest() != "bd2d857326e581581650eda6850df609afac372e4efae28187e65eb42539cddf":
+        raise SystemExit("Lake configuration mismatch")
+    manifest_data = json.loads(contents("lake-manifest.json"))
+    for pkg in manifest_data["packages"]:
+        directory = ROOT / manifest_data["packagesDir"] / pkg["name"]
+        rev = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+        if rev != pkg["rev"]:
+            raise SystemExit(f"{pkg['name']}: unexpected revision {rev}")
+        print(f"PACKAGE {pkg['name']} {rev}")
 
 
 if __name__ == "__main__":
@@ -178,4 +207,6 @@ if __name__ == "__main__":
     parser.add_argument("--manuscript", type=Path, help="also verify a supplied manuscript against its recorded SHA-256")
     args = parser.parse_args()
     verify_hashes(args.manuscript)
+    verify_packages()
+    verify_references()
     verify_code()

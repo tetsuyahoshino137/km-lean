@@ -37,16 +37,16 @@ include hI hA hg
 
 theorem finite_unique (μ μ' : ActionProfile I A → ℝ)
     (h : FiniteRobustDistribution g μ) (h' : FiniteRobustDistribution g μ') : μ = μ' :=
-  finiteRobustDistributionUniqueStatement_proved hI hA g hg μ μ' h h'
+  KM.Nested.finiteRobustDistributionUniqueStatement_proved hI hA g hg μ μ' h h'
 
 theorem countable_unique (μ μ' : ActionProfile I A → ℝ)
     (h : RobustDistribution g μ) (h' : RobustDistribution g μ') : μ = μ' :=
-  robustDistributionUniqueStatement_proved hI hA g hg μ μ' h h'
+  KM.Nested.robustDistributionUniqueStatement_proved hI hA g hg μ μ' h h'
 
 theorem mixed_unique (x x' : ∀ i, DiscreteProb (A i))
     (h : RobustMixedProfile g x) (h' : RobustMixedProfile g x') (i : I) (a : A i) :
     x i a = x' i a :=
-  robustMixedProfileUniqueStatement_proved hI hA g hg x x' h h' i a
+  KM.Nested.robustMixedProfileUniqueStatement_proved hI hA g hg x x' h h' i a
 
 #print RobustDistribution
 #print FiniteRobustDistribution

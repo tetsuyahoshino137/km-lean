@@ -3,9 +3,9 @@ import Lean
 
 open Lean Elab Command
 
-namespace KM.V3.Audit
+namespace KM.Nested.Audit
 
-/-- Share the iterative DFS across all theorem roots. -/
+/-- Share the iterative DFS across all theorem roots, traversing types and values. -/
 def proofClosure (env : Environment) (roots : List Name) (stopAt : List Name := []) : NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut stack := roots.toArray
@@ -26,69 +26,18 @@ private def owner (env : Environment) (n : Name) : Option Name := do
 
 private def permittedReusedModules : List String :=
   ["KM.Model", "KM.TotalVariation", "KM.Corollary", "KM.FiniteBNE", "KM.FeedbackExistence",
-   "KM.NashMap", "KM.Regularization", "KM.ProductTV", "FixedPointTheorems.brouwer",
+   "KM.V3.MainTargets", "KM.V3.Null", "KM.V3.CorollaryTargets", "KM.V3.ProductMarginal", "KM.NashMap", "KM.Regularization", "KM.ProductTV", "FixedPointTheorems.brouwer",
    "FixedPointTheorems.convex_homeos", "FixedPointTheorems.apply_cubical_sperner",
    "FixedPointTheorems.cubical_sperner", "FixedPointTheorems.cubical_sperner_prep"]
 
-/-- A named, frozen proposition paired with its public kernel theorem. -/
-private def appendixClaims : List (Name × Name) :=
-  [(``KM.V3.Comparison.TerminalSumStatement, ``KM.V3.Comparison.terminalSumStatement_proved),
-   (``KM.V3.Comparison.AveragingStatement, ``KM.V3.Comparison.averagingStatement_proved),
-   (``KM.V3.Comparison.ConditionalControlStatement, ``KM.V3.Comparison.conditionalControlStatement_proved),
-   (``KM.V3.Comparison.SameHistoryStatement, ``KM.V3.Comparison.sameHistoryStatement_proved),
-   (``KM.V3.Comparison.ComparisonStatement, ``KM.V3.Comparison.comparisonStatement_proved),
-   (``KM.V3.Geometry.ChooseConstantsStatement, ``KM.V3.Geometry.chooseConstantsStatement_proved),
-   (``KM.V3.Geometry.FixedBeliefStatement, ``KM.V3.Geometry.fixedBeliefStatement_proved),
-   (``KM.V3.Geometry.GapStatement, ``KM.V3.Geometry.gapStatement_proved),
-   (``KM.V3.Geometry.ResponseStatement, ``KM.V3.Geometry.responseStatement_proved),
-   (``KM.V3.Geometry.ThresholdStatement, ``KM.V3.Geometry.thresholdStatement_proved),
-   (``KM.V3.Geometry.ChooseNStatement, ``KM.V3.Geometry.chooseNStatement_proved),
-   (``KM.V3.Geometry.SmallNoiseStatement, ``KM.V3.Geometry.smallNoiseStatement_proved),
-   (``KM.V3.Prior.Data.SignalFormulaStatement, ``KM.V3.Prior.Data.signalFormulaStatement_proved),
-   (``KM.V3.Prior.Data.TotalMassStatement, ``KM.V3.Prior.Data.totalMassStatement_proved),
-   (``KM.V3.Prior.Data.ConstructionStatement, ``KM.V3.Prior.Data.constructionStatement_proved),
-   (``KM.V3.Prior.Data.NumeratorBridgeStatement, ``KM.V3.Prior.Data.numeratorBridgeStatement_proved),
-   (``KM.V3.Prior.Data.RuleRangeStatement, ``KM.V3.Prior.Data.ruleRangeStatement_proved),
-   (``KM.V3.Prior.Data.RuleIdentitiesStatement, ``KM.V3.Prior.Data.ruleIdentitiesStatement_proved),
-   (``KM.V3.Prior.Data.MixtureStatement, ``KM.V3.Prior.Data.mixtureStatement_proved),
-   (``KM.V3.Prior.Data.ChiIdentityStatement, ``KM.V3.Prior.Data.chiIdentityStatement_proved),
-   (``KM.V3.Prior.Data.AddedTypesStatement, ``KM.V3.Prior.Data.addedTypesStatement_proved),
-   (``KM.V3.Prior.Data.SmallContributionStatement, ``KM.V3.Prior.Data.smallContributionStatement_proved),
-   (``KM.V3.Prior.Data.LargeContributionStatement, ``KM.V3.Prior.Data.largeContributionStatement_proved),
-   (``KM.V3.Prior.Data.LargeErrorStatement, ``KM.V3.Prior.Data.largeErrorStatement_proved),
-   (``KM.V3.Prior.Data.CombinedContributionStatement, ``KM.V3.Prior.Data.combinedContributionStatement_proved),
-   (``KM.V3.Prior.Data.ComparisonContributionStatement, ``KM.V3.Prior.Data.comparisonContributionStatement_proved),
-   (``KM.V3.Prior.Data.SignalContributionStatement, ``KM.V3.Prior.Data.signalContributionStatement_proved),
-   (``KM.V3.Prior.Data.OriginalPayoffsStatement, ``KM.V3.Prior.Data.originalPayoffsStatement_proved),
-   (``KM.V3.Prior.Data.BNEResponseStatement, ``KM.V3.Prior.Data.bneResponseStatement_proved),
-   (``KM.V3.Prior.Data.NormalStatement, ``KM.V3.Prior.Data.normalStatement_proved),
-   (``KM.V3.Prior.Data.ZCloseStatement, ``KM.V3.Prior.Data.zCloseStatement_proved),
-   (``KM.V3.Prior.Data.OutcomeSplitStatement, ``KM.V3.Prior.Data.outcomeSplitStatement_proved),
-   (``KM.V3.Prior.Data.DiameterOneStatement, ``KM.V3.Prior.Data.diameterOneStatement_proved),
-   (``KM.V3.Prior.Data.DiameterTwoStatement, ``KM.V3.Prior.Data.diameterTwoStatement_proved)]
-
-private def mainProof := ``KM.V3.mainTheoremStatement_proved
-private def nullProof := ``KM.V3.nullStatement_proved
-private def finiteUnique := `KM.V3.finiteRobustDistributionUniqueStatement_proved
-private def countableUnique := `KM.V3.robustDistributionUniqueStatement_proved
-private def mixedUnique := `KM.V3.robustMixedProfileUniqueStatement_proved
-
-private def corollaryClaims : List (Name × Name) :=
-  [(`KM.V3.FiniteRobustDistributionUniqueStatement, finiteUnique),
-   (`KM.V3.RobustDistributionUniqueStatement, countableUnique),
-   (`KM.V3.RobustMixedProfileUniqueStatement, mixedUnique)]
-
-private def frozenModules : List Name :=
-  [`KM.V3.MainTargets, `KM.V3.ComparisonTargets, `KM.V3.GeometryTargets,
-   `KM.V3.PriorTargets, `KM.V3.ProofTargets, `KM.V3.CorollaryTargets]
-
 /-- Check the application of the frozen constant without unfolding it.
-Every binder occurs as one argument, with the same type and binder information.
-Lean may introduce independent typeclass parameters in a different order. -/
-private def checkType (env : Environment) (target proof : Name) : CommandElabM Unit := do
+Every parameter occurs exactly once without specialization or additional hypotheses.
+For the five final proofs also inspect binder annotations. For auxiliary proofs
+allow independent arguments to be presented in a different order or implicitly. -/
+private def checkType (env : Environment) (target proof : Name) (checkBinders : Bool := true) : CommandElabM Unit := do
   let some (.defnInfo t) := env.find? target | throwError "Missing frozen definition {target}"
   let some (.thmInfo p) := env.find? proof | throwError "Missing kernel theorem {proof}"
-  unless (owner env target).any frozenModules.contains do throwError "Target outside frozen modules: {target}"
+  
   unless t.levelParams == p.levelParams do throwError "Universe parameters differ for {proof}"
   let reordered ← liftTermElabM do
     Meta.forallTelescope p.type fun xs result => do
@@ -104,86 +53,165 @@ private def checkType (env : Environment) (target proof : Name) : CommandElabM U
           throwError "Specialized target argument in {proof}: {a}"
         let .forallE _ domain body bi := targetType | throwError "Too many arguments to {target} in {proof}"
         let d ← a.fvarId!.getDecl
-        unless d.type == domain && d.binderInfo == bi do
+        unless d.type == domain && (!checkBinders || d.binderInfo == bi) do
           throwError "Target parameter mismatch in {proof}: {a}, expected {domain}, found {d.type}"
         if a != x then
-          unless bi == .instImplicit && (← x.fvarId!.getDecl).binderInfo == .instImplicit do
+          unless !checkBinders || (bi == .instImplicit && (← x.fvarId!.getDecl).binderInfo == .instImplicit) do
             throwError "Reordered term parameters in {proof}"
           reordered := true
         targetType := body.instantiate1 a
       unless targetType == .sort .zero do throwError "Target does not return Prop at this application: {target}"
       return reordered
-  if reordered then logInfo m!"INDEPENDENT INSTANCE ORDER {proof}"
+  if reordered then logInfo m!"INDEPENDENT PARAMETER ORDER {proof}"
   logInfo m!"PROVED {proof}\n{p.type}"
 
 private def requireIn (deps : NameSet) (root n : Name) : CommandElabM Unit := do
   unless deps.contains n do throwError "Missing declaration in proof closure of {root}: {n}"
   logInfo m!"ROUTE {root} -> {n}"
 
-private def checkReuse (env : Environment) (deps : NameSet) : CommandElabM Unit := do
-  let mut reused : NameSet := {}
-  for n in deps.toList do
-    if let some m := owner env n then
-      let s := m.toString
-      if (s.startsWith "KM." && !s.startsWith "KM.V3.") || s.startsWith "FixedPointTheorems." then
-        unless permittedReusedModules.contains s do throwError "Unexpected reused module {m} ({n})"
-        reused := reused.insert m
-  logInfo m!"REUSED MODULES {reused.toList}"
+private def finalClaims : List (Name × Name) :=
+  [(`KM.V3.MainTheoremStatement, `KM.Nested.mainTheoremStatement_proved),
+   (`KM.V3.NullStatement, `KM.V3.nullStatement_proved),
+   (`KM.V3.FiniteRobustDistributionUniqueStatement, `KM.Nested.finiteRobustDistributionUniqueStatement_proved),
+   (`KM.V3.RobustDistributionUniqueStatement, `KM.Nested.robustDistributionUniqueStatement_proved),
+   (`KM.V3.RobustMixedProfileUniqueStatement, `KM.Nested.robustMixedProfileUniqueStatement_proved)]
 
-elab "#audit_v3" : command => do
+private def theoremKind : ConstantInfo → Bool
+  | .thmInfo _ => true
+  | _ => false
+
+private def project (m : Name) : Bool :=
+  m == `KM || m.toString.startsWith "KM." || m.toString.startsWith "FixedPointTheorems."
+
+/-- Only value edges within the local libraries. The separate full closure
+above is used for axioms, including dependencies through declaration types. -/
+private def valueDeps (env : Environment) (n : Name) : List Name := Id.run do
+  let some ci := env.find? n | return []
+  let some v := ci.value? true | return []
+  return v.getUsedConstantsAsSet.toList.filter fun dep => (owner env dep).any project
+
+private def route (env : Environment) (root : Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut stack := #[root]
+  while true do
+    let some n := stack.back? | break
+    stack := stack.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    for dep in valueDeps env n do
+      unless seen.contains dep do stack := stack.push dep
+  return seen
+
+private def milestones : List (Name × List Name) := [
+  (`KM.Nested.mainTheoremStatement_proved, [`KM.Nested.parametersStatement_proved,
+    `KM.Nested.finite_experiment, `KM.Nested.normalBoundStatement_proved,
+    `KM.Elaboration.bne_exists_of_paper_actions, `KM.Nested.diameterStatement_proved]),
+  (`KM.Nested.finite_experiment, [`KM.Nested.removal, `KM.Nested.mass_eq, `KM.Nested.list_marginal]),
+  (`KM.Nested.list_marginal, [`KM.Nested.draw_weight, `KM.Nested.drawK_marginal]),
+  (`KM.Nested.interim, [`KM.Nested.list_pay, `KM.Nested.extra_pay, `KM.Nested.commit,
+    `KM.Nested.transfer, `KM.Nested.drawK_opponents, `KM.Nested.X_final]),
+  (`KM.Nested.pairingStatement_proved, [`KM.Nested.gridMatchStatement_proved,
+    `KM.Nested.deltaStatement_proved, `KM.Nested.X_child]),
+  (`KM.Nested.lastStatement_proved, [`KM.Nested.nearCountStatement_proved,
+    `KM.Nested.tieStatement_proved, `KM.Nested.supportStatement_proved, `KM.Nested.Q_terminal,
+    `KM.Nested.convexStatement_proved, `KM.Nested.pairingStatement_proved]),
+  (`KM.Nested.stepStatement_proved, [`KM.Nested.newRStatement_proved,
+    `KM.Nested.pairingStatement_proved, `KM.Nested.convexStatement_proved]),
+  (`KM.Nested.backwardStatement_proved, [`KM.Nested.lastStatement_proved, `KM.Nested.stepStatement_proved]),
+  (`KM.Nested.forwardStatement_proved, [`KM.Nested.backwardStatement_proved, `KM.Nested.X_zero]),
+  (`KM.Nested.listTVStatement_proved, [`KM.Nested.nu_prefix, `KM.Nested.draw_product,
+    `KM.Nested.forwardStatement_proved, `KM.Nested.productGapStatement_proved]),
+  (`KM.Nested.normalBoundStatement_proved, [`KM.Nested.normal, `KM.Nested.transfer,
+    `KM.Nested.irregularStatement_proved, `KM.Nested.chebyshevStatement_proved,
+    `KM.Nested.massBoundStatement_proved]),
+  (`KM.Nested.outcomeTVStatement_proved, [`KM.Nested.incentives, `KM.Nested.interim,
+    `KM.Nested.listTVStatement_proved, `KM.Nested.outcomeSplitStatement_proved]),
+  (`KM.Nested.diameterStatement_proved, [`KM.Elaboration.outcomeDistances_nonempty,
+    `KM.Nested.outcomeTVStatement_proved]),
+  (`KM.Nested.finiteRobustDistributionUniqueStatement_proved,
+    [`KM.Elaboration.tv_le_outcomeDiameter, `KM.tv_triangle]),
+  (`KM.Nested.robustDistributionUniqueStatement_proved, [`KM.Nested.finiteRobustDistributionUniqueStatement_proved]),
+  (`KM.Nested.robustMixedProfileUniqueStatement_proved,
+    [`KM.Nested.robustDistributionUniqueStatement_proved, `KM.V3.independentAction_marginal])]
+
+elab "#audit_nested" : command => do
   let env ← getEnv
-  let roots := env.constants.toList.filterMap fun (n,ci) => do
-    let .thmInfo _ := ci | none
-    let mod ← owner env n
-    guard (mod.toString.startsWith "KM.V3.")
-    return n
-  let everything := proofClosure env roots
-  let mut axs : NameSet := {}
-  for n in everything.toList do
+  let main := `KM.Nested.mainTheoremStatement_proved
+  let reachable := route env main
+  for m in env.header.moduleNames.filter project do
+    unless m == `KM || m.toString.startsWith "KM.Nested." || permittedReusedModules.contains m.toString do
+      throwError "Unapproved module {m}"
+  let mut localNames : List Name := []
+  for m in env.header.moduleNames, d in env.header.moduleData do
+    if project m then localNames := d.constNames.toList ++ localNames
+  let kernelRoots := localNames.filter fun n => n != `KM.Nested.err._unsafe_rec
+  -- Structural recursion generates this compiler-only mirror of err.
+  -- Check that no other project declaration reaches it, even via its type.
+  let kernelDeps := proofClosure env kernelRoots
+  if kernelDeps.contains `KM.Nested.err._unsafe_rec then
+    throwError "Compiler mirror used in the logical environment"
+  logInfo "CHECKED compiler-generated err._unsafe_rec absent from every logical closure"
+  let mut targets : NameSet := {}
+  for n in localNames do
+    let some ci := env.find? n | throwError "Unknown {n}"
+    if (ci.isPartial || ci.isUnsafe) && n != `KM.Nested.err._unsafe_rec then
+      throwError "Unexpected declaration {n}"
+    match ci with
+    | .axiomInfo _ | .opaqueInfo _ => throwError "Unexpected declaration kind {n}"
+    | _ => pure ()
+    if (owner env n).any (fun m => m.toString.startsWith "KM.Nested.") then
+      if ci.isDefinition && n.toString.endsWith "Statement" then targets := targets.insert n
+      if theoremKind ci || ci.isDefinition then
+        logInfo m!"OWNER {n} {(owner env n).getD .anonymous}"
+        if theoremKind ci then
+          for dep in valueDeps env n do
+            if (env.find? dep).any theoremKind then logInfo m!"EDGE {n} {dep}"
+  let allDeps := proofClosure env localNames
+  let mut axes : NameSet := {}
+  for n in allDeps.toList do
     if let some (.axiomInfo _) := env.find? n then
-      unless [``propext, ``Classical.choice, ``Quot.sound].contains n do throwError "Unexpected axiom {n}"
-      axs := axs.insert n
-  logInfo m!"AXIOM AUDIT PASSED. {roots.length} public/private V3 theorems; {everything.size} constants; axioms {axs.toList}"
-  let pairs := appendixClaims ++ [(``KM.V3.MainTheoremStatement, mainProof),
-    (``KM.V3.NullStatement, nullProof)] ++ corollaryClaims
-  for (target, proof) in pairs do checkType env target proof
-  let proofs := pairs.map Prod.snd
-  for n in roots do
-    if n.toString.endsWith "_proved" && !proofs.contains n then
-      throwError "Unaudited proof declaration {n}"
-  let targets := pairs.map Prod.fst
-  let predicate := ``KM.V3.Geometry.ConstantsStatement
-  for (n, ci) in env.constants.toList do
-    if ci.isDefinition && n.toString.endsWith "Statement" && (owner env n).any frozenModules.contains then
-      unless targets.contains n || n == predicate do throwError "Unaudited frozen proposition {n}"
-  let some choose := env.find? ``KM.V3.Geometry.ChooseConstantsStatement | throwError "Missing constant-choice statement"
-  unless choose.getUsedConstantsAsSet.contains predicate do throwError "Missing constants predicate in its existence statement"
-  logInfo m!"TYPE AUDIT PASSED. {pairs.length} exact frozen theorem types; constants predicate occurs in ChooseConstantsStatement."
-  let main := proofClosure env [mainProof]
-  for (_, n) in appendixClaims do requireIn main mainProof n
-  requireIn main mainProof ``KM.Elaboration.bne_exists_of_paper_actions
-  for (_, root) in corollaryClaims do
-    let deps := proofClosure env [root]
-    requireIn deps root mainProof
-    if root == finiteUnique then
-      -- Check the triangle and diameter estimates used in the corollary's own argument.
-      let localRoute := proofClosure env [root] [mainProof]
-      requireIn localRoute root ``KM.tv_triangle
-      requireIn localRoute root ``KM.Elaboration.tv_le_outcomeDiameter
-    if root == countableUnique then requireIn deps root finiteUnique
-    if root == mixedUnique then
-      requireIn deps root countableUnique
-      requireIn (proofClosure env [root] [countableUnique]) root `KM.V3.independentAction_marginal
-    for forbidden in [``KM.KMRobust, ``KM.atMostOneRobust_of_outcomeDeterminacy] do
-      if deps.contains forbidden then throwError "Pure-action declaration used by {root}: {forbidden}"
-  checkReuse env (proofClosure env ([mainProof, nullProof] ++ corollaryClaims.map Prod.snd))
-  logInfo m!"ROUTE AUDIT PASSED. {appendixClaims.length + 1} required dependencies of Theorem 1; {main.size} constants."
+      unless [`propext, `Classical.choice, `Quot.sound].contains n do throwError "Unexpected axiom {n}"
+      axes := axes.insert n
+  let allMain := proofClosure env [main]
+  for n in allMain.toList do
+    let m := (owner env n).getD .anonymous
+    if [`KM.V3.Null, `KM.Nested.Corollary, `KM.V3.CorollaryTargets].contains m ||
+        [`KM.KMRobust, `KM.atMostOneRobust_of_outcomeDeterminacy].contains n then
+      throwError "Unexpected main dependency {n} from {m}"
+  for (target,proof) in finalClaims do checkType env target proof
+  let rows ← IO.FS.readFile "checks/route.tsv"
+  let mut count := 0
+  let mut required := 0
+  for row in rows.splitOn "\n" do
+    if row.isEmpty then continue
+    let [kind,t,p] := row.splitOn "\t" | throwError "Malformed route entry {row}"
+    let target := t.toName
+    let proof := p.toName
+    unless targets.contains target do throwError "Unrecognized or repeated target {target}"
+    targets := targets.erase target
+    checkType env target proof false
+    if kind == "required" then
+      requireIn reachable main proof
+      required := required + 1
+    else
+      unless kind == "supplement" && target == `KM.Nested.DeckStatement do
+        throwError "Unrecognized supplemental check {target}"
+    count := count + 1
+  unless count == 57 && required == 56 && targets.isEmpty do
+    throwError "Incomplete freeze check {count} {required} {targets.toList}"
+  for (step, requiredNames) in milestones do
+    let deps := route env step
+    for dep in requiredNames do requireIn deps step dep
+  for (_,proof) in finalClaims.drop 2 do requireIn (route env proof) proof main
+  logInfo m!"AUDIT PASSED: {localNames.length} project constants, {allDeps.size} reachable constants, axioms {axes.toList}, {count} targets, {required} required proofs, {reachable.size} local value dependencies of Theorem 1."
 
-#audit_v3
-#print axioms KM.V3.mainTheoremStatement_proved
+#audit_nested
+
+#check KM.Nested.mainTheoremStatement_proved
+#print axioms KM.Nested.mainTheoremStatement_proved
 #print axioms KM.V3.nullStatement_proved
-#print axioms KM.V3.finiteRobustDistributionUniqueStatement_proved
-#print axioms KM.V3.robustDistributionUniqueStatement_proved
-#print axioms KM.V3.robustMixedProfileUniqueStatement_proved
+#print axioms KM.Nested.finiteRobustDistributionUniqueStatement_proved
+#print axioms KM.Nested.robustDistributionUniqueStatement_proved
+#print axioms KM.Nested.robustMixedProfileUniqueStatement_proved
 
-end KM.V3.Audit
+end KM.Nested.Audit
