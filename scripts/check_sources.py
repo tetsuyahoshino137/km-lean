@@ -1,212 +1,176 @@
-"""Verify the release source inventory, frozen statements, and Lean source policy."""
-import argparse
+"""Checks of the source files that do not need Lean.
+
+usage: python3 scripts/check_sources.py
+
+1. The Lean files of the project contain no `sorry`, no `axiom` and no other word in FORBIDDEN,
+   apart from comments and strings. The program checks/Audit.lean, which no proof uses, may contain
+   the words in PROGRAM.
+2. KM.lean imports every module in KM/.
+3. Every relative link in the Markdown files leads to a file or a folder. If the text of a link to a
+   Lean file is the name of a declaration, then the file contains this declaration, on the given
+   line if the link has a line number.
+4. In each row of the tables, the proofs stand next to their statements. The pairs in the README are
+   those in the list `finals` of checks/Audit.lean. Every other pair in docs/proof-map.md has the
+   two names that check 2 of checks/Audit.lean compares. The proof map contains every proposition
+   `...Statement` of the project.
+5. The downloaded packages have the revisions that lake-manifest.json fixes.
+"""
+from functools import lru_cache
 import json
-from hashlib import sha256
-import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = "checks/sources.sha256"
-MANUSCRIPT = "checks/manuscript.sha256"
-MANIFEST_DIGESTS = {
-    "KM/Nested/TARGETS.sha256": "3138a55d7a4812db6b2e24b1c641450dbd1f7ba4bef900a9c7d27fb9f4424b11",
-    "checks/reused.sha256": "9393464d375a53b7ce2cc76d7fea08c80c874e8d961957ea2edd570678879b51",
-    SOURCES: "ffc3f016d3f2e12f2abd103da70e4b8813a9eb4a8be94a80d351520bd929ce7e",
-    MANUSCRIPT: "7b7355e745aa2c53b7757c78589fca1088e043e3b2797097be1d31b298e2da10",
-}
-GENERATED_DIRS = {".git", ".lake", ".tools", ".cache"}
-TOKEN = re.compile(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|partial|implemented_by|extern|opaque|set_option|set_heartbeat|allowUnsafeReducibility)\b")
+FORBIDDEN = re.compile(
+    r"\b(sorry|sorryAx|admit|axiom|opaque|unsafe|partial|extern|implemented_by|native_decide|"
+    r"set_option|allowUnsafeReducibility|elab|elab_rules|macro|macro_rules|syntax|"
+    r"initialize|builtin_initialize|run_cmd|run_elab|run_meta|run_tac|by_elab|addDecl\w*)\b|#eval")
+PROGRAM = {"partial", "run_cmd", "addDecl"}
+DECLARATION = re.compile(
+    r"\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|local)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|instance)\s+([\w.'₀-₉]+)")
+LINK = re.compile(r"\[([^\]\[]*)\]\(([^)\s]+)\)")
+errors = []
+followed = []
 
 
-def contents(rel):
-    path = ROOT / rel
-    if path.is_symlink() or not path.is_file():
-        raise SystemExit(f"Missing file or unexpected symbolic link: {rel}")
-    return path.read_bytes()
+def blank_comments(text):
+    """The text with comments and string literals replaced by blanks."""
+    out, i, depth = list(text), 0, 0
 
-
-def manifest(name):
-    data = contents(name)
-    if sha256(data).hexdigest() != MANIFEST_DIGESTS[name]:
-        raise SystemExit(f"Manifest SHA-256 mismatch: {name}")
-    entries = {}
-    for line in data.decode().splitlines():
-        match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
-        if not match:
-            raise SystemExit(f"Malformed entry in {name}: {line}")
-        expected, rel = match.groups()
-        if Path(rel).is_absolute() or ".." in Path(rel).parts or rel in entries:
-            raise SystemExit(f"Invalid or duplicate path in {name}: {rel}")
-        entries[rel] = expected
-    return entries
-
-
-def verify_hashes(manuscript_path):
-    for name in MANIFEST_DIGESTS:
-        entries = manifest(name)
-        if name == MANUSCRIPT:
-            filename, expected = next(iter(entries.items()))
-            if manuscript_path is None:
-                print(f"MANUSCRIPT RECORD {filename}: {expected} (file not requested)")
-            elif sha256(manuscript_path.read_bytes()).hexdigest() != expected:
-                raise SystemExit(f"SHA-256 mismatch for the supplied manuscript; expected {expected}")
-            else:
-                print(f"MANUSCRIPT PASSED: {filename}")
-            continue
-        if name == SOURCES:
-            actual = {p.relative_to(ROOT).as_posix() for p in project_lean_files()}
-            if set(entries) != actual:
-                raise SystemExit(f"Lean source inventory mismatch: {sorted(set(entries) ^ actual)}")
-        for rel, expected in entries.items():
-            if sha256(contents(rel)).hexdigest() != expected:
-                raise SystemExit(f"SHA-256 mismatch for {rel} in {name}")
-        print(f"CHECKSUMS PASSED {name}: {len(entries)} files")
-
-
-def lean_code(source):
-    """Mask comments and literal text; keep code in {...} string interpolations."""
-    masked = list(source)
-
-    def hide(start, end):
+    def blank(start, end):
         for k in range(start, end):
-            if masked[k] != "\n":
-                masked[k] = " "
+            if out[k] != "\n":
+                out[k] = " "
 
-    def scan_string(i, interpolate):
-        start = i
-        i += 1
-        while i < len(source):
-            c = source[i]
-            if c == "\\":
-                i += 2
-            elif c == '"':
-                hide(start, i + 1)
-                return i + 1
-            elif interpolate and source.startswith("{{", i):
-                i += 2
-            elif interpolate and c == "{":
-                hide(start, i + 1)
-                i = scan(i + 1, in_braces=True)
-                start = i
-            else:
-                i += 1
-        raise SystemExit("Unterminated Lean string literal")
-
-    def scan(i, in_braces=False):
-        level = 0
-        while i < len(source):
-            if source.startswith("--", i):
-                end = source.find("\n", i)
-                end = len(source) if end == -1 else end
-                hide(i, end)
-                i = end
-            elif source.startswith("/-", i):
-                start, depth = i, 1
-                i += 2
-                while i < len(source) and depth:
-                    if source.startswith("/-", i):
-                        depth += 1
-                        i += 2
-                    elif source.startswith("-/", i):
-                        depth -= 1
-                        i += 2
-                    else:
-                        i += 1
-                if depth:
-                    raise SystemExit("Unterminated Lean block comment")
-                hide(start, i)
-            elif source[i] == '"':
-                i = scan_string(i, i > 0 and source[i - 1] == "!")
-            elif in_braces and source[i] == "}":
-                i += 1
-                if level == 0:
-                    return i
-                level -= 1
-            else:
-                if in_braces and source[i] == "{":
-                    level += 1
-                i += 1
-        return i
-
-    scan(0)
-    return "".join(masked)
+    while i < len(text):
+        if text.startswith("/-", i) or (depth and text.startswith("-/", i)):
+            depth += 1 if text[i] == "/" else -1
+            blank(i, i + 2)
+            i += 2
+        elif depth:
+            blank(i, i + 1)
+            i += 1
+        elif text.startswith("--", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            blank(i, end)
+            i = end
+        elif text[i] == '"':
+            end = i + 1
+            while text[end] != '"':
+                end += 2 if text[end] == "\\" else 1
+            blank(i, end + 1)
+            i = end + 1
+        else:
+            i += 1
+    if depth:
+        errors.append("unterminated comment")
+    return "".join(out)
 
 
-def project_lean_files():
-    found = []
-    for directory, subdirs, files in os.walk(ROOT):
-        if Path(directory) == ROOT:
-            subdirs[:] = [d for d in subdirs if d not in GENERATED_DIRS]
-        found.extend(Path(directory, name) for name in files if name.endswith(".lean"))
-    return sorted(found)
+@lru_cache(maxsize=None)
+def code(path):
+    """The lines of a Lean file without comments and strings."""
+    return blank_comments(path.read_text(encoding="utf-8")).split("\n")
 
 
-def verify_code():
-    order = subprocess.check_output([sys.executable, str(ROOT / "scripts/build_order.py")], text=True)
-    modules = {m.replace(".", "/") + ".lean" for m in order.splitlines()}
-    sources = [p.relative_to(ROOT) for p in project_lean_files()]
-    libraries = {p.as_posix() for p in sources if p.parts[0] in {"KM", "FixedPointTheorems"}} | {"KM.lean"}
-    if modules != libraries:
-        raise SystemExit(f"Library modules outside the expected import closure: {sorted(modules ^ libraries)}")
-    main = subprocess.check_output([sys.executable, str(ROOT / "scripts/build_order.py"),
-                                    "KM.Nested.Main"], text=True).splitlines()
-    if not main or main[-1] != "KM.Nested.Main" or set(main).intersection({
-            "KM.V3.CorollaryTargets", "KM.V3.Null", "KM.Nested.Corollary"}):
-        raise SystemExit("Invalid standalone Theorem 1 closure")
-    print(f"STANDALONE MAIN: {len(main)} library modules")
-    allowed = {"KM.V3.MainTargets", "KM.V3.Null", "KM.V3.CorollaryTargets", "KM.V3.ProductMarginal"}
-    errors = []
-    for path in sources:
-        code = lean_code(contents(path).decode())
-        for line in code.splitlines():
-            if re.match(r"^\s*import\b", line):
-                m = re.fullmatch(r"import ([\w.]+)", line.rstrip())
-                if not m:
-                    errors.append(f"{path}: unsupported import: {line}")
-                    continue
-                mod = m[1]
-                if mod.startswith("KM.V4") or (mod.startswith("KM.V3") and mod not in allowed):
-                    errors.append(f"{path}: disallowed import {mod}")
-        for match in TOKEN.finditer(code):
-            line = 1 + code.count("\n", 0, match.start())
-            errors.append(f"{path}:{line}: {match.group()}")
-    if errors:
-        raise SystemExit("Forbidden Lean tokens:\n" + "\n".join(errors))
-    print(f"SOURCE AUDIT PASSED: {len(modules)} library modules, {len(sources)} Lean files")
+@lru_cache(maxsize=None)
+def declarations(path):
+    """The names that a Lean file declares, without their namespaces, by line number."""
+    found = ((number, DECLARATION.match(line)) for number, line in enumerate(code(path), 1))
+    return {number: match[1].split(".")[-1] for number, match in found if match}
 
 
-def verify_references():
-    for rel, expected, copies in [
-        ("KM/Nested/Corollary.lean", "162a01d954b1e3a9590f1d8e35f682a0e40f5f0c6b504a0fbf29ac4e03bda4ea", 4),
-        ("checks/Expanded.lean", "c06f03b13184cfb488bc3e15ec91cdbd376cfae7e60675233776af425bc4ffce", 1),
-        ("checks/CorollaryExpanded.lean", "a6ae303dbce7c8ac2a4e37097831a791196601640ee087100222a7ba4fb8eab8", 3),
-    ]:
-        data = contents(rel)
-        if data.count(b"KM.Nested") != copies or sha256(data.replace(b"KM.Nested", b"KM.V4")).hexdigest() != expected:
-            raise SystemExit(f"Unexpected change beyond the reference substitutions: {rel}")
-        print(f"REFERENCE CHECK PASSED {rel}")
+def full_name(path, name):
+    """The name with the namespace of its folder, for example KM.PartA for a file in KM/PartA."""
+    return ".".join([*path.relative_to(ROOT).parent.parts, name])
 
 
-def verify_packages():
-    if sha256(contents("lakefile.toml")).hexdigest() != "bd2d857326e581581650eda6850df609afac372e4efae28187e65eb42539cddf":
-        raise SystemExit("Lake configuration mismatch")
-    manifest_data = json.loads(contents("lake-manifest.json"))
-    for pkg in manifest_data["packages"]:
-        directory = ROOT / manifest_data["packagesDir"] / pkg["name"]
-        rev = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
-        if rev != pkg["rev"]:
-            raise SystemExit(f"{pkg['name']}: unexpected revision {rev}")
-        print(f"PACKAGE {pkg['name']} {rev}")
+def follow(page, number, label, target):
+    """Checks a link. Returns the full name of the declaration if the link names one."""
+    where = f"{page}:{number}"
+    if re.match(r"\w+:", target) or target.startswith("#"):
+        return None
+    file, _, fragment = target.partition("#")
+    path = ((ROOT / page).parent / file).resolve()
+    followed.append(path)
+    if not path.exists() or not path.is_relative_to(ROOT):
+        errors.append(f"{where}: no file {file}")
+        return None
+    if path.suffix != ".lean" or not label.startswith("`"):
+        return None
+    label = label.strip("`")
+    name = label.split(".")[-1]
+    if fragment:
+        found = declarations(path).get(int(fragment[1:])) == name
+    else:
+        found = name in declarations(path).values()
+    if not found:
+        errors.append(f"{where}: {label} is not declared in {target}")
+    if "." in label and label != full_name(path, name):
+        errors.append(f"{where}: {label} is not the full name of a declaration in {file}")
+    return full_name(path, name)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manuscript", type=Path, help="also verify a supplied manuscript against its recorded SHA-256")
-    args = parser.parse_args()
-    verify_hashes(args.manuscript)
-    verify_packages()
-    verify_references()
-    verify_code()
+# 1
+library = [ROOT / "KM.lean"] + sorted((ROOT / "KM").rglob("*.lean"))
+library += sorted((ROOT / "FixedPointTheorems").rglob("*.lean"))
+checks = sorted((ROOT / "checks").glob("*.lean"))
+for path in library + checks:
+    for number, line in enumerate(code(path), 1):
+        for match in FORBIDDEN.finditer(line):
+            if path.name != "Audit.lean" or match[0] not in PROGRAM:
+                errors.append(f"{path.relative_to(ROOT)}:{number}: {match[0]}")
+
+# 2
+imports = (ROOT / "KM.lean").read_text(encoding="utf-8").split("\n")
+modules = {".".join(p.relative_to(ROOT).with_suffix("").parts) for p in (ROOT / "KM").rglob("*.lean")}
+if modules != {line.removeprefix("import ") for line in imports if line}:
+    errors.append("KM.lean does not import exactly the modules in KM/")
+
+# 3 and 4
+pairs = {"README.md": [], "docs/proof-map.md": []}
+for page in pairs:
+    for number, line in enumerate((ROOT / page).read_text(encoding="utf-8").split("\n"), 1):
+        cells = [[follow(page, number, *link) for link in LINK.findall(cell)] for cell in line.split("|")]
+        if line.startswith("|"):
+            statements = [name for name in cells[-3] if name and name.endswith("Statement")]
+            proofs = [name for name in cells[-2] if name and name.endswith("_proved")]
+            if len(statements) != len(proofs):
+                errors.append(f"{page}:{number}: {len(statements)} statements, {len(proofs)} proofs")
+            pairs[page] += zip(statements, proofs)
+
+
+def proof_of(statement):
+    """The name of the theorem that check 2 of checks/Audit.lean compares with the statement."""
+    space, _, name = statement.rpartition(".")
+    return f"{space}.{name[0].lower()}{name[1:]}_proved"
+
+
+audit = (ROOT / "checks/Audit.lean").read_text(encoding="utf-8")
+finals = re.findall(r"`([\w.]+),\s*`([\w.]+)\)", audit.partition("def finals")[2].partition("]")[0])
+if sorted(pairs["README.md"]) != sorted(finals):
+    errors.append("the table in README.md differs from the list `finals` in checks/Audit.lean")
+for statement, proof in pairs["docs/proof-map.md"]:
+    if proof != proof_of(statement) and (statement, proof) not in finals:
+        errors.append(f"docs/proof-map.md: {proof} stands next to {statement}")
+propositions = {
+    full_name(path, name) for path in library for name in declarations(path).values()
+    if name.endswith("Statement")}
+for statement in sorted(propositions - {statement for statement, _ in pairs["docs/proof-map.md"]}):
+    errors.append(f"docs/proof-map.md does not contain {statement}")
+
+# 5
+manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+for package in manifest["packages"]:
+    folder = ROOT / manifest["packagesDir"] / package["name"]
+    result = subprocess.run(["git", "-C", str(folder), "rev-parse", "HEAD"], capture_output=True, text=True)
+    if result.stdout.strip() != package["rev"]:
+        errors.append(f"{package['name']}: expected revision {package['rev']}")
+
+if errors:
+    raise SystemExit("\n".join(errors))
+print(f"SOURCE CHECKS PASSED: {len(library) + len(checks)} Lean files, {len(modules)} modules in KM/, "
+      f"{len(followed)} links, {len(propositions)} propositions, {len(manifest['packages'])} packages")

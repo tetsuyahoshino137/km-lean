@@ -1,112 +1,136 @@
-# Outcome determinacy with nested groups in Lean 4
+# Nearly unique equilibrium outcomes in Lean 4
 
-This repository formalizes the proof of Theorem 1 in §2, “General finite games,” of *Outcome determinacy with nested groups*. The proof constructs one finite game of incomplete information and controls the distance between the outcomes of **all** of its Bayesian Nash equilibria (BNE).
+This repository contains Lean 4 proofs of Theorem 1 and Corollary 1 of the paper
 
-Start with the [theorem statement](KM/V3/MainTargets.lean), the [assembly of its proof](KM/Nested/Main.lean) and the [proof map](docs/proof-map.md). The public entry point [KM.lean](KM.lean) also imports the earlier Lemma 1 and Corollary 1. To inspect Theorem 1 alone, use `import KM.Nested.Main`.
+> Tetsuya Hoshino, *Generic Finite Games Have Nearby Incomplete-Information Games with Nearly Unique Equilibrium Outcomes*.
 
-## Theorem 1
+Both parts of each result are proved. The Lean proofs follow the proofs in the paper: Section 4.1 for Theorem 1(a) and Appendix A for Theorem 1(b).
 
-Let $I$ be a finite set of at least two players, let each $A_i$ be a finite set of at least two actions, and write $A=\prod_i A_i$. Player $i$ has payoff $g_i:A\to\mathbb R$. Assume that for every $i$ and every pair of distinct actions $a_i,b_i$, **some** opponents’ action profile $c_{-i}$ satisfies
+## Results
 
-```math
-g_i(a_i,c_{-i})\ne g_i(b_i,c_{-i}).
-```
+There are finitely many players, at least two, and each player has finitely many actions, at least two. Fix any $\varepsilon,\rho>0$.
 
-This is the complement of `KM.V3.exceptionalGames`. Individual columns may contain ties. The theorem covers two players, mixed actions and multiple equilibria.
+**Theorem 1.**
 
-For every $\varepsilon,\rho>0$ there exists a finite elaboration $E$ of $g$ with
+- **(a)** For every $\eta>0$, every game has an $(\varepsilon,\eta)$-elaboration $E$ with a finite type space such that
 
 ```math
-\Pr_E(\text{all realized types are normal})\ge 1-\varepsilon,\qquad
-\operatorname{BNE}(E)\ne\varnothing,\qquad
-\sup_{\sigma,\tau\in\operatorname{BNE}(E)}
- D(\mu_\sigma,\mu_\tau)<\rho.
+\mathrm{BNE}(E)\neq\varnothing
+\qquad\text{and}\qquad
+\sup_{\sigma,\tilde\sigma\in\mathrm{BNE}(E)}\|\mu_{\sigma}-\mu_{\tilde\sigma}\|_{\mathrm{TV}}<\rho.
 ```
 
-Here $D(p,q)=\tfrac12\sum_{a\in A}|p(a)-q(a)|$. The outcome $\mu_\sigma$ is the ex ante joint action law, with independent randomization conditional on the full type profile.
+- **(b)** Every generic game has an $\varepsilon$-elaboration $E$ with a finite type space and the same property.
 
-```lean
-import KM.Nested.Main
+**Corollary 1.**
 
-#check KM.Nested.mainTheoremStatement_proved
--- {I : Type} {A : I → Type} [Fintype I] [∀ i, Fintype (A i)] :
---   KM.V3.MainTheoremStatement (I := I) (A := A)
-```
+- **(a)** Every game has at most one strictly robust action distribution.
+- **(b)** Every generic game has at most one Kajii–Morris robust action distribution.
 
-### Model
+Both parts of the corollary remain true if robustness is required only against elaborations with finite type spaces.
 
-An [elaboration](KM/Model.lean) keeps the players and actions fixed. It has countable type sets, bounded payoffs and a common prior with a strictly positive marginal for every type. A finite elaboration has finite type sets. A type is normal when its entire payoff table agrees with the base game at **every** positive-probability state containing it. This includes states added in the construction.
+The terms have the following meaning.
 
-Players observe their own types. A strategy assigns a mixed action to each type. In a BNE every action in its support maximizes `KM.Elaboration.interimPayoff`. See [the model](KM/Model.lean) for `KM.Elaboration.IsNormal`, `KM.Elaboration.IsBNE` and `KM.Elaboration.outcomeMass`, [total variation](KM/TotalVariation.lean) for `KM.tv`, and [the outcome criterion](KM/Corollary.lean) for `KM.Elaboration.outcomeDiameter` and `KM.OutcomeDeterminacy`.
+- An **elaboration** of a game $g$ has the same players and actions, a countable set of types for each player, a common prior under which every type of every player has positive marginal probability, and bounded payoffs $`u_i(a,t)`$ that may depend on the type profile $t$. Its type space is **finite** if each player has finitely many types.
+- A type of player $i$ is **$\eta$-normal** if, conditional on the type, the expected value of $`\max_a|u_i(a,t)-g_i(a)|`$ is at most $\eta$. In an **$(\varepsilon,\eta)$-elaboration**, all players' types are $\eta$-normal with probability at least $1-\varepsilon$. An **$\varepsilon$-elaboration** is the case $\eta=0$.
+- $\mathrm{BNE}(E)$ is the set of Bayesian Nash equilibria (BNEs) of $E$. The **outcome** $`\mu_\sigma`$ of a strategy profile $\sigma$ is the ex ante distribution over action profiles that it induces. The total variation distance is denoted by $`\|\cdot\|_{\mathrm{TV}}`$.
+- A game is **generic** if no player has two actions that give her the same payoff against every action profile of the opponents.
+- An action distribution $\mu$ is **Kajii–Morris robust** if, for every $\delta>0$, there exists $\varepsilon>0$ such that every $\varepsilon$-elaboration has a BNE whose outcome is at total variation distance at most $\delta$ from $\mu$. It is **strictly robust** if, for every $\delta>0$, there exist $\varepsilon,\eta>0$ such that every $(\varepsilon,\eta)$-elaboration has such a BNE.
 
-### Why nested groups give a uniform bound
+## Statements and proofs
 
-1. Draw a hidden length $K$ uniformly from $0,\ldots,N-1$. Players share the first $K$ cards and independently complete their lists. Each list is uniform at every $K$. Conditional on a shared prefix, take the product of the players’ forecasts before averaging over prefixes and lengths.
-2. Center a finite grid of cards at a small $b>0$. For sufficiently long lists, most have every coordinate average in $[0,2b]$. For these lists, extra meetings with committed opponents supply the average card while preserving the base payoff table. The other lists receive a payoff adjustment. Normalize the common prior and discard unused types.
-3. Derive the list best replies from actual interim payoffs. Compare arbitrary prefixes by pairing next cards that offset changes in the forecasts. On the last card, optimality reduces a difference in play to a count of near ties for unordered action pairs.
-4. Work backward over arbitrary groups and then forward along identical prefixes. Average the resulting product-law bound and account for the entire added mass. Choose $b$, then $N$, then $J$ before comparing equilibria. One bound strictly below $\rho$ controls the supremum.
-
-The [proof map](docs/proof-map.md) shows where each estimate enters the argument and links all 57 frozen propositions to their proofs. The scope excludes the calculations in §1, the illustrative $5/8$ calculation in §2 and any strengthening to diameter zero. The result allows different equilibria to induce different outcomes.
-
-## Earlier results carried forward
-
-**Lemma 1.** The exceptional set has Lebesgue measure zero in the finite-dimensional payoff space. This proof requires only a finite player set and nonempty finite action sets.
-
-**Corollary 1.** Under the assumptions of Theorem 1, at most one action distribution is Kajii–Morris robust. The same uniqueness holds when testing only finite elaborations. At most one mixed action profile has a robust product distribution. These statements assert uniqueness only.
-
-A distribution $\mu$ is robust if for every $\delta>0$ there exists $\bar\varepsilon>0$ such that every $\varepsilon$-elaboration with $0<\varepsilon\le\bar\varepsilon$ admits a BNE with $D(\mu_\sigma,\mu)\le\delta$. The full definition allows countably many types. See [definitions and statements](KM/V3/CorollaryTargets.lean).
-
-| Result | Lean proposition | Lean proof |
+| Paper | Statement in Lean | Proof in Lean |
 |---|---|---|
-| Theorem 1 | `KM.V3.MainTheoremStatement` | [`KM.Nested.mainTheoremStatement_proved`](KM/Nested/Main.lean) |
-| Lemma 1 | `KM.V3.NullStatement` | [`KM.V3.nullStatement_proved`](KM/V3/Null.lean) |
-| Corollary 1, finite tests | `KM.V3.FiniteRobustDistributionUniqueStatement` | [`KM.Nested.finiteRobustDistributionUniqueStatement_proved`](KM/Nested/Corollary.lean) |
-| Corollary 1, countable types | `KM.V3.RobustDistributionUniqueStatement` | [`KM.Nested.robustDistributionUniqueStatement_proved`](KM/Nested/Corollary.lean) |
-| Corollary 1, mixed profiles | `KM.V3.RobustMixedProfileUniqueStatement` | [`KM.Nested.robustMixedProfileUniqueStatement_proved`](KM/Nested/Corollary.lean) |
+| Theorem 1(a) | [`KM.PartA.MainTheoremAStatement`](KM/PartA/MainTargets.lean) | [`KM.PartA.mainTheoremAStatement_proved`](KM/PartA/Completion.lean) |
+| Theorem 1(b) | [`KM.V3.MainTheoremStatement`](KM/V3/MainTargets.lean) | [`KM.PartB.mainTheoremStatement_proved`](KM/PartB/Final.lean) |
+| Corollary 1(a) | [`KM.PartA.StrictlyRobustUniqueStatement`](KM/PartA/MainTargets.lean) | [`KM.PartA.strictlyRobustUniqueStatement_proved`](KM/PartA/Uniqueness.lean) |
+| Corollary 1(b) | [`KM.V3.RobustDistributionUniqueStatement`](KM/V3/CorollaryTargets.lean) | [`KM.PartB.robustDistributionUniqueStatement_proved`](KM/PartB/Final.lean) |
+| A generic game has at most one robust equilibrium, pure or mixed (Introduction) | [`KM.V3.RobustMixedProfileUniqueStatement`](KM/V3/CorollaryTargets.lean) | [`KM.PartB.robustMixedProfileUniqueStatement_proved`](KM/PartB/MixedProfile.lean) |
+| The games that are not generic form a Lebesgue null set (Section 3) | [`KM.V3.NullStatement`](KM/V3/MainTargets.lean) | [`KM.V3.nullStatement_proved`](KM/V3/Null.lean) |
+| Corollary 1(a), only elaborations with finite type spaces | [`KM.PartA.FiniteStrictlyRobustUniqueStatement`](KM/PartA/MainTargets.lean) | [`KM.PartA.finiteStrictlyRobustUniqueStatement_proved`](KM/PartA/Uniqueness.lean) |
+| Corollary 1(b), only elaborations with finite type spaces | [`KM.V3.FiniteRobustDistributionUniqueStatement`](KM/V3/CorollaryTargets.lean) | [`KM.PartB.finiteRobustDistributionUniqueStatement_proved`](KM/PartB/Final.lean) |
+| The result on robust equilibria, only elaborations with finite type spaces | [`KM.PartB.FiniteRobustMixedProfileUniqueStatement`](KM/PartB/MixedProfileTargets.lean) | [`KM.PartB.finiteRobustMixedProfileUniqueStatement_proved`](KM/PartB/MixedProfile.lean) |
 
-Theorem 1 stands independently of Lemma 1 and the corollary proofs. The finite-test proof applies Theorem 1 to two candidate distributions in the same elaboration. The countable-type result follows by restriction to finite tests. Taking [marginals](KM/V3/ProductMarginal.lean) recovers each mixed action.
+In Lean, `IsFinite` is the condition that an elaboration has a finite type space. The two statements of Theorem 1 and the statements whose names begin with `Finite` contain this condition.
 
-## Reproduce the verification
+The proofs use only the standard axioms of Lean, `propext`, `Classical.choice` and `Quot.sound`.
 
-Use Git, Python 3, Bash and `elan` with `lake` on the executable path. The [toolchain](lean-toolchain) pins Lean **4.24.0**. The [Lake configuration](lakefile.toml) and [manifest](lake-manifest.json) pin Mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` and record its dependencies. From the repository root run
+Lean checks that the statements are proved. Whether the statements say the same as the paper has to be judged by reading them. For this purpose, two files state the results once more with definitions that follow the wording of the paper.
+
+- [ExpandedA.lean](checks/ExpandedA.lean) states Theorem 1(a) as [`main_a`](checks/ExpandedA.lean#L113) and Corollary 1(a) as [`corollary_a_countable`](checks/ExpandedA.lean#L147).
+- [ExpandedB.lean](checks/ExpandedB.lean) states Theorem 1(b) as [`main_b`](checks/ExpandedB.lean#L26) and Corollary 1(b) as [`corollary_b_countable`](checks/ExpandedB.lean#L60). It states the next two results in the table as [`mixed_profile_b_countable`](checks/ExpandedB.lean#L78) and [`not_generic_null`](checks/ExpandedB.lean#L87).
+- The versions with finite type spaces are [`corollary_a_finite`](checks/ExpandedA.lean#L139), [`corollary_b_finite`](checks/ExpandedB.lean#L52) and [`mixed_profile_b_finite`](checks/ExpandedB.lean#L69).
+
+The theorems [`main_a_pairs`](checks/ExpandedA.lean#L128) and [`main_b_pairs`](checks/ExpandedB.lean#L41) state Theorem 1 with a single bound for all pairs of BNEs in place of the supremum. The definitions are in ExpandedA.lean and [ReaderForm.lean](KM/PartB/ReaderForm.lean), which also prove that they agree with the definitions used in the table. They build on four definitions in [Model.lean](KM/Model.lean), `ActionProfile`, `BaseGame`, `DiscreteProb` and `Elaboration`, and on the definitions that these four use. A reader who compares the results with the paper needs only the definitions and the statements in these four files.
+
+The definitions in Model.lean follow Section 2 of the paper, with three differences in form.
+
+- The players and the actions are the elements of arbitrary finite types. The paper numbers them.
+- The set of types of each player is countable. The paper says that the set of type profiles is countable, which is the same because there are finitely many players and the set of type profiles is not empty.
+- One constant bounds the payoffs of all players in an elaboration. The paper says that each player's payoff function is bounded, which is the same because there are finitely many players.
+
+## What is not formalized
+
+The formalization covers the results in the table above and the steps in the [proof map](docs/proof-map.md). The other parts of the paper are not formalized. Among them are the following.
+
+- Section 4.1.1, which explains the idea of the proof of Theorem 1(a).
+- The statement in Section 4.1 that Theorem 1 does not hold for elaborations with independent types.
+- Section 5, the application to potential games.
+- Remarks 1 to 4 in Section 3, and the statement that a strictly robust action distribution is Kajii–Morris robust.
+- The statements in Section 3 that the set of generic games is dense and that its complement is closed. The formalization proves that the complement is a null set.
+- The existence of a BNE in elaborations with infinite type spaces. The results above do not need it. With a finite type space, existence is proved.
+
+The paper notes that Theorem 1(b) implies Theorem 1(a) by a short argument. The formalization does not use this argument. It proves part (a) directly, as Section 4.1 does.
+
+## Organization
+
+| Path | Contents |
+|---|---|
+| [`KM/PartA/`](KM/PartA) | Theorem 1(a) and Corollary 1(a), following Section 4.1 |
+| [`KM/PartB/`](KM/PartB) | Theorem 1(b) and Corollary 1(b), following Appendix A |
+| [`KM/V3/`](KM/V3) | The statements of Theorem 1(b) and Corollary 1(b), and the null set |
+| [`KM/`](KM) | The model, total variation, and the existence of a BNE in elaborations with finite type spaces |
+| [`FixedPointTheorems/`](FixedPointTheorems) | Brouwer's fixed-point theorem |
+| [`docs/proof-map.md`](docs/proof-map.md) | Every lemma and main step of the two proofs, with its Lean statement and its Lean proof |
+| [`checks/`](checks), [`scripts/`](scripts) | The verification described below |
+
+Files whose names end in `Targets.lean` contain definitions and statements. Their proofs are in the other files. The files directly in `KM/` and those in `KM/V3/` are taken from release `v2-261129` without changes, and their comments refer to earlier versions of the paper. The name of the folder `V3` is unrelated to release `v3-261214`.
+
+## Reproducing the verification
+
+You need Git, `curl`, `tar`, Bash, Python 3.9 or later, and [`elan`](https://github.com/leanprover/elan). The repository fixes Lean 4.24.0 and the version of Mathlib. From the root of the repository, run
 
 ```sh
 lake exe cache get
 bash scripts/check-project.sh
 ```
 
-The [Lake script](scripts/check-project.sh) checks dependency revisions, cleans local build products, rebuilds both libraries and runs the checks. The [GitHub Actions workflow](.github/workflows/lean.yml) uses the same two commands. It runs on pushes, pull requests and manual dispatch.
+The first command downloads Mathlib and its compiled files. The script rebuilds the project from an empty state and writes the output of each step to a new folder in `logs/`. The [GitHub workflow](.github/workflows/lean.yml) runs the same commands after every push. The script succeeds only if the following hold.
 
-For a separate [offline verification](scripts/check-offline.sh), provide the pinned external package checkouts and prebuilt dependencies in `.lake/packages` and set `KM_LEAN_BIN` to the Lean 4.24.0 executable. Then run
+- The declarations of the project depend on no axiom apart from the three above. Lean reports these axioms, and an unfinished proof would add the axiom `sorryAx`. The script also searches the Lean files. Apart from comments and strings, they contain no `sorry`, no `axiom` and none of the other words in a fixed list, such as `native_decide` and `implemented_by`. Only the audit program [Audit.lean](checks/Audit.lean) contains three words of this list, which it needs.
+- In each row of the table above and of the proof map, the theorem has exactly the type of the statement next to it.
+- The proof of Theorem 1(a) uses the theorems of all steps that the proof map lists for it. The same holds for the proof of Theorem 1(b), apart from four statements that are marked there. Neither theorem is used in the proof of the other.
+- Lean accepts ExpandedA.lean and ExpandedB.lean, and these files contain the theorems named above.
 
-```sh
-bash scripts/check-offline.sh
-```
+## Versions
 
-### Reading the checks
+| Release | Contents |
+|---|---|
+| `v4-261231` (this version) | New proofs of Theorem 1(a) and Theorem 1(b), and of both parts of Corollary 1. |
+| [`v3-261214`](https://github.com/tetsuyahoshino137/km-lean/tree/v3-261214) | Theorem 1(b) and Corollary 1(b), with a proof based on nested groups. |
+| [`v2-261129`](https://github.com/tetsuyahoshino137/km-lean/tree/v2-261129) | Theorem 1(b) and Corollary 1(b), with the proof in the paper as of November 2026. |
+| [`v1-260909`](https://github.com/tetsuyahoshino137/km-lean/tree/v1-260909) | The first version, with a larger exceptional set of games and with robustness defined for pure action profiles. |
 
-- [Source checks](scripts/check_sources.py) compare file inventories and hashes, check imports and scan for forbidden proof shortcuts. [Reused files](checks/reused.sha256) and [frozen targets](KM/Nested/TARGETS.sha256) have separate manifests.
-- [Expanded.lean](checks/Expanded.lean) spells out the exceptional set, finiteness, probability, BNE existence and strict supremum bound, and independently states Lemma 1. [CorollaryExpanded.lean](checks/CorollaryExpanded.lean) exposes the robustness quantifiers and the three uniqueness claims.
-- [Audit.lean](Audit.lean) checks the named declarations against their propositions and examines proof dependencies. In [route.tsv](checks/route.tsv), 56 rows marked `required` must occur in the main proof’s dependency closure. The `supplement` row checks the deck and list cardinalities separately. The permitted axiom set is `propext`, `Classical.choice` and `Quot.sound`.
-- Read `logs/axiom-route-audit.log` for Lake or `logs/Audit.log` for the default offline run. Look for `PROVED` (type check), `OWNER` (declaring module), `EDGE` (direct theorem reference) and `ROUTE` (transitive dependency). The [final check](scripts/check_axioms.py) requires the audit completion marker and inspects the five axiom lists.
+The current version of the paper is not public yet. This version of the repository corresponds to the TeX file of December 31, 2026, with SHA-256 `62544fa6b62f0b1cdd7603b1bff77046efdcf4e4967f36425447d6b006fe26a0`. This paragraph will be updated when the paper is public.
 
-Lean checks the formal propositions and their proofs. Judging how the argument corresponds to the prose still requires comparing the statements and their use in the code with the manuscript.
+The files that state Theorem 1(b) and Corollary 1(b) are identical in `v2-261129`, `v3-261214` and this version. Releases from `v3-261214` on are archived on [Zenodo](https://doi.org/10.5281/zenodo.25182346).
 
-## Sources and history
+## Use of AI
 
-The full unpublished TeX source containing §2 is identified by SHA-256 `2feb0580137023ac50e721dc748c1b2a259a017dc00af2d660149e9215b58c5b`. Verification requires only the repository and its pinned dependencies.
+The Lean code in `KM/` was written and checked with AI models.
 
-The main branch contains only the current release, `v3-261214`. Earlier releases remain available under their tags.
+## Citation and licenses
 
-- Tag [`v1-260909`](https://github.com/tetsuyahoshino137/km-lean/tree/v1-260909) contains the September 2026 proof with a larger exceptional set and a pure-action corollary. Comments in the inherited model still mention `260908main5.tex` and `KM.KMRobust`. The distributional definition used here is `KM.V3.RobustDistribution`.
-- Tag [`v2-261129`](https://github.com/tetsuyahoshino137/km-lean/tree/v2-261129), commit `e540f2989df543cd439a11d51cb2e15632558438`, corresponds to Tetsuya Hoshino’s *Generic Finite Games Have Nearby Incomplete-Information Games with Nearly Unique Equilibrium Outcomes*, version `261127main_c` of 2026-11-27, SHA-256 `50470c1cf3b31f09426e8a154203283658bc9067e8bbab280e8e756c3fc0aa0e`.
-- The 17 Lean files carried over unchanged from that tag include the model, theorem statements, Lemma 1, finite BNE existence, product bounds and marginalization. Four of them lie in [KM/V3](KM/V3). That name is the namespace used in release `v2-261129` and does not refer to the present release. [KM/Nested](KM/Nested) supplies the new construction and proof.
-- An unpublished intermediate formalization of December 2026 also used these files. The corollary file is taken from it, with the import, namespace and reference to Theorem 1 updated. The [proof map](docs/proof-map.md#source-notes) describes adaptations of general finite-sum and grid arguments.
+To cite this repository, use the entry in [CITATION.cff](CITATION.cff), which GitHub shows under "Cite this repository".
 
-AI models assisted with writing and checking the Lean code.
-
-## Licenses
-
-The [project MIT license](LICENSE) carries copyright © 2026 Tetsuya Hoshino.
-
-[FixedPointTheorems](FixedPointTheorems) carries its own [MIT license](FixedPointTheorems/LICENSE), copyright © 2026 harfe. This copy derives from [upstream commit `770940ddf9878cf61952ed53d910b92bca841838`](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838), adapted from Lean 4.32.0 to Lean 4.24.0 and retained unchanged from `v2-261129`.
+The project is available under the [MIT license](LICENSE), copyright © 2026 Tetsuya Hoshino. The folder [FixedPointTheorems](FixedPointTheorems) has its own [MIT license](FixedPointTheorems/LICENSE), copyright © 2026 harfe. It is adapted from [commit `770940d`](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838) of the original repository to Lean 4.24.0.

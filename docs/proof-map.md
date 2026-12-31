@@ -1,175 +1,221 @@
-# Proof map for Theorem 1
+# Proof map
 
-This guide follows §2 of *Outcome determinacy with nested groups*. Line numbers refer to the TeX version identified by SHA-256 `2feb0580137023ac50e721dc748c1b2a259a017dc00af2d660149e9215b58c5b`. The statement and model are at lines 149–162. The seven sections below trace the reasoning from the finite draw to the strict supremum bound.
+The two proofs in the paper are divided into steps. This page lists the steps in about the order of the paper. Each row gives a step, its statement in Lean and its proof in Lean, with links to the lines in the source.
 
-Read [Main.lean](../KM/Nested/Main.lean) for the overall argument. [Core.lean](../KM/Nested/Core.lean) defines the list draw, forecasts and accumulated vectors. The tables pair every frozen proposition with its proof. Of the 57 entries in [the route file](../checks/route.tsv), only the cardinality identity is supplementary. The [audit](../Audit.lean) traces local declaration values from `KM.Nested.mainTheoremStatement_proved` to the other 56 proofs and checks selected dependencies between them.
+A statement is a definition whose name ends in `Statement`. Its proof is a theorem with the same name, a lower-case first letter and the ending `_proved`. The script [check-project.sh](../scripts/check-project.sh) verifies that each theorem proves exactly the statement next to it. It also verifies that the proofs of Theorem 1(a) and Theorem 1(b) use the theorems of their steps, which means that these theorems occur in the proofs directly or through other theorems. The exceptions are four statements of part (b), marked with an asterisk, that are proved but not used. Whether a statement says the same as the step in the paper has to be judged by reading both.
 
-## A. Forecasts and the hidden length
+- [Notation](#notation)
+- [Theorem 1(a)](#theorem-1a) and [Theorem 1(b)](#theorem-1b)
+- [Corollary 1](#corollary-1) and [further results](#further-results)
+- [Where the Lean proofs differ from the text](#where-the-lean-proofs-differ-from-the-text)
+- [Labels in the comments](#labels-in-the-comments)
 
-**Lines 166–175.** Write $n$ for the number of players and $d$ for the number of action profiles. A card has one grid index per action profile, giving a deck of size $H=J^d$. A word is a list of $N$ cards. At depth $k$, the first $k$ slots of a word represent a prefix. The operation `KM.Nested.splice` keeps those slots and fills the rest from another word. The equivalence in [Forecast.lean](../KM/Nested/Forecast.lean) removes the redundant coordinates from a completion average.
+## Notation
 
-The functional `KM.Nested.draw` averages a test function over $K$, a shared word and independent private words. Each player sees only her spliced list. Coincidences after the shared prefix are allowed. The list weight is $z=H^{-N}$ at every $K$, so the conditional law of $K$ stays uniform. [Draw.lean](../KM/Nested/Draw.lean) also computes the Bayes ratio in `KM.Nested.drawK_posterior`. The proof of incentives uses the equivalent weighted sums.
-
-Let $Q_i(s)$ average player $i$’s mixed action over uniform completions of $s$. For the joint law at that prefix, independent completions give $P_s=\bigotimes_i Q_i(s)$. Fixing the entire list of player $i$ leaves the opponents’ marginal of that product unchanged. The two formulas for opponents’ actions below accept any real test function on the **joint** opponents’ action space. The payoff calculation in C uses a particular test. The distribution calculation in F averages the products themselves.
-
-| Mathematical step | Frozen proposition | Proof |
+| Paper | Part (a) | Part (b) |
 |---|---|---|
-| Deck size $H=J^d$ and word count $H^N$ (supplement) | [`KM.Nested.DeckStatement`](../KM/Nested/ForecastTargets.lean#L36) | [`KM.Nested.deck_size`](../KM/Nested/Forecast.lean#L18) |
-| Completion by a fresh suffix | [`KM.Nested.SuffixStatement`](../KM/Nested/ForecastTargets.lean#L40) | [`KM.Nested.suffix_eq`](../KM/Nested/Forecast.lean#L40) |
-| Each forecast is a probability law | [`KM.Nested.QProbStatement`](../KM/Nested/ForecastTargets.lean#L44) | [`KM.Nested.Q_prob`](../KM/Nested/Forecast.lean#L51) |
-| Terminal forecast equals the list strategy | [`KM.Nested.QTerminalStatement`](../KM/Nested/ForecastTargets.lean#L47) | [`KM.Nested.Q_terminal`](../KM/Nested/Forecast.lean#L60) |
-| Parent forecast is the mean of child forecasts | [`KM.Nested.QChildStatement`](../KM/Nested/ForecastTargets.lean#L50) | [`KM.Nested.Q_child`](../KM/Nested/Forecast.lean#L68) |
-| The original draw preserves constants | [`KM.Nested.DrawConstStatement`](../KM/Nested/ForecastTargets.lean#L67) | [`KM.Nested.draw_const`](../KM/Nested/Averages.lean#L97) |
-| A list is uniform at each fixed length | [`KM.Nested.MarginalKStatement`](../KM/Nested/ForecastTargets.lean#L70) | [`KM.Nested.drawK_marginal`](../KM/Nested/Draw.lean#L19) |
-| A list is uniform after averaging lengths | [`KM.Nested.MarginalStatement`](../KM/Nested/ForecastTargets.lean#L73) | [`KM.Nested.draw_marginal`](../KM/Nested/Draw.lean#L36) |
-| Weight $z$ of one specified list | [`KM.Nested.WeightStatement`](../KM/Nested/ForecastTargets.lean#L76) | [`KM.Nested.draw_weight`](../KM/Nested/Draw.lean#L41) |
-| Product law at a fixed prefix | [`KM.Nested.ProductStatement`](../KM/Nested/ForecastTargets.lean#L89) | [`KM.Nested.draw_product`](../KM/Nested/Draw.lean#L62) |
-| Opponents’ law at fixed $K$ and own list | [`KM.Nested.OpponentsKStatement`](../KM/Nested/ForecastTargets.lean#L79) | [`KM.Nested.drawK_opponents`](../KM/Nested/Draw.lean#L141) |
-| Opponents’ law averaged over $K$ | [`KM.Nested.OpponentsStatement`](../KM/Nested/ForecastTargets.lean#L84) | [`KM.Nested.draw_opponents`](../KM/Nested/Draw.lean#L168) |
+| $N$ and $J$ | `H + 1` and `J` | `H + 1` and `J` |
+| $d$ | [`dimA`](../KM/PartA/GridTargets.lean#L22) | [`dimB`](../KM/PartB/GridTargets.lean#L22) |
+| $W$ | [`width`](../KM/PartA/MatchingTargets.lean#L39) | [`widthB`](../KM/PartB/GridTargets.lean#L20) |
+| The step $h$ of the grid | [`mesh`](../KM/PartA/GridTargets.lean#L23) | [`mesh`](../KM/PartA/GridTargets.lean#L23) |
+| The points of the grid $\Xi$ | [`grid`](../KM/PartA/GridTargets.lean#L24) | [`gridB`](../KM/PartB/GridTargets.lean#L21) |
+| A signal | [`Sig`](../KM/PartA/GridTargets.lean#L19) | [`SigB`](../KM/PartB/GridTargets.lean#L13) |
+| A type of player $i$ | [`Ty`](../KM/PartA/ElaborationTargets.lean#L18) | [`TyB`](../KM/PartB/PriorTargets.lean#L103) |
+| The common prior $P$ | [`rawPrior`](../KM/PartA/ExperimentTargets.lean#L29) | [`priorB`](../KM/PartB/PriorTargets.lean#L120) |
+| The payoffs $`u_i(a,t)`$ | [`perturbed`](../KM/PartA/ElaborationTargets.lean#L25) | [`payoffB`](../KM/PartB/PriorTargets.lean#L152) |
+| The elaboration $E$ | [`gameA`](../KM/PartA/ElaborationTargets.lean#L43) | [`gameB`](../KM/PartB/PriorTargets.lean#L168) |
+| The payoff shocks | [`shock`](../KM/PartA/ElaborationTargets.lean#L21) | |
+| The average $\bar w$, typical sequences | | [`mean`](../KM/PartB/GridTargets.lean#L37), [`typical`](../KM/PartB/GridTargets.lean#L40) |
+| $\omega(w)$ and $\Omega$ | | [`omega`](../KM/PartB/GridTargets.lean#L43), [`bigOmega`](../KM/PartB/GridTargets.lean#L46) |
+| The average actions $`Q_i^\sigma(s)`$ | [`Q`](../KM/PartA/ExperimentTargets.lean#L66) | [`Q`](../KM/PartA/ExperimentTargets.lean#L66) |
+| $F(q)$ | [`F`](../KM/PartA/GridTargets.lean#L38) | |
+| $`G_i(a_i,y)`$ | | [`G`](../KM/PartB/GridTargets.lean#L49) |
+| $`X^\sigma(s)`$ | [`X`](../KM/PartA/BeliefTargets.lean#L47) | [`X`](../KM/PartB/GridTargets.lean#L57) |
+| $`\mu^\sigma(s)`$ and $`\mathbb{E}_z[\mu^\sigma(sz)]`$ | [`mu`](../KM/PartA/ExperimentTargets.lean#L86), [`cont`](../KM/PartA/ExperimentTargets.lean#L89) | [`mu`](../KM/PartA/ExperimentTargets.lean#L86), [`cont`](../KM/PartA/ExperimentTargets.lean#L89) |
+| $p$ | [`pDist`](../KM/PartA/MatchingTargets.lean#L47) | [`pDist`](../KM/PartA/MatchingTargets.lean#L47) |
+| $\Delta$ | [`delta`](../KM/PartA/MatchingTargets.lean#L49) | [`diffB`](../KM/PartB/RankTargets.lean#L38) |
+| The shift $m$ | [`move`](../KM/PartA/MatchingTargets.lean#L54) | [`moveB`](../KM/PartB/RankTargets.lean#L42) |
+| $\mathcal{B}$ and $\lambda$ | [`matched`](../KM/PartA/MatchingTargets.lean#L19), [`loss`](../KM/PartA/MatchingTargets.lean#L22) | [`matched`](../KM/PartA/MatchingTargets.lean#L19), [`loss`](../KM/PartA/MatchingTargets.lean#L22) |
+| $\alpha$ and $`e_k`$ | [`alpha`](../KM/PartA/MatchingTargets.lean#L81), [`errA`](../KM/PartA/ComparisonTargets.lean#L11) | [`alphaB`](../KM/PartB/RankTargets.lean#L29), [`errB`](../KM/PartB/RankTargets.lean#L32) |
+| The number $H$ of pairs of actions | | [`pairCount`](../KM/PartB/RankTargets.lean#L23) |
 
-## B. Cards and one common prior
+- In the source, `H` is $N-1$. It is not the number $H$ of Appendix A.
+- Sequences are numbered from 0. A sequence of length $k$ is a function on `Fin k`. The function [`pref`](../KM/PartA/GridTargets.lean#L9) returns the first terms of a sequence, and [`extend`](../KM/PartA/GridTargets.lean#L12) appends a signal.
+- A signal is stored as the indices of its grid points, and the shift $m$ is measured in steps of the grid.
+- Comments in the source call a sequence of signals a word, a type an observation, and a private shock a private entry.
+- A distribution on a finite set is a function with real values and the property `IsProbability`. The total variation distance is `tv`, and the product of the mixed actions `q` is `jointLaw q`.
+- The two strategy profiles that the paper calls $\sigma$ and $\tilde\sigma$ are `σ` and `τ`. The two sequences $s$ and $\tilde s$ are `s` and `t`.
+- The argument `v` of the elaborations is a proof that the prior and the payoffs satisfy the definition of an elaboration. Steps P4 and B6 provide it for every $J\ge1$.
 
-**Lines 177–185 and 230.** The midpoint grid on $[b-2n,b+2n]$ has step $h=4n/J$. The centered square is bounded by $4n^2$. For each cross term in the square of the centered list mean, resampling one of its two independent coordinates gives expectation zero. A pointwise indicator bound gives the Chebyshev estimate $4n^2/(Nb^2)$ per coordinate. A list is regular if every coordinate of its average $v(w)$ lies in $[0,2b]$.
+## Theorem 1(a)
 
-| Mathematical step | Frozen proposition | Proof |
+The proof is Section 4.1 of the paper. The source is in the folder [KM/PartA](../KM/PartA).
+
+### Elaboration
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P1 | The grid is symmetric around $0$ and has mean $0$. | [`GridStatement`](../KM/PartA/GridTargets.lean#L27) | [`gridStatement_proved`](../KM/PartA/Grid.lean#L9) |
+| P2 | The experiment. It defines a probability distribution, and $L$ is uniformly distributed. | [`experimentStatement`](../KM/PartA/ExperimentTargets.lean#L42) | [`experimentStatement_proved`](../KM/PartA/Experiment.lean#L121) |
+| P3 | Properties (i) and (ii) of the types conditional on $L=k$. | [`conditionalTypesStatement`](../KM/PartA/ExperimentTargets.lean#L54) | [`conditionalTypesStatement_proved`](../KM/PartA/Experiment.lean#L153) |
+| P4 | The types, the common prior and the payoffs define an elaboration. | [`ConstructionStatement`](../KM/PartA/ElaborationTargets.lean#L53) | [`constructionStatement_proved`](../KM/PartA/Elaboration.lean#L15) |
+| P5 | **Lemma 1**, with the characterization of $\eta$-normal types and the bound from Chebyshev's inequality. | [`ElaborationStatement`](../KM/PartA/ElaborationTargets.lean#L58) | [`elaborationStatement_proved`](../KM/PartA/Elaboration.lean#L122) |
+
+### Beliefs and Expected Payoffs
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P6 | Every type assigns probability $1/N$ to each value of $L$. | [`PosteriorStatement`](../KM/PartA/BeliefTargets.lean#L23) | [`posteriorStatement_proved`](../KM/PartA/Beliefs.lean#L18) |
+| P7 | The belief of a type about the opponents' action profile. | [`BeliefStatement`](../KM/PartA/BeliefTargets.lean#L39) | [`beliefStatement_proved`](../KM/PartA/Beliefs.lean#L52) |
+| P8 | **Lemma 2.** | [`ExpectedPayoffStatement`](../KM/PartA/BeliefTargets.lean#L52) | [`expectedPayoffStatement_proved`](../KM/PartA/Beliefs.lean#L71) |
+| P9 | The recursion for the cumulative payoffs, and their value at full sequences. | [`CumulativeStatement`](../KM/PartA/BeliefTargets.lean#L61) | [`cumulativeStatement_proved`](../KM/PartA/Beliefs.lean#L75) |
+| P10 | A strategy profile is a BNE if and only if every type maximizes the cumulative payoffs. | [`BneStatement`](../KM/PartA/BeliefTargets.lean#L71) | [`bneStatement_proved`](../KM/PartA/Beliefs.lean#L79) |
+
+### Action Distributions Conditional on Shared Signals
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P11 | For the empty sequence, $`\mu^\sigma(\varnothing)`$ is the outcome. | [`EmptyOutcomeStatement`](../KM/PartA/BeliefTargets.lean#L78) | [`emptyOutcomeStatement_proved`](../KM/PartA/Beliefs.lean#L83) |
+| P12 | **Lemma 3**, for any nonempty finite set of signals. | [`decompositionStatement`](../KM/PartA/ExperimentTargets.lean#L96) | [`decompositionStatement_proved`](../KM/PartA/Decomposition.lean#L296) |
+
+### Comparison of Two Equilibria
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P13 | The choice of $W$. | [`widthStatement`](../KM/PartA/MatchingTargets.lean#L43) | [`widthStatement_proved`](../KM/PartA/Matching.lean#L311) |
+| P14 | **Lemma 5**, for arbitrary cumulative payoffs and mixed actions. | [`matchingStatement`](../KM/PartA/MatchingTargets.lean#L60) | [`matchingStatement_proved`](../KM/PartA/Matching.lean#L438) |
+| P14 | **Lemma 5**, for two strategy profiles and two sequences. | [`WordMatchingStatement`](../KM/PartA/ComparisonTargets.lean#L28) | [`wordMatchingStatement_proved`](../KM/PartA/Comparison.lean#L12) |
+| P15 | **Lemma 6**, for signals with any finite number of components. | [`averagingStatement`](../KM/PartA/MatchingTargets.lean#L26) | [`averagingStatement_proved`](../KM/PartA/Matching.lean#L40) |
+
+### Proof of Lemma 4
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P16 | At most the fraction $\alpha$ of the signals leaves some player with a payoff gap of at most $2Nh$. | [`nearTieStatement`](../KM/PartA/MatchingTargets.lean#L85) | [`nearTieStatement_proved`](../KM/PartA/Matching.lean#L180) |
+| P17 | Let $s$ and $\tilde s$ be sequences of length $N-1$ whose cumulative payoffs differ by at most $(N-1)h$ in every component, and let $z\in\mathcal{B}$. If the payoff gap of player $i$ at $z$ exceeds $2Nh$, then her type $`t_i(sz)`$ in the BNE $\sigma$ and her type $`t_i(\tilde s(z+m))`$ in the BNE $\tilde\sigma$ play the same action with probability one. | [`SameActionStatement`](../KM/PartA/ComparisonTargets.lean#L43) | [`sameActionStatement_proved`](../KM/PartA/Comparison.lean#L33) |
+| P18 | **Lemma 4.** | [`ComparisonStatement`](../KM/PartA/ComparisonTargets.lean#L56) | [`comparisonStatement_proved`](../KM/PartA/Induction.lean#L65) |
+| P19 | Lemma 4 for sequences of length $N-1$. | [`LastWordStatement`](../KM/PartA/ComparisonTargets.lean#L64) | [`lastWordStatement_proved`](../KM/PartA/Comparison.lean#L72) |
+| P19 | The induction step from $k+1$ to $k$. | [`StepStatement`](../KM/PartA/ComparisonTargets.lean#L76) | [`stepStatement_proved`](../KM/PartA/Induction.lean#L36) |
+
+### Completion of Proof
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P20 | The TV distance between the outcomes of any two BNEs is at most $(2n)^N d(2N+1)/J$. | [`OutcomeBoundStatement`](../KM/PartA/ComparisonTargets.lean#L91) | [`outcomeBoundStatement_proved`](../KM/PartA/Induction.lean#L73) |
+| P21 | **Theorem 1(a)**, with the choice of $W$, $N$ and $J$. | [`MainTheoremAStatement`](../KM/PartA/MainTargets.lean#L59) | [`mainTheoremAStatement_proved`](../KM/PartA/Completion.lean#L27) |
+
+## Theorem 1(b)
+
+The proof is Appendix A of the paper. The source is in the folder [KM/PartB](../KM/PartB). Lemmas 3 and 6 and the experiment are taken from part (a), as in the paper.
+
+### Elaboration
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| B1 | The grid has step $h$ and mean $b$, and its points are within $W/2$ of $b$. | [`SignalStatement`](../KM/PartB/GridTargets.lean#L24) | [`signalStatement_proved`](../KM/PartB/Grid.lean#L13) |
+| B2 | The experiment. | [`DrawStatement`](../KM/PartB/GridTargets.lean#L31) | [`drawStatement_proved`](../KM/PartB/Grid.lean#L36) |
+| B3 | Properties (i) and (ii) of the sequences conditional on $L=k$. | [`TypesStatement`](../KM/PartB/GridTargets.lean#L34) | [`typesStatement_proved`](../KM/PartB/Grid.lean#L40) |
+| B4 | The definitions of $\bar w$ and of typical sequences. | [`mean`](../KM/PartB/GridTargets.lean#L37), [`typical`](../KM/PartB/GridTargets.lean#L40) | |
+| B5 | In the commitment component, the type profile does not depend on the player's own action in $c$. | [`ComProfileStatement`](../KM/PartB/PriorTargets.lean#L29) \* | [`comProfileStatement_proved`](../KM/PartB/Prior.lean#L20) |
+| B5 | The masses of the two components are nonnegative. | [`MainNonnegStatement`](../KM/PartB/PriorTargets.lean#L51)<br>[`AtomNonnegStatement`](../KM/PartB/PriorTargets.lean#L54)<br>[`ComNonnegStatement`](../KM/PartB/PriorTargets.lean#L57) | [`mainNonnegStatement_proved`](../KM/PartB/Prior.lean#L40)<br>[`atomNonnegStatement_proved`](../KM/PartB/Prior.lean#L46)<br>[`comNonnegStatement_proved`](../KM/PartB/Prior.lean#L53) |
+| B5 | In the main component, every player has a sequence type. | [`MainSupportStatement`](../KM/PartB/PriorTargets.lean#L60) \* | [`mainSupportStatement_proved`](../KM/PartB/Prior.lean#L66) |
+| B5 | In the commitment component, exactly one player has a sequence type and at least one player has a commitment type. | [`UniqueSequenceStatement`](../KM/PartB/PriorTargets.lean#L63)<br>[`CommitmentSupportStatement`](../KM/PartB/PriorTargets.lean#L66) | [`uniqueSequenceStatement_proved`](../KM/PartB/Prior.lean#L81)<br>[`commitmentSupportStatement_proved`](../KM/PartB/Prior.lean#L89) |
+| B5 | The two components assign their masses to disjoint sets of type profiles. | [`DisjointStatement`](../KM/PartB/PriorTargets.lean#L69) \* | [`disjointStatement_proved`](../KM/PartB/Prior.lean#L97) |
+| B5 | The mass of a sequence type in each component. | [`RawMainAtStatement`](../KM/PartB/PriorTargets.lean#L72)<br>[`RawComAtStatement`](../KM/PartB/PriorTargets.lean#L76) | [`rawMainAtStatement_proved`](../KM/PartB/Prior.lean#L141)<br>[`rawComAtStatement_proved`](../KM/PartB/Prior.lean#L155) |
+| B5 | The total masses $1$ and $\Omega$ of the components. | [`MainTotalStatement`](../KM/PartB/PriorTargets.lean#L81)<br>[`ComTotalStatement`](../KM/PartB/PriorTargets.lean#L84) | [`mainTotalStatement_proved`](../KM/PartB/Prior.lean#L161)<br>[`comTotalStatement_proved`](../KM/PartB/Prior.lean#L168) |
+| B5 | The sum of the components divided by $1+\Omega$ is a probability distribution, under which every sequence type has positive probability. | [`PriorBeforeNonnegStatement`](../KM/PartB/PriorTargets.lean#L93)<br>[`PriorBeforeTotalStatement`](../KM/PartB/PriorTargets.lean#L96)<br>[`SequencePositiveStatement`](../KM/PartB/PriorTargets.lean#L99) | [`priorBeforeNonnegStatement_proved`](../KM/PartB/Prior.lean#L182)<br>[`priorBeforeTotalStatement_proved`](../KM/PartB/Prior.lean#L187)<br>[`sequencePositiveStatement_proved`](../KM/PartB/Prior.lean#L307) |
+| B5 | Removing the commitment types with probability zero changes no expectation. The remaining types have positive probability. | [`RestrictionStatement`](../KM/PartB/PriorTargets.lean#L123)<br>[`MainAtStatement`](../KM/PartB/PriorTargets.lean#L128)<br>[`ComAtStatement`](../KM/PartB/PriorTargets.lean#L132)<br>[`PriorNonnegStatement`](../KM/PartB/PriorTargets.lean#L137)<br>[`PriorTotalStatement`](../KM/PartB/PriorTargets.lean#L140)<br>[`RetainedMarginalStatement`](../KM/PartB/PriorTargets.lean#L143)<br>[`RetainedPositiveStatement`](../KM/PartB/PriorTargets.lean#L147) | [`restrictionStatement_proved`](../KM/PartB/Prior.lean#L315)<br>[`mainAtStatement_proved`](../KM/PartB/Prior.lean#L365)<br>[`comAtStatement_proved`](../KM/PartB/Prior.lean#L378)<br>[`priorNonnegStatement_proved`](../KM/PartB/Prior.lean#L323)<br>[`priorTotalStatement_proved`](../KM/PartB/Prior.lean#L326)<br>[`retainedMarginalStatement_proved`](../KM/PartB/Prior.lean#L332)<br>[`retainedPositiveStatement_proved`](../KM/PartB/Prior.lean#L342) |
+| B6 | $`G_i(a_i,\cdot)`$ is linear. At a product distribution, it is the expected payoff against independent opponents. | [`GLinearStatement`](../KM/PartB/ExpectedTargets.lean#L12)<br>[`GProductStatement`](../KM/PartB/ExpectedTargets.lean#L16) | [`gLinearStatement_proved`](../KM/PartB/Beliefs.lean#L21)<br>[`gProductStatement_proved`](../KM/PartB/Beliefs.lean#L38) |
+| B6 | The types, the common prior and the payoffs define an elaboration. | [`PayoffBoundedStatement`](../KM/PartB/PriorTargets.lean#L157)<br>[`ConstructionStatement`](../KM/PartB/PriorTargets.lean#L176) | [`payoffBoundedStatement_proved`](../KM/PartB/Prior.lean#L444)<br>[`constructionStatement_proved`](../KM/PartB/Prior.lean#L457) |
+| B7 | **Lemma A.** The type space is finite, and $\Omega\le2ndb$. Typical sequence types are normal. In the experiment, some player's sequence is atypical with probability at most $ndW^2/(4Nb^2)$. If $N\ge W^2/(4b^3)$, then $E$ is an $\varepsilon$-elaboration for every $\varepsilon\ge3ndb$. | [`FiniteStatement`](../KM/PartB/EventTargets.lean#L11)<br>[`OmegaStatement`](../KM/PartB/EventTargets.lean#L14)<br>[`NormalStatement`](../KM/PartB/EventTargets.lean#L19)<br>[`TailStatement`](../KM/PartB/EventTargets.lean#L26)<br>[`ElaborationStatement`](../KM/PartB/EventTargets.lean#L32) | [`finiteStatement_proved`](../KM/PartB/Elaboration.lean#L13)<br>[`omegaStatement_proved`](../KM/PartB/Elaboration.lean#L18)<br>[`normalStatement_proved`](../KM/PartB/Elaboration.lean#L39)<br>[`tailStatement_proved`](../KM/PartB/Tail.lean#L88)<br>[`elaborationStatement_proved`](../KM/PartB/Elaboration.lean#L89) |
+
+### Beliefs and Expected Payoffs
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| B8 | The average actions of the sequence types. | [`AverageStatement`](../KM/PartB/GridTargets.lean#L52) | [`averageStatement_proved`](../KM/PartB/Grid.lean#L44) |
+| B9 | Conditional on the main component, a sequence type assigns probability $1/N$ to each value of $L$, and her belief about the opponents' actions is as in part (a). | [`LengthPosteriorStatement`](../KM/PartB/ExpectedTargets.lean#L26)<br>[`OpponentBeliefStatement`](../KM/PartB/ExpectedTargets.lean#L41)<br>[`MainLawStatement`](../KM/PartB/ExpectedTargets.lean#L64) | [`lengthPosteriorStatement_proved`](../KM/PartB/Beliefs.lean#L72)<br>[`opponentBeliefStatement_proved`](../KM/PartB/Beliefs.lean#L100)<br>[`mainLawStatement_proved`](../KM/PartB/Expected.lean#L39) |
+| B9 | If $\omega(w)>0$, then conditional on the sequence type $w$ and on the commitment component, every opponent has a commitment type. | [`CommitmentLawStatement`](../KM/PartB/ExpectedTargets.lean#L72) \* | [`commitmentLawStatement_proved`](../KM/PartB/Expected.lean#L65) |
+| B9 | A sequence type assigns probability $1/(1+\omega(w))$ to the main component. | [`MainProbStatement`](../KM/PartB/ExpectedTargets.lean#L59) | [`mainProbStatement_proved`](../KM/PartB/Expected.lean#L30) |
+| B10 | The expected payoff of a sequence type in the game $g$ conditional on the main component. | [`MainPayoffStatement`](../KM/PartB/ExpectedTargets.lean#L79) | [`mainPayoffStatement_proved`](../KM/PartB/Expected.lean#L80) |
+| B10 | **Lemma B.** | [`ExpectedPayoffStatement`](../KM/PartB/ExpectedTargets.lean#L90) | [`expectedPayoffStatement_proved`](../KM/PartB/Expected.lean#L133) |
+| B11 | The recursion for the cumulative weights. If every commitment type plays the action to which it is committed, then $`G_i(a_i,X^\sigma(w))`$ is $N(1+\omega(w))$ times the expected payoff of the sequence type $w$ from action $`a_i`$. | [`CumulativeStatement`](../KM/PartB/GridTargets.lean#L60)<br>[`TerminalPayoffStatement`](../KM/PartB/ExpectedTargets.lean#L99) | [`cumulativeStatement_proved`](../KM/PartB/Grid.lean#L52)<br>[`terminalPayoffStatement_proved`](../KM/PartB/Expected.lean#L141) |
+| B12 | A strategy profile is a BNE if and only if every commitment type plays the action to which it is committed and every sequence type maximizes $`G_i(\cdot,X^\sigma(w))`$. | [`BneStatement`](../KM/PartB/ExpectedTargets.lean#L106) | [`bneStatement_proved`](../KM/PartB/Expected.lean#L149) |
+
+### Comparison of Two Equilibria
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| B13 | For the empty sequence, $`\mu^\sigma(\varnothing)`$ is the distribution of the action profile conditional on the main component. | [`MainOutcomeStatement`](../KM/PartB/EventTargets.lean#L46) | [`mainOutcomeStatement_proved`](../KM/PartB/Outcome.lean#L76) |
+| B14 | **Lemma 3** for the experiment of part (b). | [`SharedStatement`](../KM/PartB/GridTargets.lean#L65) | [`sharedStatement_proved`](../KM/PartB/Grid.lean#L73) |
+| B15 | The number of pairs of distinct actions of the same player. | [`PairCountStatement`](../KM/PartB/RankTargets.lean#L26) | [`pairCountStatement_proved`](../KM/PartB/Rank.lean#L12) |
+| B16 | The difference between the cumulative weights after one more signal. | [`DifferenceStatement`](../KM/PartB/RankTargets.lean#L55) | [`differenceStatement_proved`](../KM/PartB/Rank.lean#L27) |
+| B17 | **Lemma D**(i), (ii) and (iii). | [`MatchingDistanceStatement`](../KM/PartB/RankTargets.lean#L62)<br>[`MatchingShiftStatement`](../KM/PartB/RankTargets.lean#L67)<br>[`MatchingLossStatement`](../KM/PartB/RankTargets.lean#L76) | [`matchingDistanceStatement_proved`](../KM/PartB/Rank.lean#L32)<br>[`matchingShiftStatement_proved`](../KM/PartB/Rank.lean#L40)<br>[`matchingLossStatement_proved`](../KM/PartB/Rank.lean#L82) |
+| B18 | **Lemma 6** for the signals of part (b). | [`AveragingBStatement`](../KM/PartB/RankTargets.lean#L84) | [`averagingBStatement_proved`](../KM/PartB/Rank.lean#L102) |
+| B19 | At most $(2dN+1)J^{d-1}$ signals leave two given actions of a player nearly tied, for an arbitrary vector $D\ne0$. | [`NearTieStatement`](../KM/PartB/RankTargets.lean#L95) | [`nearTieStatement_proved`](../KM/PartB/Rank.lean#L150) |
+| B20 | **Lemma E.** | [`RankingStatement`](../KM/PartB/RankTargets.lean#L101) | [`rankingStatement_proved`](../KM/PartB/Rank.lean#L267) |
+| B21 | Lemma C for sequences of length $N-1$. | [`LastSignalStatement`](../KM/PartB/ComparisonTargets.lean#L14) | [`lastSignalStatement_proved`](../KM/PartB/Comparison.lean#L42) |
+| B22 | The induction step from $k+1$ to $k$. | [`StepStatement`](../KM/PartB/ComparisonTargets.lean#L30) | [`stepStatement_proved`](../KM/PartB/Comparison.lean#L80) |
+| B23 | **Lemma C.** | [`ComparisonStatement`](../KM/PartB/ComparisonTargets.lean#L43) | [`comparisonStatement_proved`](../KM/PartB/Comparison.lean#L115) |
+
+### Completion of Proof
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| B24 | The outcome is a mixture of the distributions conditional on the two components, with weights $1/(1+\Omega)$ and $\Omega/(1+\Omega)$. If $\Omega=0$, then the second distribution is arbitrary. | [`OutcomeStatement`](../KM/PartB/EventTargets.lean#L55) | [`outcomeStatement_proved`](../KM/PartB/Outcome.lean#L114) |
+| B24 | The TV distance between the outcomes of any two BNEs is at most $`e_0+\Omega`$. | [`OutcomeBoundStatement`](../KM/PartB/ComparisonTargets.lean#L50) | [`outcomeBoundStatement_proved`](../KM/PartB/Final.lean#L26) |
+| B25 | **Theorem 1(b)**, with the choice of $b$, $N$ and $J$ in [`main_of_bounds`](../KM/PartB/Completion.lean#L25). | [`MainTheoremStatement`](../KM/V3/MainTargets.lean#L18) | [`mainTheoremStatement_proved`](../KM/PartB/Final.lean#L45) |
+
+## Corollary 1
+
+| Step | Paper | Statement | Proof |
+|---|---|---|---|
+| P22 | **Corollary 1(a).** | [`StrictlyRobustUniqueStatement`](../KM/PartA/MainTargets.lean#L86) | [`strictlyRobustUniqueStatement_proved`](../KM/PartA/Uniqueness.lean#L57) |
+| P22 | The footnote to Corollary 1, for part (a). | [`FiniteStrictlyRobustUniqueStatement`](../KM/PartA/MainTargets.lean#L93) | [`finiteStrictlyRobustUniqueStatement_proved`](../KM/PartA/Uniqueness.lean#L51) |
+| B26 | **Corollary 1(b).** | [`RobustDistributionUniqueStatement`](../KM/V3/CorollaryTargets.lean#L39) | [`robustDistributionUniqueStatement_proved`](../KM/PartB/Final.lean#L50) |
+| B26 | The footnote to Corollary 1, for part (b). | [`FiniteRobustDistributionUniqueStatement`](../KM/V3/CorollaryTargets.lean#L32) | [`finiteRobustDistributionUniqueStatement_proved`](../KM/PartB/Final.lean#L54) |
+
+## Further results
+
+| Paper | Statement | Proof |
 |---|---|---|
-| Grid mean $b$ by reflection | [`KM.Nested.GridMeanStatement`](../KM/Nested/MomentTargets.lean#L8) | [`KM.Nested.gridMeanStatement_proved`](../KM/Nested/Grid.lean#L7) |
-| One centered second moment | [`KM.Nested.GridVarianceStatement`](../KM/Nested/MomentTargets.lean#L11) | [`KM.Nested.gridVarianceStatement_proved`](../KM/Nested/Grid.lean#L24) |
-| Variance bound for the list mean | [`KM.Nested.MomentStatement`](../KM/Nested/MomentTargets.lean#L17) | [`KM.Nested.momentStatement_proved`](../KM/Nested/Moment.lean#L40) |
-| Probability of one coordinate leaving the interval | [`KM.Nested.ChebyshevStatement`](../KM/Nested/MomentTargets.lean#L21) | [`KM.Nested.chebyshevStatement_proved`](../KM/Nested/Moment.lean#L56) |
+| At most one mixed action profile is robust in a generic game. | [`RobustMixedProfileUniqueStatement`](../KM/V3/CorollaryTargets.lean#L46) | [`robustMixedProfileUniqueStatement_proved`](../KM/PartB/MixedProfile.lean#L34) |
+| The same result with finite type spaces. | [`FiniteRobustMixedProfileUniqueStatement`](../KM/PartB/MixedProfileTargets.lean#L25) | [`finiteRobustMixedProfileUniqueStatement_proved`](../KM/PartB/MixedProfile.lean#L28) |
+| The games that are not generic form a Lebesgue null set. | [`NullStatement`](../KM/V3/MainTargets.lean#L23) | [`nullStatement_proved`](../KM/V3/Null.lean#L33) |
 
-[PriorTargets.lean](../KM/Nested/PriorTargets.lean) specifies the raw labels, states, weights and payoffs. For each regular list $w$ of player $i$, `KM.Nested.meeting` assigns the other players the commitments $c_{-i}$. The term $zv(w)(c)$ enters the sum for every full profile $c$. Differences only in $c_i$ produce coincident states, and the raw distribution adds their weights. Regular types always receive $g_i$. Irregular lists receive no extra meetings and have payoff $g_i(a)+V_i(a_i,v(w))$.
+Every elaboration with a finite type space has a BNE by [`bne_exists_of_paper_actions`](../KM/FiniteBNE.lean#L100) in [KM/FiniteBNE.lean](../KM/FiniteBNE.lean). The proof uses Brouwer's fixed-point theorem.
 
-The subtype `KM.Nested.Active` retains exactly the labels of positive raw marginal mass. The proof `KM.Nested.preserved_state` lifts each positive state to this space. Restricting the sum therefore preserves every expectation. The structure `KM.Nested.Experiment` specifies both the normalized weights and the payoff table used by `KM.Nested.Experiment.game`. The transfer identity on arbitrary tests is used for interim numerators in C and for normality and outcomes in G. A common payoff bound follows from finiteness. These steps also apply if some commitment labels have zero weight.
+## Where the Lean proofs differ from the text
 
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| Aggregate all contributions to each raw state | [`KM.Nested.RawMassStatement`](../KM/Nested/PriorTargets.lean#L95) | [`KM.Nested.rawMass_eq`](../KM/Nested/PriorSupport.lean#L128) |
-| Total unnormalized mass $1+R$ | [`KM.Nested.MassStatement`](../KM/Nested/PriorTargets.lean#L103) | [`KM.Nested.mass_eq`](../KM/Nested/Prior.lean#L12) |
-| List marginal before normalization | [`KM.Nested.ListMarginalStatement`](../KM/Nested/PriorTargets.lean#L106) | [`KM.Nested.list_marginal`](../KM/Nested/Prior.lean#L16) |
-| Preserve weighted sums on the supported labels | [`KM.Nested.RemovalStatement`](../KM/Nested/PriorTargets.lean#L99) | [`KM.Nested.removal`](../KM/Nested/PriorSupport.lean#L70) |
-| Construct a finite elaboration with positive marginals | [`KM.Nested.FiniteExperimentStatement`](../KM/Nested/PriorTargets.lean#L110) | [`KM.Nested.finite_experiment`](../KM/Nested/Prior.lean#L27) |
-| Transfer a test to the normalized prior | [`KM.Nested.TransferStatement`](../KM/Nested/PriorTargets.lean#L115) | [`KM.Nested.transfer`](../KM/Nested/PriorSupport.lean#L142) |
-| Regular lists are normal in every supported state | [`KM.Nested.NormalStatement`](../KM/Nested/PriorTargets.lean#L119) | [`KM.Nested.normal`](../KM/Nested/PriorSupport.lean#L147) |
-| Sum the added weights and obtain $R\le 2ndb$ | [`KM.Nested.MassBoundStatement`](../KM/Nested/ProofTargets.lean#L16) | [`KM.Nested.massBoundStatement_proved`](../KM/Nested/Parameters.lean#L10) |
+The Lean proofs follow the argument of the paper step by step. Some statements are more general than the text. For example, they allow $N=1$, and the induction steps hold for all strategy profiles. The main differences are the following. None of them changes a conclusion or a constant.
 
-## C. Incentives
+- **Chebyshev's inequality in Lemmas 1 and A.** The paper adds the variances of independent numbers. Lean expands the square of the sum and removes the mixed terms by reflecting the grid around its center.
+- **Property (ii) of the types.** Steps P3 and B3 prove it. Later steps do not quote it and use the same product formula for the distribution of the types directly.
+- **The event $`C_s`$.** The paper defines it by the first $k$ signals of player 1. Lean defines it by the signals that the players share. This is the same event because it requires $L\ge k$.
+- **Lemma 3(i).** The paper uses that the type of a player is uniformly distributed conditional on the event $`C_s\cap\{L=\ell\}`$. Lean fixes all shared signals first and then averages over the shared sequences that begin with $s$.
+- **Lemma 5(i).** The paper replaces the mixed actions of the opponents one at a time and adds up the changes in the expected payoff. Lean adds up the changes in the distribution of the opponents' actions and multiplies the sum by the payoff range $M$ once.
+- **Step P16.** The paper fixes all components of a signal but one and counts the grid points in an interval that begins at the largest payoff from the other actions. Lean bounds the distance between any two of these grid points, which gives the same number.
+- **Lemma 6.** The paper extends the matching of the signals to an arbitrary bijection. Lean uses the cyclic shift of the grid in each component.
+- **Lemma E.** The paper shows that both functions rank any two actions in the same way, so that they have the same unique maximizer. Lean takes a maximizer of one function and applies the same comparison to this action and each other action.
+- **Corollary 1.** The paper proves the corollary and notes in a footnote that elaborations with finite type spaces suffice. Lean proves the version for these elaborations and derives the corollary from it.
 
-**Lines 187–197.** Write $X$ for the manuscript’s $x$. For signed weights $y$, `KM.Nested.V` evaluates $\sum_c y(c)g_i(a_i,c_{-i})$. The accumulated vector satisfies
+The proof of Theorem 1(b) does not use the four statements with an asterisk because it uses the same facts in another form.
 
-```math
-X(\varnothing)=0,\qquad X(su)=X(s)+P_s+u,\qquad
-X(w)/N=N^{-1}\sum_{k=0}^{N-1}P_{w^{\le k}}+v(w).
-```
+- `ComProfileStatement`: [`rawCom`](../KM/PartB/PriorTargets.lean#L47) defines the mass of a type profile in the commitment component as a sum over all action profiles $c$, so that the masses that differ only in $`c_i`$ are added by definition.
+- `MainSupportStatement` and `DisjointStatement`: the lemmas [`main_eq_ite`](../KM/PartB/Prior.lean#L249) and [`com_eq_ite`](../KM/PartB/Prior.lean#L255) separate the two components by whether every player has a sequence type.
+- `CommitmentLawStatement`: Lemma B adds the masses of the commitment component directly, as the paper does.
 
-A commitment label pays one for its assigned action and zero otherwise. At equilibrium this forces a point mass. To evaluate sums on raw states, `KM.Nested.Experiment.extend` assigns that same point mass to discarded commitments. The extension agrees with the actual strategy on all surviving labels.
+## Labels in the comments
 
-For a regular list, the added meetings contribute $zV_i(a_i,v(w))$ before normalization. For an irregular list the same term comes from the list-state payoff adjustment. [Incentives.lean](../KM/Nested/Incentives.lean) connects both contributions to `KM.Elaboration.interimNumerator` and divides by the actual marginal. The global factor $1/(1+R)$ and $z$ cancel. The interim payoff is $V_i(a_i,X(w)/N)/(1+\Lambda(w))$ for a regular list, where $\Lambda(w)=\sum_c v(w)(c)$. For an irregular list the denominator is one. Positivity of the denominator and $N$ gives `KM.Nested.Optimal` on the support of each list strategy.
+Comments in the source refer to the paper by the labels of its TeX file. Labels with `a_` belong to Section 4.1, and labels with `b_` belong to Appendix A. Other labels include `sec:model` and `sec:main_result` for Sections 2 and 3, `def:elaboration`, `def:normal` and `def:robust` for Definitions 1 to 3, `thm:main` for Theorem 1 and `cor:main` for Corollary 1. The lemmas have the following labels.
 
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| Initial value at the root | [`KM.Nested.XZeroStatement`](../KM/Nested/ForecastTargets.lean#L55) | [`KM.Nested.X_zero`](../KM/Nested/Forecast.lean#L95) |
-| Update with one product law and one card | [`KM.Nested.XChildStatement`](../KM/Nested/ForecastTargets.lean#L58) | [`KM.Nested.X_child`](../KM/Nested/Forecast.lean#L99) |
-| Decompose the full-list vector divided by $N$ | [`KM.Nested.XFinalStatement`](../KM/Nested/ForecastTargets.lean#L63) | [`KM.Nested.X_final`](../KM/Nested/Forecast.lean#L120) |
-| Commitment purity from BNE | [`KM.Nested.CommitStatement`](../KM/Nested/PriorTargets.lean#L122) | [`KM.Nested.commit`](../KM/Nested/Commitments.lean#L35) |
-| List-state contribution to the numerator | [`KM.Nested.ListPayStatement`](../KM/Nested/PriorTargets.lean#L135) | [`KM.Nested.list_pay`](../KM/Nested/Incentives.lean#L44) |
-| Added contribution to the numerator | [`KM.Nested.ExtraPayStatement`](../KM/Nested/PriorTargets.lean#L141) | [`KM.Nested.extra_pay`](../KM/Nested/Commitments.lean#L85) |
-| Actual interim payoff including its denominator | [`KM.Nested.InterimStatement`](../KM/Nested/PriorTargets.lean#L146) | [`KM.Nested.interim`](../KM/Nested/Incentives.lean#L66) |
-| Support optimality for the accumulated vector | [`KM.Nested.IncentivesStatement`](../KM/Nested/PriorTargets.lean#L152) | [`KM.Nested.incentives`](../KM/Nested/Incentives.lean#L74) |
+| Lemma | Label | Lemma | Label |
+|---|---|---|---|
+| 1 | `lem:a_elaboration` | A | `lem:b_elaboration` |
+| 2 | `lem:a_expected_payoff` | B | `lem:b_expected_payoff` |
+| 3 | `lem:a_decomposition` | C | `lem:b_comparison` |
+| 4 | `lem:a_comparison` | D | `lem:b_matching` |
+| 5 | `lem:a_matching` | E | `lem:b_ranking` |
+| 6 | `lem:a_averaging` | | |
 
-
-## D. Pairing cards
-
-**Lines 200–209 and 223.** For two possibly equal equilibria compare arbitrary prefixes $s,t$ at the same depth $k<N$. In [ComparisonTargets.lean](../KM/Nested/ComparisonTargets.lean), `KM.Nested.gap` is the maximum individual forecast distance $p$, `KM.Nested.radius` is $r=\lVert X(s)-X'(t)\rVert_1/(2n)$, and `KM.Nested.delta` is the difference after adding the respective product laws, before the next card.
-
-[ProductTV.lean](../KM/ProductTV.lean) supplies the one-factor-at-a-time inequality and convexity under common weights. Translate each coordinate against the change by $\lfloor|\delta(c)|/h\rfloor$ grid steps. A permutation pairs the full decks. Its boundary contains the wrapped entries, or the entire coordinate grid if the shift is at least $J$. On the remaining cards the absolute residual is strictly less than $h$ per entry. A union bound gives
-
-```math
-\alpha\le\sum_c\frac{|\delta(c)|}{Jh}
-\le\frac{2n(r+p)}{4n}=\frac{r+p}{2}.
-```
-
-Convexity uses the child average **for each individual forecast**. The permutation keeps the second average unchanged, and each boundary card costs at most one.
-
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| Product TV is at most the sum of individual TVs, hence at most $np$ | [`KM.Nested.ProductGapStatement`](../KM/Nested/ComparisonTargets.lean#L99) | [`KM.Nested.productGapStatement_proved`](../KM/Nested/Pairing.lean#L62) |
-| Bound $\lVert\delta\rVert_1$ by $2n(r+p)$ | [`KM.Nested.DeltaStatement`](../KM/Nested/ComparisonTargets.lean#L104) | [`KM.Nested.deltaStatement_proved`](../KM/Nested/Pairing.lean#L69) |
-| Signed integer shift and boundary size | [`KM.Nested.ShiftStatement`](../KM/Nested/ComparisonTargets.lean#L19) | [`KM.Nested.shiftStatement_proved`](../KM/Nested/GridMatch.lean#L34) |
-| Full-deck permutation and strict residual | [`KM.Nested.GridMatchStatement`](../KM/Nested/ComparisonTargets.lean#L25) | [`KM.Nested.gridMatchStatement_proved`](../KM/Nested/GridMatch.lean#L97) |
-| Apply the grid bound to the actual updates | [`KM.Nested.PairingStatement`](../KM/Nested/ComparisonTargets.lean#L114) | [`KM.Nested.pairingStatement_proved`](../KM/Nested/Pairing.lean#L91) |
-| Bound the parent TV by mean paired child TV | [`KM.Nested.ConvexStatement`](../KM/Nested/ComparisonTargets.lean#L108) | [`KM.Nested.convexStatement_proved`](../KM/Nested/Pairing.lean#L23) |
-| Matched child radius at most $2d/J$ | [`KM.Nested.NewRStatement`](../KM/Nested/ComparisonTargets.lean#L121) | [`KM.Nested.newRStatement_proved`](../KM/Nested/Pairing.lean#L35) |
-
-## E. Near ties on the last card
-
-**Lines 211–220.** At depth $N-1$, unequal mixed actions allow a choice of distinct actions, one in each support. This covers different mixing probabilities on identical supports. The argument in [Comparison.lean](../KM/Nested/Comparison.lean) applies C twice to get opposite weak signs for the payoff-row difference $\Delta$ on the paired vectors. D then implies $|\Delta\cdot X(su)|\le dMh$, where $M=\max_c|\Delta(c)|$.
-
-Nonexceptionality gives $M>0$. Hold the other entries fixed and vary a coordinate attaining $M$. The affine function has absolute slope $Mh$ per step. At most $2d+1$ indices can lie in the indicated interval, regardless of slope sign. The count covers **all** first-side cards satisfying the inequality. Reversing the pair negates the expression and preserves its absolute value. Sum over two-element subsets within each player’s action set, then take the maximum over players. Writing $C=\max_i\binom{|A_i|}{2}$ gives $p\le(r+p)/2+(2d+1)C/J$.
-
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| Distinct supported actions across unequal distributions | [`KM.Nested.SupportStatement`](../KM/Nested/ComparisonTargets.lean#L58) | [`KM.Nested.supportStatement_proved`](../KM/Nested/NearTies.lean#L86) |
-| Opposite signs imply the near-tie inequality | [`KM.Nested.TieStatement`](../KM/Nested/ComparisonTargets.lean#L62) | [`KM.Nested.tieStatement_proved`](../KM/Nested/NearTies.lean#L97) |
-| At most $2d+1$ grid indices in one slice | [`KM.Nested.SliceStatement`](../KM/Nested/ComparisonTargets.lean#L33) | [`KM.Nested.sliceStatement_proved`](../KM/Nested/NearTies.lean#L16) |
-| Lift the slice count to the entire deck | [`KM.Nested.StripStatement`](../KM/Nested/ComparisonTargets.lean#L41) | [`KM.Nested.stripStatement_proved`](../KM/Nested/NearTies.lean#L40) |
-| Count unordered action pairs for one player | [`KM.Nested.NearCountStatement`](../KM/Nested/ComparisonTargets.lean#L71) | [`KM.Nested.nearCountStatement_proved`](../KM/Nested/NearTies.lean#L124) |
-| Last-card bound including boundary cards | [`KM.Nested.LastStatement`](../KM/Nested/ComparisonTargets.lean#L126) | [`KM.Nested.lastStatement_proved`](../KM/Nested/Comparison.lean#L116) |
-
-## F. Applying the two comparisons
-
-**Lines 222–227 and 169.** With $m=N-k\ge2$, matched child forecasts have distance at most $2d/J+e_{m-1}$. The parent inequality gives $p\le(r+p)/2+2d/J+e_{m-1}$. Descending from the last card proves $p\le r+e_m$ at arbitrary equal-depth prefixes with
-
-```math
-e_1=2(2d+1)C/J,\qquad e_m=2(2d/J+e_{m-1})\quad(m\ge2).
-```
-
-At identical prefixes, appending the same card cancels its contribution. Now $r_{\rm new}\le r+p\le2r+e_N$ by monotonicity of the error. From $r=0$ at the root, $r\le(2^k-1)e_N$ and $p\le2^k e_N$. These arguments include $N=1$. Averaging the product-law bound over actual prefixes and lengths yields
-
-```math
-\nu_\sigma=\frac1N\sum_{k=0}^{N-1} H^{-k}\sum_{s\text{ of length }k}P_s,\qquad
-D(\nu_\sigma,\nu_{\tau})\le n2^{N-1}e_N.
-```
-
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| One step of the backward inequality | [`KM.Nested.StepStatement`](../KM/Nested/ComparisonTargets.lean#L132) | [`KM.Nested.stepStatement_proved`](../KM/Nested/Comparison.lean#L154) |
-| Backward induction at arbitrary pairs of prefixes | [`KM.Nested.BackwardStatement`](../KM/Nested/ComparisonTargets.lean#L138) | [`KM.Nested.backwardStatement_proved`](../KM/Nested/Comparison.lean#L175) |
-| Forward induction at identical prefixes | [`KM.Nested.ForwardStatement`](../KM/Nested/ComparisonTargets.lean#L143) | [`KM.Nested.forwardStatement_proved`](../KM/Nested/Comparison.lean#L223) |
-| Law of the original draw using full representatives | [`KM.Nested.NuStatement`](../KM/Nested/ForecastTargets.lean#L98) | [`KM.Nested.nu_eq`](../KM/Nested/Draw.lean#L66) |
-| Remove unused suffixes and average over actual prefixes | [`KM.Nested.PrefixLawStatement`](../KM/Nested/ForecastTargets.lean#L93) | [`KM.Nested.nu_prefix`](../KM/Nested/Draw.lean#L70) |
-| TV estimate on the original draw | [`KM.Nested.ListTVStatement`](../KM/Nested/ProofTargets.lean#L28) | [`KM.Nested.listTVStatement_proved`](../KM/Nested/Conclusion.lean#L28) |
-
-## G. Parameters and the strict diameter bound
-
-**Lines 229–235 and 185.** Choose $3ndb<\min\{\varepsilon,\rho/2\}$ first, then $N$ with $4n^2/(Nb^2)\le b$. For fixed $N$, the proof in [Parameters.lean](../KM/Nested/Parameters.lean) shows that the error at resolution $J$ is the error at resolution one divided by $J$. This gives a choice with $n2^{N-1}e_N<\rho/2$, independent of equilibrium selection.
-
-A union bound over players and coordinates controls irregular lists. Transferring the all-regular event gives a lower bound on `KM.DiscreteProb.eventMass` for all players being normal. The complement has probability at most $(ndb+R)/(1+R)\le3ndb$. The proof needs only that every regular list is normal.
-
-For each equilibrium, the outcome is $(\nu_\sigma+\chi_\sigma)/(1+R)$ with nonnegative added law of total mass $R$. This unnormalized representation includes $R=0$. [Conclusion.lean](../KM/Nested/Conclusion.lean) applies C to each equilibrium and supplies both optimality proofs to F. The same upper bound works for every pair,
-
-```math
-D(\mu_\sigma,\mu_\tau)\le B=\frac{n2^{N-1}e_N+R}{1+R}<\rho.
-```
-
-[Main.lean](../KM/Nested/Main.lean) applies [`KM.Elaboration.bne_exists_of_paper_actions`](../KM/FiniteBNE.lean) to the finite game from B. This makes [`KM.Elaboration.outcomeDistances`](../KM/Corollary.lean) nonempty. The proof uses `csSup_le` to bound its supremum by $B$ before taking the strict inequality. The witness for normality, existence and diameter is the same `KM.Nested.Experiment.game` throughout.
-
-| Mathematical step | Frozen proposition | Proof |
-|---|---|---|
-| Choose $b$, $N$, $J$ in order | [`KM.Nested.ParametersStatement`](../KM/Nested/ProofTargets.lean#L47) | [`KM.Nested.parametersStatement_proved`](../KM/Nested/Parameters.lean#L59) |
-| Bound the probability of any irregular list | [`KM.Nested.IrregularStatement`](../KM/Nested/MomentTargets.lean#L31) | [`KM.Nested.irregularStatement_proved`](../KM/Nested/Normality.lean#L13) |
-| Bound the actual probability of any nonnormal type | [`KM.Nested.NormalBoundStatement`](../KM/Nested/ProofTargets.lean#L21) | [`KM.Nested.normalBoundStatement_proved`](../KM/Nested/Normality.lean#L75) |
-| Split the actual outcome into list and added contributions | [`KM.Nested.OutcomeSplitStatement`](../KM/Nested/ProofTargets.lean#L34) | [`KM.Nested.outcomeSplitStatement_proved`](../KM/Nested/Outcomes.lean#L17) |
-| Bound all equilibrium pairs using the two optimality proofs | [`KM.Nested.OutcomeTVStatement`](../KM/Nested/ProofTargets.lean#L40) | [`KM.Nested.outcomeTVStatement_proved`](../KM/Nested/Conclusion.lean#L52) |
-| Take the supremum and prove strictness | [`KM.Nested.DiameterStatement`](../KM/Nested/ProofTargets.lean#L53) | [`KM.Nested.diameterStatement_proved`](../KM/Nested/Conclusion.lean#L64) |
-
-## Source notes
-
-The [reuse manifest](../checks/reused.sha256) identifies the files carried over unchanged from release `v2-261129`. An unpublished intermediate formalization of December 2026, called the intermediate version below, also used them. The new modules use the original model and the original [theorem predicate](../KM/V3/MainTargets.lean). No earlier comparison, game construction, induction or proof of Theorem 1 is imported.
-
-- [GridMatch.lean](../KM/Nested/GridMatch.lean) adapts the cyclic grid shift from the intermediate version’s `Overlap.lean`, with the exact signed displacement and strict residual needed in D.
-- [NearTies.lean](../KM/Nested/NearTies.lean) adapts the extreme-index and unordered-pair arguments of the intermediate version’s `AverageResponse.lean`. Each pair now selects a maximal payoff-row coordinate.
-- [Commitments.lean](../KM/Nested/Commitments.lean) rederives the constant interim payoff and support argument of the intermediate version’s `ExperimentPayoffs.lean` for the restricted label space. Off-support extensions leave the prior and every conditional calculation unchanged.
-- The [finite-sum identities](../KM/Nested/Averages.lean) and [moment proof](../KM/Nested/Moment.lean) use independent coordinate resampling. The [corollary](../KM/Nested/Corollary.lean) preserves the earlier argument and applies the nested-groups theorem. [Lemma 1](../KM/V3/Null.lean) remains independent.
-
-Return to the [verification commands and scope](../README.md#reproduce-the-verification).
+The files directly in `KM/` and the files in `KM/V3/` are taken from earlier releases without changes. Their comments refer to earlier versions of the paper.
