@@ -171,9 +171,9 @@ The proof is Appendix A of the paper. The source is in the folder [KM/PartB](../
 | Step | Paper | Statement | Proof |
 |---|---|---|---|
 | P22 | **Corollary 1(a).** | [`StrictlyRobustUniqueStatement`](../KM/PartA/MainTargets.lean#L86) | [`strictlyRobustUniqueStatement_proved`](../KM/PartA/Uniqueness.lean#L57) |
-| P22 | The footnote to Corollary 1, for part (a). | [`FiniteStrictlyRobustUniqueStatement`](../KM/PartA/MainTargets.lean#L93) | [`finiteStrictlyRobustUniqueStatement_proved`](../KM/PartA/Uniqueness.lean#L51) |
+| P22 | Corollary 1(a), only elaborations with finite type spaces. | [`FiniteStrictlyRobustUniqueStatement`](../KM/PartA/MainTargets.lean#L93) | [`finiteStrictlyRobustUniqueStatement_proved`](../KM/PartA/Uniqueness.lean#L51) |
 | B26 | **Corollary 1(b).** | [`RobustDistributionUniqueStatement`](../KM/V3/CorollaryTargets.lean#L39) | [`robustDistributionUniqueStatement_proved`](../KM/PartB/Final.lean#L50) |
-| B26 | The footnote to Corollary 1, for part (b). | [`FiniteRobustDistributionUniqueStatement`](../KM/V3/CorollaryTargets.lean#L32) | [`finiteRobustDistributionUniqueStatement_proved`](../KM/PartB/Final.lean#L54) |
+| B26 | Corollary 1(b), only elaborations with finite type spaces. | [`FiniteRobustDistributionUniqueStatement`](../KM/V3/CorollaryTargets.lean#L32) | [`finiteRobustDistributionUniqueStatement_proved`](../KM/PartB/Final.lean#L54) |
 
 ## Further results
 
@@ -197,7 +197,7 @@ The Lean proofs follow the argument of the paper step by step. Some statements a
 - **Step P16.** The paper fixes all components of a signal but one and counts the grid points in an interval that begins at the largest payoff from the other actions. Lean bounds the distance between any two of these grid points, which gives the same number.
 - **Lemma 6.** The paper extends the matching of the signals to an arbitrary bijection. Lean uses the cyclic shift of the grid in each component.
 - **Lemma E.** The paper shows that both functions rank any two actions in the same way, so that they have the same unique maximizer. Lean takes a maximizer of one function and applies the same comparison to this action and each other action.
-- **Corollary 1.** The paper proves the corollary and notes in a footnote that elaborations with finite type spaces suffice. Lean proves the version for these elaborations and derives the corollary from it.
+- **Corollary 1.** Lean first proves the version in which robustness is required only against elaborations with finite type spaces. It derives the corollary from this version.
 
 The proof of Theorem 1(b) does not use the four statements with an asterisk because it uses the same facts in another form.
 
