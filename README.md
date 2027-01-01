@@ -121,7 +121,7 @@ The first command downloads Mathlib and its compiled files. The script rebuilds 
 | [`v2-261129`](https://github.com/tetsuyahoshino137/km-lean/tree/v2-261129) | Theorem 1(b) and Corollary 1(b), with the proof in the paper as of November 2026. |
 | [`v1-260909`](https://github.com/tetsuyahoshino137/km-lean/tree/v1-260909) | The first version, with a larger exceptional set of games and with robustness defined for pure action profiles. |
 
-The current version of the paper is not public yet. This version of the repository corresponds to the TeX file of December 31, 2026, with SHA-256 `62544fa6b62f0b1cdd7603b1bff77046efdcf4e4967f36425447d6b006fe26a0`. This paragraph will be updated when the paper is public.
+The paper is available on [Zenodo](https://doi.org/10.5281/zenodo.25869301). This version of the repository corresponds to the TeX file of December 31, 2026, with SHA-256 `62544fa6b62f0b1cdd7603b1bff77046efdcf4e4967f36425447d6b006fe26a0`. The version on Zenodo, dated January 1, 2027, differs from this file in the exposition. The definitions, the statements of Theorem 1 and Corollary 1, and the steps of their proofs are mathematically the same.
 
 The files that state Theorem 1(b) and Corollary 1(b) are identical in `v2-261129`, `v3-261214` and this version. Releases from `v3-261214` on are archived on [Zenodo](https://doi.org/10.5281/zenodo.25182346).
 
